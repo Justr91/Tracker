@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Tracker | Task & Performance Management</title>
 
 <style>
@@ -20,64 +22,63 @@ body {
 header {
     background: #07566b;
     color: white;
-    padding: 18px;
+    padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-h1 {
+header h1 {
     margin: 0;
     font-size: 25px;
 }
 
 .container {
     max-width: 1200px;
-    margin: 20px auto;
-    padding: 12px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
-.card, .stat {
+.card {
     background: white;
-    padding: 22px;
+    padding: 25px;
     border-radius: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     box-shadow: 0 2px 10px #00000012;
-}
-
-label {
-    display: block;
-    font-weight: 600;
-    margin-top: 10px;
 }
 
 input, select {
     width: 100%;
-    padding: 11px;
-    margin: 6px 0 12px;
-    border: 1px solid #bdcbd1;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #ccc;
     border-radius: 6px;
     background: white;
     color: #243447;
 }
 
+label {
+    display: block;
+    font-weight: bold;
+}
+
 button {
     background: #087f8c;
     color: white;
-    padding: 11px 16px;
+    padding: 12px 20px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    margin: 4px 4px 4px 0;
+    margin: 4px;
+}
+
+button:hover {
+    background: #065e69;
 }
 
 button:disabled {
-    opacity: 0.55;
+    opacity: 0.6;
     cursor: wait;
-}
-
-.logout {
-    background: #b83b3b;
 }
 
 .hidden {
@@ -86,29 +87,31 @@ button:disabled {
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
 .stat {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
     text-align: center;
+    box-shadow: 0 2px 8px #00000010;
 }
 
 .stat h2 {
     color: #087f8c;
-}
-
-.table-wrap {
-    overflow-x: auto;
+    font-size: 30px;
 }
 
 table {
-    border-collapse: collapse;
     width: 100%;
+    border-collapse: collapse;
 }
 
 th, td {
-    padding: 10px;
+    padding: 12px;
     border-bottom: 1px solid #ddd;
     text-align: left;
 }
@@ -117,11 +120,15 @@ th {
     background: #e5f1f3;
 }
 
-#message {
-    padding: 14px;
-    background: #e8f4fa;
+.table-wrap {
+    overflow-x: auto;
+}
+
+#message, #adminMessage {
+    padding: 15px;
+    margin-bottom: 20px;
     border-radius: 6px;
-    margin-bottom: 18px;
+    background: #e8f4fa;
     white-space: pre-wrap;
 }
 
@@ -129,27 +136,26 @@ th {
     background: #fff3d6;
     padding: 12px;
     border-radius: 6px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.logout {
+    background: #b83b3b;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
 
 .note {
-    color: #586b78;
     font-size: 14px;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid #d7a62c;
+    color: #586b78;
 }
 
 @media (prefers-color-scheme: dark) {
+
     body {
         background: #15222a;
         color: #e7edf1;
@@ -169,7 +175,7 @@ select:focus-visible {
         background: #31515b;
     }
 
-    #message {
+    #message, #adminMessage {
         background: #224451;
     }
 
@@ -190,49 +196,41 @@ select:focus-visible {
 <header>
     <h1>Tracker</h1>
 
-    <button
-        id="logoutBtn"
-        class="logout hidden"
-        type="button">
+    <button id="logoutBtn" class="logout hidden" type="button">
         Logout
     </button>
 </header>
 
-<main class="container">
+<div class="container">
 
     <div class="warning">
-        Tracker V12: Configuration setup.
+        Tracker V12: Universal Configuration Setup.
         Task completion and performance editing are not enabled.
     </div>
 
-    <div id="message" role="status" aria-live="polite">
+    <div id="message">
         Welcome to Tracker.
     </div>
 
     <!-- DATABASE CONNECTION -->
 
-    <section class="card" id="connectionPanel">
+    <div class="card" id="connectionPanel">
 
         <h2>Connect Database</h2>
 
-        <label for="projectURL">
-            Supabase Project URL
-        </label>
+        <label>Supabase Project URL</label>
 
         <input
             id="projectURL"
             value="https://akegvxcnsosgmqppawuj.supabase.co"
         >
 
-        <label for="publishableKey">
-            Supabase Publishable Key
-        </label>
+        <label>Supabase Publishable Key</label>
 
         <input
             id="publishableKey"
             type="password"
-            placeholder="sb_publishable_..."
-            autocomplete="off"
+            placeholder="Paste sb_publishable key"
         >
 
         <button id="connectBtn" type="button">
@@ -240,19 +238,19 @@ select:focus-visible {
         </button>
 
         <p class="note">
-            Use publishable/anon key only.
-            Never paste a service_role or secret key.
+            Use only the Publishable Key.
+            Never enter a secret or service_role key.
         </p>
 
-    </section>
+    </div>
 
     <!-- LOGIN -->
 
-    <section class="card hidden" id="loginPanel">
+    <div class="card hidden" id="loginPanel">
 
-        <h2>Login</h2>
+        <h2>Employee / Admin Login</h2>
 
-        <label for="email">Email</label>
+        <label>Email Address</label>
 
         <input
             id="email"
@@ -260,7 +258,7 @@ select:focus-visible {
             autocomplete="username"
         >
 
-        <label for="password">Password</label>
+        <label>Password</label>
 
         <input
             id="password"
@@ -272,13 +270,13 @@ select:focus-visible {
             Login
         </button>
 
-    </section>
+    </div>
 
     <!-- DASHBOARD -->
 
     <div id="dashboardPanel" class="hidden">
 
-        <section class="card">
+        <div class="card">
 
             <h2>Welcome to Tracker</h2>
 
@@ -288,41 +286,178 @@ select:focus-visible {
                 Refresh Dashboard
             </button>
 
-        </section>
+        </div>
 
         <div class="dashboard">
 
             <div class="stat">
-                Visible Branches
+                <p>Visible Branches</p>
                 <h2 id="branchCount">0</h2>
             </div>
 
             <div class="stat">
-                Visible Tasks
+                <p>Visible Tasks</p>
                 <h2 id="taskCount">0</h2>
             </div>
 
             <div class="stat">
-                Visible Assignments
+                <p>Visible Assignments</p>
                 <h2 id="assignmentCount">0</h2>
             </div>
 
             <div class="stat">
-                Task Occurrences
+                <p>Task Occurrences</p>
                 <h2 id="occurrenceCount">0</h2>
             </div>
 
         </div>
 
-        <!-- EXISTING BRANCH TASKS -->
+        <!-- ADMIN PANEL MOVED ABOVE LONG TABLES -->
 
-        <section class="card">
+        <div id="adminPanel" class="card hidden">
+
+            <h2>Admin | Universal Tracker Setup</h2>
+
+            <div id="adminMessage">
+                Checking Admin configuration...
+            </div>
+
+            <div class="grid">
+
+                <div>
+
+                    <h3>1. Add Branch</h3>
+
+                    <label>Branch Code</label>
+
+                    <input
+                        id="newBranch"
+                        placeholder="Enter new branch code"
+                    >
+
+                    <button id="addBranchBtn" type="button">
+                        Create Branch
+                    </button>
+
+                </div>
+
+                <div>
+
+                    <h3>2. Select Branch</h3>
+
+                    <label>Branch</label>
+
+                    <select id="branchSelect"></select>
+
+                    <button id="reloadSetupBtn" type="button">
+                        Reload Setup
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="grid">
+
+                <div>
+
+                    <h3>3. Enable Task Head</h3>
+
+                    <label>Task Head</label>
+
+                    <select id="headSelect"></select>
+
+                    <button id="enableHeadBtn" type="button">
+                        Enable Task Head
+                    </button>
+
+                </div>
+
+                <div>
+
+                    <h3>4. Add Sub-Task</h3>
+
+                    <label>Task Head</label>
+
+                    <select id="subHeadSelect"></select>
+
+                    <label>Division</label>
+
+                    <select id="divisionSelect"></select>
+
+                    <label>Parent Sub-Task</label>
+
+                    <select id="parentSelect"></select>
+
+                    <label>Sub-Task Name</label>
+
+                    <input
+                        id="subName"
+                        placeholder="Cash Book / Location / Report"
+                    >
+
+                    <label>Sub-Task Type</label>
+
+                    <select id="subType">
+                        <option value="custom">Custom</option>
+                        <option value="global">Global</option>
+                        <option value="division">Division</option>
+                        <option value="location">Location</option>
+                        <option value="cash_book">Cash Book</option>
+                        <option value="report">Report</option>
+                    </select>
+
+                    <button id="addSubBtn" type="button">
+                        Add Sub-Task
+                    </button>
+
+                </div>
+
+            </div>
+
+            <h3>5. Assign Responsible Employee</h3>
+
+            <div class="grid">
+
+                <div>
+                    <label>Sub-Task</label>
+                    <select id="assignSubSelect"></select>
+                </div>
+
+                <div>
+                    <label>Branch Employee</label>
+                    <select id="employeeSelect"></select>
+                </div>
+
+                <div>
+                    <label>Effective From</label>
+                    <input id="effectiveDate" type="date">
+                </div>
+
+            </div>
+
+            <button id="assignBtn" type="button">
+                Save Assignment
+            </button>
+
+            <p class="note">
+                Branch-wise employee dropdown uses existing
+                branch memberships. Division creation and employee
+                transfers are not enabled in this version.
+            </p>
+
+        </div>
+
+        <!-- BRANCH TASKS -->
+
+        <div class="card">
 
             <h2>Branch Tasks</h2>
 
             <div class="table-wrap">
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Task ID</th>
@@ -332,21 +467,23 @@ select:focus-visible {
                     </thead>
 
                     <tbody id="taskTable"></tbody>
+
                 </table>
 
             </div>
 
-        </section>
+        </div>
 
-        <!-- EXISTING ASSIGNMENTS -->
+        <!-- TASK ASSIGNMENTS -->
 
-        <section class="card">
+        <div class="card">
 
             <h2>Task Assignments</h2>
 
             <div class="table-wrap">
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Assignment ID</th>
@@ -358,205 +495,16 @@ select:focus-visible {
                     </thead>
 
                     <tbody id="assignmentTable"></tbody>
+
                 </table>
 
             </div>
 
-        </section>
-
-        <!-- UNIVERSAL ADMIN PANEL -->
-
-        <section id="adminPanel" class="card hidden">
-
-            <h2>Admin | Universal Tracker Setup</h2>
-
-            <p class="note">
-                Only Admin can save configuration through
-                Tracker V11 database functions.
-            </p>
-
-            <div class="grid">
-
-                <!-- BRANCH MASTER -->
-
-                <div>
-
-                    <h3>1. Add Branch</h3>
-
-                    <label for="newBranch">
-                        Branch Code
-                    </label>
-
-                    <input
-                        id="newBranch"
-                        placeholder="e.g. CKY"
-                    >
-
-                    <button id="addBranchBtn" type="button">
-                        Create Branch
-                    </button>
-
-                </div>
-
-                <!-- BRANCH SELECTION -->
-
-                <div>
-
-                    <h3>2. Select Branch</h3>
-
-                    <label for="branchSelect">
-                        Branch
-                    </label>
-
-                    <select id="branchSelect"></select>
-
-                    <button id="reloadSetupBtn" type="button">
-                        Reload Setup Lists
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="grid">
-
-                <!-- TASK HEAD MASTER -->
-
-                <div>
-
-                    <h3>3. Enable Task Head</h3>
-
-                    <label for="headSelect">
-                        Task Head
-                    </label>
-
-                    <select id="headSelect"></select>
-
-                    <button id="enableHeadBtn" type="button">
-                        Enable for Branch
-                    </button>
-
-                </div>
-
-                <!-- SUB TASK MASTER -->
-
-                <div>
-
-                    <h3>4. Add Sub-Task</h3>
-
-                    <label for="subHeadSelect">
-                        Task Head
-                    </label>
-
-                    <select id="subHeadSelect"></select>
-
-                    <label for="divisionSelect">
-                        Division (optional)
-                    </label>
-
-                    <select id="divisionSelect"></select>
-
-                    <label for="parentSelect">
-                        Parent Sub-Task (optional)
-                    </label>
-
-                    <select id="parentSelect"></select>
-
-                    <label for="subName">
-                        Sub-Task Name
-                    </label>
-
-                    <input
-                        id="subName"
-                        placeholder="e.g. BOUAKE / SALES / LOCKER"
-                    >
-
-                    <label for="subType">
-                        Type
-                    </label>
-
-                    <select id="subType">
-
-                        <option value="custom">Custom</option>
-                        <option value="global">Global</option>
-                        <option value="division">Division</option>
-                        <option value="location">Location</option>
-                        <option value="cash_book">Cash Book</option>
-                        <option value="report">Report</option>
-
-                    </select>
-
-                    <button id="addSubBtn" type="button">
-                        Add Sub-Task
-                    </button>
-
-                </div>
-
-            </div>
-
-            <!-- EMPLOYEE ASSIGNMENT -->
-
-            <h3>5. Assign Responsible Employee</h3>
-
-            <div class="grid">
-
-                <div>
-
-                    <label for="assignSubSelect">
-                        Sub-Task
-                    </label>
-
-                    <select id="assignSubSelect"></select>
-
-                </div>
-
-                <div>
-
-                    <label for="employeeSelect">
-                        Branch Employee
-                    </label>
-
-                    <select id="employeeSelect"></select>
-
-                </div>
-
-                <div>
-
-                    <label for="effectiveDate">
-                        Effective From
-                    </label>
-
-                    <input
-                        id="effectiveDate"
-                        type="date"
-                    >
-
-                </div>
-
-            </div>
-
-            <button id="assignBtn" type="button">
-                Save Assignment
-            </button>
-
-            <p class="note">
-                Employee dropdown includes employees with
-                active branch membership.
-                Overlapping assignments are rejected by
-                the V11 database function.
-            </p>
-
-            <p class="note">
-                Adding divisions, assigning employees to branches,
-                and employee transfers need additional
-                Admin functions.
-            </p>
-
-        </section>
+        </div>
 
     </div>
 
-</main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
@@ -575,33 +523,46 @@ function hide(id) {
     $(id).classList.add("hidden");
 }
 
-function msg(text) {
+function showMessage(text) {
     $("message").textContent = text;
 }
 
-function options(id, rows, label, value, blank) {
+function showAdminMessage(text) {
+    $("adminMessage").textContent = text;
+}
+
+function addCell(row, value) {
+
+    const cell = document.createElement("td");
+
+    cell.textContent =
+        value === null || value === undefined
+            ? ""
+            : String(value);
+
+    row.appendChild(cell);
+
+}
+
+function fillSelect(id, data, label, value, placeholder) {
 
     const element = $(id);
 
     element.replaceChildren();
 
-    if (blank !== undefined) {
+    const empty = document.createElement("option");
+
+    empty.value = "";
+    empty.textContent = placeholder || "Select";
+
+    element.appendChild(empty);
+
+    for (const item of data) {
 
         const option = document.createElement("option");
 
-        option.value = "";
-        option.textContent = blank;
-
-        element.appendChild(option);
-
-    }
-
-    for (const row of rows) {
-
-        const option = document.createElement("option");
-
-        option.value = String(row[value]);
-        option.textContent = String(row[label]);
+        option.value = String(item[value]);
+        option.textContent = String(item[label]);
 
         element.appendChild(option);
 
@@ -609,7 +570,29 @@ function options(id, rows, label, value, blank) {
 
 }
 
-async function rows(table, columns) {
+function requiredId(id) {
+
+    const value = Number($(id).value);
+
+    if (!Number.isSafeInteger(value) || value <= 0) {
+        throw new Error("Please select " + id);
+    }
+
+    return value;
+
+}
+
+function optionalId(id) {
+
+    if (!$(id).value) {
+        return null;
+    }
+
+    return requiredId(id);
+
+}
+
+async function getRows(table, columns) {
 
     const { data, error } = await db
         .from(table)
@@ -624,68 +607,52 @@ async function rows(table, columns) {
 
 }
 
-async function rpc(name, args = {}) {
+async function callRPC(name, parameters = {}) {
 
-    const { data, error } = await db.rpc(name, args);
+    const { data, error } =
+        await db.rpc(name, parameters);
 
     if (error) {
-        throw error;
+        throw new Error(
+            name + ": " + error.message
+        );
     }
 
     return data;
 
 }
 
-function cell(row, value) {
+async function runButton(buttonId, action) {
 
-    const td = document.createElement("td");
-
-    td.textContent = value ?? "";
-
-    row.appendChild(td);
-
-}
-
-async function busy(button, action) {
+    const button = $(buttonId);
 
     button.disabled = true;
 
     try {
+
         await action();
+
     } catch (error) {
-        msg("Error: " + error.message);
+
+        console.error(error);
+
+        if (isAdmin) {
+            showAdminMessage("Error: " + error.message);
+        } else {
+            showMessage("Error: " + error.message);
+        }
+
     } finally {
+
         button.disabled = false;
+
     }
 
 }
 
-function selectedNum(id) {
-
-    const number = Number($(id).value);
-
-    if (
-        !Number.isSafeInteger(number) ||
-        number <= 0
-    ) {
-        throw new Error("Select a valid " + id);
-    }
-
-    return number;
-
-}
-
-function optionalNum(id) {
-
-    return $(id).value
-        ? selectedNum(id)
-        : null;
-
-}
-
-// ==========================================
-// CONNECT DATABASE
-// ==========================================
+// ======================================
+// DATABASE CONNECTION
+// ======================================
 
 $("connectBtn").addEventListener("click", () => {
 
@@ -693,7 +660,7 @@ $("connectBtn").addEventListener("click", () => {
 
         if (!window.supabase?.createClient) {
             throw new Error(
-                "Supabase library did not load."
+                "Supabase library not loaded."
             );
         }
 
@@ -701,7 +668,9 @@ $("connectBtn").addEventListener("click", () => {
         const key = $("publishableKey").value.trim();
 
         if (!url || !key) {
-            throw new Error("Enter URL and key.");
+            throw new Error(
+                "Enter Project URL and Publishable Key."
+            );
         }
 
         if (
@@ -709,7 +678,7 @@ $("connectBtn").addEventListener("click", () => {
             !key.startsWith("eyJ")
         ) {
             throw new Error(
-                "Use publishable or legacy anon key."
+                "Use Publishable or legacy anon key."
             );
         }
 
@@ -728,26 +697,30 @@ $("connectBtn").addEventListener("click", () => {
         hide("connectionPanel");
         show("loginPanel");
 
-        msg("Connected. Please login.");
+        showMessage(
+            "Database initialized. Please login."
+        );
 
     } catch (error) {
 
-        msg(error.message);
+        showMessage(
+            "Connection Error: " + error.message
+        );
 
     }
 
 });
 
-// ==========================================
-// LOGIN
-// ==========================================
+// ======================================
+// LOGIN + ADMIN CHECK
+// ======================================
 
 $("loginBtn").addEventListener("click", () =>
 
-    busy($("loginBtn"), async () => {
+    runButton("loginBtn", async () => {
 
         if (!db) {
-            throw new Error("Connect first.");
+            throw new Error("Connect database first.");
         }
 
         const { data, error } =
@@ -771,34 +744,76 @@ $("loginBtn").addEventListener("click", () =>
         show("dashboardPanel");
         show("logoutBtn");
 
+        // Check Admin separately
+
         try {
 
-            isAdmin = await rpc(
+            const result = await callRPC(
                 "tracker_v11_is_admin"
             );
+
+            isAdmin = result === true;
 
             if (isAdmin) {
 
                 show("adminPanel");
 
-                await loadSetup();
+                showAdminMessage(
+                    "Admin verified. Loading setup..."
+                );
+
+                try {
+
+                    await loadAdminSetup();
+
+                    showAdminMessage(
+                        "Admin setup loaded successfully."
+                    );
+
+                } catch (setupError) {
+
+                    console.error(
+                        "Admin Setup Error:",
+                        setupError
+                    );
+
+                    showAdminMessage(
+                        "Admin Setup Error: " +
+                        setupError.message
+                    );
+
+                    // Keep panel visible
+                    show("adminPanel");
+
+                }
 
             } else {
 
                 hide("adminPanel");
 
+                showMessage(
+                    "Login successful. Admin role not detected."
+                );
+
             }
 
-        } catch (error) {
+        } catch (adminError) {
+
+            console.error(
+                "Admin Verification Error:",
+                adminError
+            );
 
             hide("adminPanel");
 
-            msg(
-                "Admin check unavailable: " +
-                error.message
+            showMessage(
+                "Admin Verification Error: " +
+                adminError.message
             );
 
         }
+
+        // Dashboard loading cannot overwrite adminMessage
 
         await loadDashboard();
 
@@ -806,9 +821,9 @@ $("loginBtn").addEventListener("click", () =>
 
 );
 
-// ==========================================
+// ======================================
 // DASHBOARD
-// ==========================================
+// ======================================
 
 async function loadDashboard() {
 
@@ -821,19 +836,19 @@ async function loadDashboard() {
             occurrences
         ] = await Promise.all([
 
-            rows("branches", "id,code"),
+            getRows("branches", "id,code"),
 
-            rows(
+            getRows(
                 "branch_tasks",
                 "id,branch_id,template_id"
             ),
 
-            rows(
+            getRows(
                 "task_assignments",
                 "id,branch_task_id,employee_id,effective_from,effective_to"
             ),
 
-            rows("task_occurrences", "id")
+            getRows("task_occurrences", "id")
 
         ]);
 
@@ -849,7 +864,7 @@ async function loadDashboard() {
         $("occurrenceCount").textContent =
             occurrences.length;
 
-        const names = new Map(
+        const branchNames = new Map(
             branches.map(branch => [
                 branch.id,
                 branch.code
@@ -862,12 +877,15 @@ async function loadDashboard() {
 
             const row = document.createElement("tr");
 
-            [
-                task.id,
-                names.get(task.branch_id) ||
-                    task.branch_id,
-                task.template_id
-            ].forEach(value => cell(row, value));
+            addCell(row, task.id);
+
+            addCell(
+                row,
+                branchNames.get(task.branch_id) ||
+                    task.branch_id
+            );
+
+            addCell(row, task.template_id);
 
             $("taskTable").appendChild(row);
 
@@ -879,55 +897,55 @@ async function loadDashboard() {
 
             const row = document.createElement("tr");
 
-            [
-                assignment.id,
-                assignment.branch_task_id,
-                assignment.employee_id,
-                assignment.effective_from,
-                assignment.effective_to
-            ].forEach(value => cell(row, value));
+            addCell(row, assignment.id);
+            addCell(row, assignment.branch_task_id);
+            addCell(row, assignment.employee_id);
+            addCell(row, assignment.effective_from);
+            addCell(row, assignment.effective_to);
 
             $("assignmentTable").appendChild(row);
 
         }
 
-        msg(
-            "Dashboard loaded. " +
-            "Lists are limited to 1,000 records."
+        showMessage(
+            "Dashboard loaded successfully."
         );
 
     } catch (error) {
 
-        msg("Dashboard: " + error.message);
+        showMessage(
+            "Dashboard Error: " + error.message
+        );
 
     }
 
 }
 
-// ==========================================
-// UNIVERSAL ADMIN SETUP
-// ==========================================
+// ======================================
+// ADMIN SETUP
+// ======================================
 
-async function loadSetup() {
+async function loadAdminSetup() {
 
     if (!isAdmin) {
         return;
     }
 
-    const [branches, heads] = await Promise.all([
+    const [branches, heads] =
+        await Promise.all([
 
-        rows("branches", "id,code"),
+            getRows("branches", "id,code"),
 
-        rows(
-            "tracker_task_heads",
-            "id,head_name"
-        )
+            getRows(
+                "tracker_task_heads",
+                "id,head_name"
+            )
 
-    ]);
+        ]);
 
     const previousBranch = $("branchSelect").value;
 
-    options(
+    fillSelect(
         "branchSelect",
         branches,
         "code",
@@ -944,7 +962,7 @@ async function loadSetup() {
         $("branchSelect").value = previousBranch;
     }
 
-    options(
+    fillSelect(
         "headSelect",
         heads,
         "head_name",
@@ -952,7 +970,7 @@ async function loadSetup() {
         "Select Task Head"
     );
 
-    options(
+    fillSelect(
         "subHeadSelect",
         heads,
         "head_name",
@@ -964,9 +982,9 @@ async function loadSetup() {
 
 }
 
-// ==========================================
-// BRANCH DROPDOWNS
-// ==========================================
+// ======================================
+// BRANCH OPTIONS
+// ======================================
 
 async function loadBranchOptions() {
 
@@ -974,113 +992,269 @@ async function loadBranchOptions() {
         return;
     }
 
-    const branch = Number(
+    const branchId = Number(
         $("branchSelect").value
     );
 
-    for (const id of [
+    fillSelect(
         "divisionSelect",
+        [],
+        "division_name",
+        "id",
+        "No Division / Global"
+    );
+
+    fillSelect(
         "parentSelect",
+        [],
+        "subtask_name",
+        "id",
+        "No Parent"
+    );
+
+    fillSelect(
         "assignSubSelect",
-        "employeeSelect"
-    ]) {
+        [],
+        "subtask_name",
+        "id",
+        "Select Sub-Task"
+    );
 
-        options(
-            id,
-            [],
-            "name",
-            "id",
-            "Select"
-        );
+    fillSelect(
+        "employeeSelect",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
 
-    }
-
-    if (!branch) {
+    if (!branchId) {
         return;
     }
 
-    try {
+    const [
+        divisions,
+        subtasks,
+        employees
+    ] = await Promise.all([
 
-        const [divisions, subtasks, employees] =
-            await Promise.all([
+        getRows(
+            "tracker_branch_divisions",
+            "id,branch_id,division_name,active"
+        ),
 
-                rows(
-                    "tracker_branch_divisions",
-                    "id,branch_id,division_name,active"
-                ),
+        getRows(
+            "tracker_subtasks",
+            "id,branch_id,head_id,subtask_name,active"
+        ),
 
-                rows(
-                    "tracker_subtasks",
-                    "id,branch_id,head_id,subtask_name,active"
-                ),
+        callRPC(
+            "tracker_v9_branch_employees",
+            {
+                p_branch_id: branchId
+            }
+        )
 
-                rpc(
-                    "tracker_v9_branch_employees",
-                    {
-                        p_branch_id: branch
-                    }
-                )
+    ]);
 
-            ]);
+    fillSelect(
+        "divisionSelect",
+        divisions.filter(
+            item =>
+                item.branch_id === branchId &&
+                item.active
+        ),
+        "division_name",
+        "id",
+        "No Division / Global"
+    );
 
-        options(
-            "divisionSelect",
-            divisions.filter(
-                division =>
-                    division.branch_id === branch &&
-                    division.active
-            ),
-            "division_name",
-            "id",
-            "No division / Global"
-        );
+    fillSelect(
+        "parentSelect",
+        subtasks.filter(
+            item =>
+                item.branch_id === branchId &&
+                item.active
+        ),
+        "subtask_name",
+        "id",
+        "No Parent"
+    );
 
-        options(
-            "parentSelect",
-            subtasks.filter(
-                subtask =>
-                    subtask.branch_id === branch &&
-                    subtask.active
-            ),
-            "subtask_name",
-            "id",
-            "No parent"
-        );
+    fillSelect(
+        "assignSubSelect",
+        subtasks.filter(
+            item =>
+                item.branch_id === branchId &&
+                item.active
+        ),
+        "subtask_name",
+        "id",
+        "Select Sub-Task"
+    );
 
-        options(
-            "assignSubSelect",
-            subtasks.filter(
-                subtask =>
-                    subtask.branch_id === branch &&
-                    subtask.active
-            ),
-            "subtask_name",
-            "id",
-            "Select Sub-Task"
-        );
-
-        options(
-            "employeeSelect",
-            employees || [],
-            "employee_name",
-            "employee_id",
-            "Select Branch Employee"
-        );
-
-    } catch (error) {
-
-        msg(
-            "Setup list error: " +
-            error.message
-        );
-
-    }
+    fillSelect(
+        "employeeSelect",
+        employees || [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
 
 }
 
-// ==========================================
-// REFRESH BUTTONS
-// ==========================================
+// ======================================
+// ADD BRANCH
+// ======================================
+
+$("addBranchBtn").addEventListener("click", () =>
+
+    runButton("addBranchBtn", async () => {
+
+        const code = $("newBranch").value.trim();
+
+        if (!code) {
+            throw new Error("Enter branch code.");
+        }
+
+        const newBranchId = await callRPC(
+            "tracker_v11_add_branch",
+            {
+                p_branch_code: code
+            }
+        );
+
+        await loadAdminSetup();
+
+        $("branchSelect").value =
+            String(newBranchId);
+
+        await loadBranchOptions();
+
+        showAdminMessage(
+            "Branch created successfully: " + code
+        );
+
+    })
+
+);
+
+// ======================================
+// ENABLE TASK HEAD
+// ======================================
+
+$("enableHeadBtn").addEventListener("click", () =>
+
+    runButton("enableHeadBtn", async () => {
+
+        await callRPC(
+            "tracker_v11_enable_head",
+            {
+                p_branch_id:
+                    requiredId("branchSelect"),
+
+                p_head_id:
+                    requiredId("headSelect")
+            }
+        );
+
+        showAdminMessage(
+            "Task Head enabled successfully."
+        );
+
+    })
+
+);
+
+// ======================================
+// ADD SUB-TASK
+// ======================================
+
+$("addSubBtn").addEventListener("click", () =>
+
+    runButton("addSubBtn", async () => {
+
+        const name = $("subName").value.trim();
+
+        if (!name) {
+            throw new Error(
+                "Enter Sub-Task Name."
+            );
+        }
+
+        await callRPC(
+            "tracker_v11_add_subtask",
+            {
+                p_branch_id:
+                    requiredId("branchSelect"),
+
+                p_head_id:
+                    requiredId("subHeadSelect"),
+
+                p_division_id:
+                    optionalId("divisionSelect"),
+
+                p_parent_subtask_id:
+                    optionalId("parentSelect"),
+
+                p_subtask_name: name,
+
+                p_subtask_type:
+                    $("subType").value
+            }
+        );
+
+        $("subName").value = "";
+
+        await loadBranchOptions();
+
+        showAdminMessage(
+            "Sub-Task created successfully."
+        );
+
+    })
+
+);
+
+// ======================================
+// ASSIGN EMPLOYEE
+// ======================================
+
+$("assignBtn").addEventListener("click", () =>
+
+    runButton("assignBtn", async () => {
+
+        if (!$("effectiveDate").value) {
+            throw new Error(
+                "Select Effective Date."
+            );
+        }
+
+        await callRPC(
+            "tracker_v11_assign_employee",
+            {
+                p_subtask_id:
+                    requiredId("assignSubSelect"),
+
+                p_employee_id:
+                    requiredId("employeeSelect"),
+
+                p_effective_from:
+                    $("effectiveDate").value
+            }
+        );
+
+        showAdminMessage(
+            "Employee assigned successfully."
+        );
+
+    })
+
+);
+
+// ======================================
+// REFRESH
+// ======================================
 
 $("refreshBtn").addEventListener(
     "click",
@@ -1089,206 +1263,71 @@ $("refreshBtn").addEventListener(
 
 $("reloadSetupBtn").addEventListener(
     "click",
-    () => busy(
-        $("reloadSetupBtn"),
-        loadSetup
+    () => runButton(
+        "reloadSetupBtn",
+        async () => {
+
+            await loadAdminSetup();
+
+            showAdminMessage(
+                "Admin setup refreshed."
+            );
+
+        }
     )
 );
 
 $("branchSelect").addEventListener(
     "change",
-    loadBranchOptions
-);
+    async () => {
 
-// ==========================================
-// ADD BRANCH
-// ==========================================
-
-$("addBranchBtn").addEventListener(
-    "click",
-    () => busy(
-        $("addBranchBtn"),
-        async () => {
-
-            const code = $("newBranch")
-                .value.trim();
-
-            if (!code) {
-                throw new Error(
-                    "Enter branch code."
-                );
-            }
-
-            const id = await rpc(
-                "tracker_v11_add_branch",
-                {
-                    p_branch_code: code
-                }
-            );
-
-            await loadSetup();
-
-            $("branchSelect").value =
-                String(id);
+        try {
 
             await loadBranchOptions();
 
-            msg("Branch created: " + code);
+        } catch (error) {
 
-        }
-    )
-);
-
-// ==========================================
-// ENABLE TASK HEAD
-// ==========================================
-
-$("enableHeadBtn").addEventListener(
-    "click",
-    () => busy(
-        $("enableHeadBtn"),
-        async () => {
-
-            await rpc(
-                "tracker_v11_enable_head",
-                {
-                    p_branch_id:
-                        selectedNum("branchSelect"),
-
-                    p_head_id:
-                        selectedNum("headSelect")
-                }
-            );
-
-            msg(
-                "Task Head enabled for selected branch."
+            showAdminMessage(
+                "Branch Load Error: " +
+                error.message
             );
 
         }
-    )
+
+    }
 );
 
-// ==========================================
-// ADD SUB-TASK
-// ==========================================
-
-$("addSubBtn").addEventListener(
-    "click",
-    () => busy(
-        $("addSubBtn"),
-        async () => {
-
-            const name = $("subName")
-                .value.trim();
-
-            if (!name) {
-                throw new Error(
-                    "Enter sub-task name."
-                );
-            }
-
-            await rpc(
-                "tracker_v11_add_subtask",
-                {
-                    p_branch_id:
-                        selectedNum("branchSelect"),
-
-                    p_head_id:
-                        selectedNum("subHeadSelect"),
-
-                    p_division_id:
-                        optionalNum("divisionSelect"),
-
-                    p_parent_subtask_id:
-                        optionalNum("parentSelect"),
-
-                    p_subtask_name: name,
-
-                    p_subtask_type:
-                        $("subType").value
-                }
-            );
-
-            $("subName").value = "";
-
-            await loadBranchOptions();
-
-            msg("Sub-task created.");
-
-        }
-    )
-);
-
-// ==========================================
-// ASSIGN EMPLOYEE
-// ==========================================
-
-$("assignBtn").addEventListener(
-    "click",
-    () => busy(
-        $("assignBtn"),
-        async () => {
-
-            if (!$("effectiveDate").value) {
-
-                throw new Error(
-                    "Select effective date."
-                );
-
-            }
-
-            await rpc(
-                "tracker_v11_assign_employee",
-                {
-                    p_subtask_id:
-                        selectedNum("assignSubSelect"),
-
-                    p_employee_id:
-                        selectedNum("employeeSelect"),
-
-                    p_effective_from:
-                        $("effectiveDate").value
-                }
-            );
-
-            msg(
-                "Employee assigned successfully."
-            );
-
-        }
-    )
-);
-
-// ==========================================
+// ======================================
 // LOGOUT
-// ==========================================
+// ======================================
 
-$("logoutBtn").addEventListener(
-    "click",
-    () => busy(
-        $("logoutBtn"),
-        async () => {
+$("logoutBtn").addEventListener("click", () =>
 
-            if (db) {
-                await db.auth.signOut();
-            }
+    runButton("logoutBtn", async () => {
 
-            db = null;
-            isAdmin = false;
-
-            hide("dashboardPanel");
-            hide("logoutBtn");
-            hide("loginPanel");
-
-            show("connectionPanel");
-
-            $("publishableKey").value = "";
-            $("password").value = "";
-
-            msg("Logged out.");
-
+        if (db) {
+            await db.auth.signOut();
         }
-    )
+
+        db = null;
+        isAdmin = false;
+
+        hide("dashboardPanel");
+        hide("adminPanel");
+        hide("logoutBtn");
+        hide("loginPanel");
+
+        show("connectionPanel");
+
+        $("publishableKey").value = "";
+        $("password").value = "";
+
+        showMessage(
+            "Logged out successfully."
+        );
+
+    })
+
 );
 
 </script>
