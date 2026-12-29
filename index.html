@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracker | Task & Performance Management</title>
 
 <style>
@@ -20,88 +20,95 @@ body {
 header {
     background: #07566b;
     color: white;
-    padding: 20px;
+    padding: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-header h1 {
+h1 {
     margin: 0;
     font-size: 25px;
 }
 
 .container {
     max-width: 1200px;
-    margin: 25px auto;
-    padding: 15px;
+    margin: 20px auto;
+    padding: 12px;
 }
 
-.card {
+.card, .stat {
     background: white;
-    padding: 25px;
+    padding: 22px;
     border-radius: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     box-shadow: 0 2px 10px #00000012;
 }
 
-input {
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+input, select {
     width: 100%;
-    padding: 12px;
-    margin: 8px 0 18px;
-    border: 1px solid #ccc;
+    padding: 11px;
+    margin: 6px 0 12px;
+    border: 1px solid #bdcbd1;
     border-radius: 6px;
+    background: white;
+    color: #243447;
 }
 
 button {
     background: #087f8c;
     color: white;
-    padding: 12px 20px;
+    padding: 11px 16px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-}
-
-button:hover {
-    background: #065e69;
+    margin: 4px 4px 4px 0;
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: wait;
 }
 
+.logout {
+    background: #b83b3b;
+}
+
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
 }
 
 .stat {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
     text-align: center;
-    box-shadow: 0 2px 8px #00000010;
 }
 
 .stat h2 {
     color: #087f8c;
-    font-size: 30px;
+}
+
+.table-wrap {
+    overflow-x: auto;
 }
 
 table {
-    width: 100%;
     border-collapse: collapse;
+    width: 100%;
 }
 
 th, td {
-    padding: 12px;
+    padding: 10px;
     border-bottom: 1px solid #ddd;
     text-align: left;
 }
@@ -110,15 +117,11 @@ th {
     background: #e5f1f3;
 }
 
-.table-wrap {
-    overflow-x: auto;
-}
-
 #message {
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 6px;
+    padding: 14px;
     background: #e8f4fa;
+    border-radius: 6px;
+    margin-bottom: 18px;
     white-space: pre-wrap;
 }
 
@@ -126,11 +129,58 @@ th {
     background: #fff3d6;
     padding: 12px;
     border-radius: 6px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
-.logout {
-    background: #b83b3b;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.note {
+    color: #586b78;
+    font-size: 14px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #d7a62c;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #15222a;
+        color: #e7edf1;
+    }
+
+    .card, .stat {
+        background: #24333d;
+    }
+
+    input, select {
+        background: #182831;
+        color: white;
+        border-color: #53656d;
+    }
+
+    th {
+        background: #31515b;
+    }
+
+    #message {
+        background: #224451;
+    }
+
+    .warning {
+        background: #5a4923;
+        color: white;
+    }
+
+    .note {
+        color: #b6c5cc;
+    }
 }
 </style>
 </head>
@@ -139,132 +189,140 @@ th {
 
 <header>
     <h1>Tracker</h1>
-    <button id="logoutBtn" class="logout hidden" onclick="logout()">
+
+    <button
+        id="logoutBtn"
+        class="logout hidden"
+        type="button">
         Logout
     </button>
 </header>
 
-<div class="container">
+<main class="container">
 
     <div class="warning">
-        Tracker V7: Login and database access testing.
-        Task completion and performance editing are not enabled yet.
+        Tracker V12: Configuration setup.
+        Task completion and performance editing are not enabled.
     </div>
 
-    <div id="message">Welcome to Tracker.</div>
+    <div id="message" role="status" aria-live="polite">
+        Welcome to Tracker.
+    </div>
 
-    <!-- SUPABASE CONNECTION -->
+    <!-- DATABASE CONNECTION -->
 
-    <div class="card" id="connectionPanel">
+    <section class="card" id="connectionPanel">
 
         <h2>Connect Database</h2>
 
-        <label>Supabase Project URL</label>
+        <label for="projectURL">
+            Supabase Project URL
+        </label>
 
         <input
-            type="text"
             id="projectURL"
             value="https://akegvxcnsosgmqppawuj.supabase.co"
         >
 
-        <label>Supabase Publishable Key</label>
+        <label for="publishableKey">
+            Supabase Publishable Key
+        </label>
 
         <input
-            type="password"
             id="publishableKey"
-            placeholder="Paste sb_publishable key"
+            type="password"
+            placeholder="sb_publishable_..."
             autocomplete="off"
         >
 
-        <button onclick="connectDatabase()">
+        <button id="connectBtn" type="button">
             Connect
         </button>
 
-        <p>
-            Use only the Publishable Key.
-            Never enter a secret or service_role key.
+        <p class="note">
+            Use publishable/anon key only.
+            Never paste a service_role or secret key.
         </p>
 
-    </div>
+    </section>
 
     <!-- LOGIN -->
 
-    <div class="card hidden" id="loginPanel">
+    <section class="card hidden" id="loginPanel">
 
-        <h2>Employee / Admin Login</h2>
+        <h2>Login</h2>
 
-        <label>Email Address</label>
+        <label for="email">Email</label>
 
         <input
-            type="email"
             id="email"
-            placeholder="Enter email"
+            type="email"
             autocomplete="username"
         >
 
-        <label>Password</label>
+        <label for="password">Password</label>
 
         <input
-            type="password"
             id="password"
-            placeholder="Enter password"
+            type="password"
             autocomplete="current-password"
         >
 
-        <button id="loginBtn" onclick="login()">
+        <button id="loginBtn" type="button">
             Login
         </button>
 
-    </div>
+    </section>
 
     <!-- DASHBOARD -->
 
     <div id="dashboardPanel" class="hidden">
 
-        <div class="card">
+        <section class="card">
 
             <h2>Welcome to Tracker</h2>
 
             <p id="userEmail"></p>
 
-            <button onclick="loadDashboard()">
+            <button id="refreshBtn" type="button">
                 Refresh Dashboard
             </button>
 
-        </div>
+        </section>
 
         <div class="dashboard">
 
             <div class="stat">
-                <p>Visible Branches</p>
+                Visible Branches
                 <h2 id="branchCount">0</h2>
             </div>
 
             <div class="stat">
-                <p>Visible Tasks</p>
+                Visible Tasks
                 <h2 id="taskCount">0</h2>
             </div>
 
             <div class="stat">
-                <p>Visible Assignments</p>
+                Visible Assignments
                 <h2 id="assignmentCount">0</h2>
             </div>
 
             <div class="stat">
-                <p>Task Occurrences</p>
+                Task Occurrences
                 <h2 id="occurrenceCount">0</h2>
             </div>
 
         </div>
 
-        <div class="card">
+        <!-- EXISTING BRANCH TASKS -->
+
+        <section class="card">
 
             <h2>Branch Tasks</h2>
 
             <div class="table-wrap">
 
                 <table>
-
                     <thead>
                         <tr>
                             <th>Task ID</th>
@@ -274,21 +332,21 @@ th {
                     </thead>
 
                     <tbody id="taskTable"></tbody>
-
                 </table>
 
             </div>
 
-        </div>
+        </section>
 
-        <div class="card">
+        <!-- EXISTING ASSIGNMENTS -->
+
+        <section class="card">
 
             <h2>Task Assignments</h2>
 
             <div class="table-wrap">
 
                 <table>
-
                     <thead>
                         <tr>
                             <th>Assignment ID</th>
@@ -300,140 +358,258 @@ th {
                     </thead>
 
                     <tbody id="assignmentTable"></tbody>
-
                 </table>
 
             </div>
 
-        </div>
+        </section>
+
+        <!-- UNIVERSAL ADMIN PANEL -->
+
+        <section id="adminPanel" class="card hidden">
+
+            <h2>Admin | Universal Tracker Setup</h2>
+
+            <p class="note">
+                Only Admin can save configuration through
+                Tracker V11 database functions.
+            </p>
+
+            <div class="grid">
+
+                <!-- BRANCH MASTER -->
+
+                <div>
+
+                    <h3>1. Add Branch</h3>
+
+                    <label for="newBranch">
+                        Branch Code
+                    </label>
+
+                    <input
+                        id="newBranch"
+                        placeholder="e.g. CKY"
+                    >
+
+                    <button id="addBranchBtn" type="button">
+                        Create Branch
+                    </button>
+
+                </div>
+
+                <!-- BRANCH SELECTION -->
+
+                <div>
+
+                    <h3>2. Select Branch</h3>
+
+                    <label for="branchSelect">
+                        Branch
+                    </label>
+
+                    <select id="branchSelect"></select>
+
+                    <button id="reloadSetupBtn" type="button">
+                        Reload Setup Lists
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="grid">
+
+                <!-- TASK HEAD MASTER -->
+
+                <div>
+
+                    <h3>3. Enable Task Head</h3>
+
+                    <label for="headSelect">
+                        Task Head
+                    </label>
+
+                    <select id="headSelect"></select>
+
+                    <button id="enableHeadBtn" type="button">
+                        Enable for Branch
+                    </button>
+
+                </div>
+
+                <!-- SUB TASK MASTER -->
+
+                <div>
+
+                    <h3>4. Add Sub-Task</h3>
+
+                    <label for="subHeadSelect">
+                        Task Head
+                    </label>
+
+                    <select id="subHeadSelect"></select>
+
+                    <label for="divisionSelect">
+                        Division (optional)
+                    </label>
+
+                    <select id="divisionSelect"></select>
+
+                    <label for="parentSelect">
+                        Parent Sub-Task (optional)
+                    </label>
+
+                    <select id="parentSelect"></select>
+
+                    <label for="subName">
+                        Sub-Task Name
+                    </label>
+
+                    <input
+                        id="subName"
+                        placeholder="e.g. BOUAKE / SALES / LOCKER"
+                    >
+
+                    <label for="subType">
+                        Type
+                    </label>
+
+                    <select id="subType">
+
+                        <option value="custom">Custom</option>
+                        <option value="global">Global</option>
+                        <option value="division">Division</option>
+                        <option value="location">Location</option>
+                        <option value="cash_book">Cash Book</option>
+                        <option value="report">Report</option>
+
+                    </select>
+
+                    <button id="addSubBtn" type="button">
+                        Add Sub-Task
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- EMPLOYEE ASSIGNMENT -->
+
+            <h3>5. Assign Responsible Employee</h3>
+
+            <div class="grid">
+
+                <div>
+
+                    <label for="assignSubSelect">
+                        Sub-Task
+                    </label>
+
+                    <select id="assignSubSelect"></select>
+
+                </div>
+
+                <div>
+
+                    <label for="employeeSelect">
+                        Branch Employee
+                    </label>
+
+                    <select id="employeeSelect"></select>
+
+                </div>
+
+                <div>
+
+                    <label for="effectiveDate">
+                        Effective From
+                    </label>
+
+                    <input
+                        id="effectiveDate"
+                        type="date"
+                    >
+
+                </div>
+
+            </div>
+
+            <button id="assignBtn" type="button">
+                Save Assignment
+            </button>
+
+            <p class="note">
+                Employee dropdown includes employees with
+                active branch membership.
+                Overlapping assignments are rejected by
+                the V11 database function.
+            </p>
+
+            <p class="note">
+                Adding divisions, assigning employees to branches,
+                and employee transfers need additional
+                Admin functions.
+            </p>
+
+        </section>
 
     </div>
 
-</div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
 <script>
 
 let db = null;
+let isAdmin = false;
 
-function showMessage(text) {
-    document.getElementById("message").textContent = text;
-}
+const $ = id => document.getElementById(id);
 
 function show(id) {
-    document.getElementById(id).classList.remove("hidden");
+    $(id).classList.remove("hidden");
 }
 
 function hide(id) {
-    document.getElementById(id).classList.add("hidden");
+    $(id).classList.add("hidden");
 }
 
-function connectDatabase() {
+function msg(text) {
+    $("message").textContent = text;
+}
 
-    try {
+function options(id, rows, label, value, blank) {
 
-        if (!window.supabase || !window.supabase.createClient) {
-            throw new Error(
-                "Supabase library did not load. Check internet access."
-            );
-        }
+    const element = $(id);
 
-        const url = document.getElementById("projectURL")
-            .value.trim();
+    element.replaceChildren();
 
-        const key = document.getElementById("publishableKey")
-            .value.trim();
+    if (blank !== undefined) {
 
-        if (!url || !key) {
-            throw new Error("Enter Project URL and Publishable Key.");
-        }
+        const option = document.createElement("option");
 
-        if (
-            !key.startsWith("sb_publishable_") &&
-            !key.startsWith("eyJ")
-        ) {
-            throw new Error(
-                "Invalid key type. Use Publishable or legacy anon key."
-            );
-        }
+        option.value = "";
+        option.textContent = blank;
 
-        db = window.supabase.createClient(url, key, {
-            auth: {
-                persistSession: false,
-                autoRefreshToken: false,
-                detectSessionInUrl: false
-            }
-        });
+        element.appendChild(option);
 
-        hide("connectionPanel");
-        show("loginPanel");
+    }
 
-        showMessage("Database client initialized. Please login.");
+    for (const row of rows) {
 
-    } catch (error) {
+        const option = document.createElement("option");
 
-        showMessage("Connection Error: " + error.message);
+        option.value = String(row[value]);
+        option.textContent = String(row[label]);
+
+        element.appendChild(option);
 
     }
 
 }
 
-async function login() {
-
-    if (!db) {
-        showMessage("Connect database first.");
-        return;
-    }
-
-    const email = document.getElementById("email")
-        .value.trim();
-
-    const password = document.getElementById("password")
-        .value;
-
-    const button = document.getElementById("loginBtn");
-
-    button.disabled = true;
-
-    try {
-
-        const { data, error } =
-            await db.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
-
-        if (error) {
-            throw error;
-        }
-
-        document.getElementById("password").value = "";
-
-        hide("loginPanel");
-        show("dashboardPanel");
-        show("logoutBtn");
-
-        document.getElementById("userEmail").textContent =
-            "Logged in as: " + data.user.email;
-
-        showMessage("Login successful.");
-
-        await loadDashboard();
-
-    } catch (error) {
-
-        showMessage("Login Error: " + error.message);
-
-    } finally {
-
-        button.disabled = false;
-
-    }
-
-}
-
-async function getRows(table, columns) {
+async function rows(table, columns) {
 
     const { data, error } = await db
         .from(table)
@@ -448,22 +624,195 @@ async function getRows(table, columns) {
 
 }
 
-function addCell(row, value) {
+async function rpc(name, args = {}) {
 
-    const cell = document.createElement("td");
+    const { data, error } = await db.rpc(name, args);
 
-    cell.textContent =
-        value === null || value === undefined ? "" : String(value);
+    if (error) {
+        throw error;
+    }
 
-    row.appendChild(cell);
+    return data;
 
 }
+
+function cell(row, value) {
+
+    const td = document.createElement("td");
+
+    td.textContent = value ?? "";
+
+    row.appendChild(td);
+
+}
+
+async function busy(button, action) {
+
+    button.disabled = true;
+
+    try {
+        await action();
+    } catch (error) {
+        msg("Error: " + error.message);
+    } finally {
+        button.disabled = false;
+    }
+
+}
+
+function selectedNum(id) {
+
+    const number = Number($(id).value);
+
+    if (
+        !Number.isSafeInteger(number) ||
+        number <= 0
+    ) {
+        throw new Error("Select a valid " + id);
+    }
+
+    return number;
+
+}
+
+function optionalNum(id) {
+
+    return $(id).value
+        ? selectedNum(id)
+        : null;
+
+}
+
+// ==========================================
+// CONNECT DATABASE
+// ==========================================
+
+$("connectBtn").addEventListener("click", () => {
+
+    try {
+
+        if (!window.supabase?.createClient) {
+            throw new Error(
+                "Supabase library did not load."
+            );
+        }
+
+        const url = $("projectURL").value.trim();
+        const key = $("publishableKey").value.trim();
+
+        if (!url || !key) {
+            throw new Error("Enter URL and key.");
+        }
+
+        if (
+            !key.startsWith("sb_publishable_") &&
+            !key.startsWith("eyJ")
+        ) {
+            throw new Error(
+                "Use publishable or legacy anon key."
+            );
+        }
+
+        db = window.supabase.createClient(
+            url,
+            key,
+            {
+                auth: {
+                    persistSession: false,
+                    autoRefreshToken: false,
+                    detectSessionInUrl: false
+                }
+            }
+        );
+
+        hide("connectionPanel");
+        show("loginPanel");
+
+        msg("Connected. Please login.");
+
+    } catch (error) {
+
+        msg(error.message);
+
+    }
+
+});
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+$("loginBtn").addEventListener("click", () =>
+
+    busy($("loginBtn"), async () => {
+
+        if (!db) {
+            throw new Error("Connect first.");
+        }
+
+        const { data, error } =
+            await db.auth.signInWithPassword({
+
+                email: $("email").value.trim(),
+                password: $("password").value
+
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        $("password").value = "";
+
+        $("userEmail").textContent =
+            "Logged in as: " + data.user.email;
+
+        hide("loginPanel");
+        show("dashboardPanel");
+        show("logoutBtn");
+
+        try {
+
+            isAdmin = await rpc(
+                "tracker_v11_is_admin"
+            );
+
+            if (isAdmin) {
+
+                show("adminPanel");
+
+                await loadSetup();
+
+            } else {
+
+                hide("adminPanel");
+
+            }
+
+        } catch (error) {
+
+            hide("adminPanel");
+
+            msg(
+                "Admin check unavailable: " +
+                error.message
+            );
+
+        }
+
+        await loadDashboard();
+
+    })
+
+);
+
+// ==========================================
+// DASHBOARD
+// ==========================================
 
 async function loadDashboard() {
 
     try {
-
-        showMessage("Loading permitted database records...");
 
         const [
             branches,
@@ -472,130 +821,475 @@ async function loadDashboard() {
             occurrences
         ] = await Promise.all([
 
-            getRows("branches", "id,code"),
+            rows("branches", "id,code"),
 
-            getRows(
+            rows(
                 "branch_tasks",
                 "id,branch_id,template_id"
             ),
 
-            getRows(
+            rows(
                 "task_assignments",
                 "id,branch_task_id,employee_id,effective_from,effective_to"
             ),
 
-            getRows("task_occurrences", "id")
+            rows("task_occurrences", "id")
 
         ]);
 
-        document.getElementById("branchCount").textContent =
+        $("branchCount").textContent =
             branches.length;
 
-        document.getElementById("taskCount").textContent =
+        $("taskCount").textContent =
             tasks.length;
 
-        document.getElementById("assignmentCount").textContent =
+        $("assignmentCount").textContent =
             assignments.length;
 
-        document.getElementById("occurrenceCount").textContent =
+        $("occurrenceCount").textContent =
             occurrences.length;
 
-        const branchNames = new Map(
+        const names = new Map(
             branches.map(branch => [
                 branch.id,
                 branch.code
             ])
         );
 
-        const taskTable =
-            document.getElementById("taskTable");
+        $("taskTable").replaceChildren();
 
-        taskTable.replaceChildren();
-
-        tasks.forEach(task => {
+        for (const task of tasks) {
 
             const row = document.createElement("tr");
 
-            addCell(row, task.id);
+            [
+                task.id,
+                names.get(task.branch_id) ||
+                    task.branch_id,
+                task.template_id
+            ].forEach(value => cell(row, value));
 
-            addCell(
-                row,
-                branchNames.get(task.branch_id) || task.branch_id
-            );
+            $("taskTable").appendChild(row);
 
-            addCell(row, task.template_id);
+        }
 
-            taskTable.appendChild(row);
+        $("assignmentTable").replaceChildren();
 
-        });
-
-        const assignmentTable =
-            document.getElementById("assignmentTable");
-
-        assignmentTable.replaceChildren();
-
-        assignments.forEach(assignment => {
+        for (const assignment of assignments) {
 
             const row = document.createElement("tr");
 
-            addCell(row, assignment.id);
+            [
+                assignment.id,
+                assignment.branch_task_id,
+                assignment.employee_id,
+                assignment.effective_from,
+                assignment.effective_to
+            ].forEach(value => cell(row, value));
 
-            addCell(row, assignment.branch_task_id);
+            $("assignmentTable").appendChild(row);
 
-            addCell(row, assignment.employee_id);
+        }
 
-            addCell(row, assignment.effective_from);
-
-            addCell(row, assignment.effective_to);
-
-            assignmentTable.appendChild(row);
-
-        });
-
-        showMessage(
-            "Dashboard loaded successfully. " +
-            "Only database-permitted records are displayed. " +
-            "Lists are limited to 1,000 records each."
+        msg(
+            "Dashboard loaded. " +
+            "Lists are limited to 1,000 records."
         );
 
     } catch (error) {
 
-        showMessage(
-            "Database Error: " + error.message
-        );
+        msg("Dashboard: " + error.message);
 
     }
 
 }
 
-async function logout() {
+// ==========================================
+// UNIVERSAL ADMIN SETUP
+// ==========================================
+
+async function loadSetup() {
+
+    if (!isAdmin) {
+        return;
+    }
+
+    const [branches, heads] = await Promise.all([
+
+        rows("branches", "id,code"),
+
+        rows(
+            "tracker_task_heads",
+            "id,head_name"
+        )
+
+    ]);
+
+    const previousBranch = $("branchSelect").value;
+
+    options(
+        "branchSelect",
+        branches,
+        "code",
+        "id",
+        "Select Branch"
+    );
+
+    if (
+        branches.some(
+            branch =>
+                String(branch.id) === previousBranch
+        )
+    ) {
+        $("branchSelect").value = previousBranch;
+    }
+
+    options(
+        "headSelect",
+        heads,
+        "head_name",
+        "id",
+        "Select Task Head"
+    );
+
+    options(
+        "subHeadSelect",
+        heads,
+        "head_name",
+        "id",
+        "Select Task Head"
+    );
+
+    await loadBranchOptions();
+
+}
+
+// ==========================================
+// BRANCH DROPDOWNS
+// ==========================================
+
+async function loadBranchOptions() {
+
+    if (!isAdmin) {
+        return;
+    }
+
+    const branch = Number(
+        $("branchSelect").value
+    );
+
+    for (const id of [
+        "divisionSelect",
+        "parentSelect",
+        "assignSubSelect",
+        "employeeSelect"
+    ]) {
+
+        options(
+            id,
+            [],
+            "name",
+            "id",
+            "Select"
+        );
+
+    }
+
+    if (!branch) {
+        return;
+    }
 
     try {
 
-        if (db) {
-            await db.auth.signOut();
-        }
+        const [divisions, subtasks, employees] =
+            await Promise.all([
 
-        hide("dashboardPanel");
-        hide("logoutBtn");
-        hide("loginPanel");
+                rows(
+                    "tracker_branch_divisions",
+                    "id,branch_id,division_name,active"
+                ),
 
-        show("connectionPanel");
+                rows(
+                    "tracker_subtasks",
+                    "id,branch_id,head_id,subtask_name,active"
+                ),
 
-        document.getElementById("publishableKey").value = "";
-        document.getElementById("password").value = "";
+                rpc(
+                    "tracker_v9_branch_employees",
+                    {
+                        p_branch_id: branch
+                    }
+                )
 
-        db = null;
+            ]);
 
-        showMessage("Logged out successfully.");
+        options(
+            "divisionSelect",
+            divisions.filter(
+                division =>
+                    division.branch_id === branch &&
+                    division.active
+            ),
+            "division_name",
+            "id",
+            "No division / Global"
+        );
+
+        options(
+            "parentSelect",
+            subtasks.filter(
+                subtask =>
+                    subtask.branch_id === branch &&
+                    subtask.active
+            ),
+            "subtask_name",
+            "id",
+            "No parent"
+        );
+
+        options(
+            "assignSubSelect",
+            subtasks.filter(
+                subtask =>
+                    subtask.branch_id === branch &&
+                    subtask.active
+            ),
+            "subtask_name",
+            "id",
+            "Select Sub-Task"
+        );
+
+        options(
+            "employeeSelect",
+            employees || [],
+            "employee_name",
+            "employee_id",
+            "Select Branch Employee"
+        );
 
     } catch (error) {
 
-        showMessage("Logout Error: " + error.message);
+        msg(
+            "Setup list error: " +
+            error.message
+        );
 
     }
 
 }
+
+// ==========================================
+// REFRESH BUTTONS
+// ==========================================
+
+$("refreshBtn").addEventListener(
+    "click",
+    loadDashboard
+);
+
+$("reloadSetupBtn").addEventListener(
+    "click",
+    () => busy(
+        $("reloadSetupBtn"),
+        loadSetup
+    )
+);
+
+$("branchSelect").addEventListener(
+    "change",
+    loadBranchOptions
+);
+
+// ==========================================
+// ADD BRANCH
+// ==========================================
+
+$("addBranchBtn").addEventListener(
+    "click",
+    () => busy(
+        $("addBranchBtn"),
+        async () => {
+
+            const code = $("newBranch")
+                .value.trim();
+
+            if (!code) {
+                throw new Error(
+                    "Enter branch code."
+                );
+            }
+
+            const id = await rpc(
+                "tracker_v11_add_branch",
+                {
+                    p_branch_code: code
+                }
+            );
+
+            await loadSetup();
+
+            $("branchSelect").value =
+                String(id);
+
+            await loadBranchOptions();
+
+            msg("Branch created: " + code);
+
+        }
+    )
+);
+
+// ==========================================
+// ENABLE TASK HEAD
+// ==========================================
+
+$("enableHeadBtn").addEventListener(
+    "click",
+    () => busy(
+        $("enableHeadBtn"),
+        async () => {
+
+            await rpc(
+                "tracker_v11_enable_head",
+                {
+                    p_branch_id:
+                        selectedNum("branchSelect"),
+
+                    p_head_id:
+                        selectedNum("headSelect")
+                }
+            );
+
+            msg(
+                "Task Head enabled for selected branch."
+            );
+
+        }
+    )
+);
+
+// ==========================================
+// ADD SUB-TASK
+// ==========================================
+
+$("addSubBtn").addEventListener(
+    "click",
+    () => busy(
+        $("addSubBtn"),
+        async () => {
+
+            const name = $("subName")
+                .value.trim();
+
+            if (!name) {
+                throw new Error(
+                    "Enter sub-task name."
+                );
+            }
+
+            await rpc(
+                "tracker_v11_add_subtask",
+                {
+                    p_branch_id:
+                        selectedNum("branchSelect"),
+
+                    p_head_id:
+                        selectedNum("subHeadSelect"),
+
+                    p_division_id:
+                        optionalNum("divisionSelect"),
+
+                    p_parent_subtask_id:
+                        optionalNum("parentSelect"),
+
+                    p_subtask_name: name,
+
+                    p_subtask_type:
+                        $("subType").value
+                }
+            );
+
+            $("subName").value = "";
+
+            await loadBranchOptions();
+
+            msg("Sub-task created.");
+
+        }
+    )
+);
+
+// ==========================================
+// ASSIGN EMPLOYEE
+// ==========================================
+
+$("assignBtn").addEventListener(
+    "click",
+    () => busy(
+        $("assignBtn"),
+        async () => {
+
+            if (!$("effectiveDate").value) {
+
+                throw new Error(
+                    "Select effective date."
+                );
+
+            }
+
+            await rpc(
+                "tracker_v11_assign_employee",
+                {
+                    p_subtask_id:
+                        selectedNum("assignSubSelect"),
+
+                    p_employee_id:
+                        selectedNum("employeeSelect"),
+
+                    p_effective_from:
+                        $("effectiveDate").value
+                }
+            );
+
+            msg(
+                "Employee assigned successfully."
+            );
+
+        }
+    )
+);
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+$("logoutBtn").addEventListener(
+    "click",
+    () => busy(
+        $("logoutBtn"),
+        async () => {
+
+            if (db) {
+                await db.auth.signOut();
+            }
+
+            db = null;
+            isAdmin = false;
+
+            hide("dashboardPanel");
+            hide("logoutBtn");
+            hide("loginPanel");
+
+            show("connectionPanel");
+
+            $("publishableKey").value = "";
+            $("password").value = "";
+
+            msg("Logged out.");
+
+        }
+    )
+);
 
 </script>
 
