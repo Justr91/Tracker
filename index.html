@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracker | Task & Performance Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #243447;
+}
+
+header {
+    background: #07566b;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #087f8c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #065e69;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.hidden {
+    display: none;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.stat h2 {
+    color: #087f8c;
+    font-size: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #e5f1f3;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+#message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #e8f4fa;
+    white-space: pre-wrap;
+}
+
+.warning {
+    background: #fff3d6;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.logout {
+    background: #b83b3b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tracker</h1>
+    <button id="logoutBtn" class="logout hidden" onclick="logout()">
+        Logout
+    </button>
+</header>
+
+<div class="container">
+
+    <div class="warning">
+        Tracker V7: Login and database access testing.
+        Task completion and performance editing are not enabled yet.
+    </div>
+
+    <div id="message">Welcome to Tracker.</div>
+
+    <!-- SUPABASE CONNECTION -->
+
+    <div class="card" id="connectionPanel">
+
+        <h2>Connect Database</h2>
+
+        <label>Supabase Project URL</label>
+
+        <input
+            type="text"
+            id="projectURL"
+            value="https://akegvxcnsosgmqppawuj.supabase.co"
+        >
+
+        <label>Supabase Publishable Key</label>
+
+        <input
+            type="password"
+            id="publishableKey"
+            placeholder="Paste sb_publishable key"
+            autocomplete="off"
+        >
+
+        <button onclick="connectDatabase()">
+            Connect
+        </button>
+
+        <p>
+            Use only the Publishable Key.
+            Never enter a secret or service_role key.
+        </p>
+
+    </div>
+
+    <!-- LOGIN -->
+
+    <div class="card hidden" id="loginPanel">
+
+        <h2>Employee / Admin Login</h2>
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter email"
+            autocomplete="username"
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+        >
+
+        <button id="loginBtn" onclick="login()">
+            Login
+        </button>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div id="dashboardPanel" class="hidden">
+
+        <div class="card">
+
+            <h2>Welcome to Tracker</h2>
+
+            <p id="userEmail"></p>
+
+            <button onclick="loadDashboard()">
+                Refresh Dashboard
+            </button>
+
+        </div>
+
+        <div class="dashboard">
+
+            <div class="stat">
+                <p>Visible Branches</p>
+                <h2 id="branchCount">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Visible Tasks</p>
+                <h2 id="taskCount">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Visible Assignments</p>
+                <h2 id="assignmentCount">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Task Occurrences</p>
+                <h2 id="occurrenceCount">0</h2>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Branch Tasks</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Task ID</th>
+                            <th>Branch</th>
+                            <th>Template ID</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="taskTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Task Assignments</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Assignment ID</th>
+                            <th>Task ID</th>
+                            <th>Employee ID</th>
+                            <th>Effective From</th>
+                            <th>Effective To</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<script>
+
+let db = null;
+
+function showMessage(text) {
+    document.getElementById("message").textContent = text;
+}
+
+function show(id) {
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function hide(id) {
+    document.getElementById(id).classList.add("hidden");
+}
+
+function connectDatabase() {
+
+    try {
+
+        if (!window.supabase || !window.supabase.createClient) {
+            throw new Error(
+                "Supabase library did not load. Check internet access."
+            );
+        }
+
+        const url = document.getElementById("projectURL")
+            .value.trim();
+
+        const key = document.getElementById("publishableKey")
+            .value.trim();
+
+        if (!url || !key) {
+            throw new Error("Enter Project URL and Publishable Key.");
+        }
+
+        if (
+            !key.startsWith("sb_publishable_") &&
+            !key.startsWith("eyJ")
+        ) {
+            throw new Error(
+                "Invalid key type. Use Publishable or legacy anon key."
+            );
+        }
+
+        db = window.supabase.createClient(url, key, {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false
+            }
+        });
+
+        hide("connectionPanel");
+        show("loginPanel");
+
+        showMessage("Database client initialized. Please login.");
+
+    } catch (error) {
+
+        showMessage("Connection Error: " + error.message);
+
+    }
+
+}
+
+async function login() {
+
+    if (!db) {
+        showMessage("Connect database first.");
+        return;
+    }
+
+    const email = document.getElementById("email")
+        .value.trim();
+
+    const password = document.getElementById("password")
+        .value;
+
+    const button = document.getElementById("loginBtn");
+
+    button.disabled = true;
+
+    try {
+
+        const { data, error } =
+            await db.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        document.getElementById("password").value = "";
+
+        hide("loginPanel");
+        show("dashboardPanel");
+        show("logoutBtn");
+
+        document.getElementById("userEmail").textContent =
+            "Logged in as: " + data.user.email;
+
+        showMessage("Login successful.");
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        showMessage("Login Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+async function getRows(table, columns) {
+
+    const { data, error } = await db
+        .from(table)
+        .select(columns)
+        .limit(1000);
+
+    if (error) {
+        throw new Error(table + ": " + error.message);
+    }
+
+    return data || [];
+
+}
+
+function addCell(row, value) {
+
+    const cell = document.createElement("td");
+
+    cell.textContent =
+        value === null || value === undefined ? "" : String(value);
+
+    row.appendChild(cell);
+
+}
+
+async function loadDashboard() {
+
+    try {
+
+        showMessage("Loading permitted database records...");
+
+        const [
+            branches,
+            tasks,
+            assignments,
+            occurrences
+        ] = await Promise.all([
+
+            getRows("branches", "id,code"),
+
+            getRows(
+                "branch_tasks",
+                "id,branch_id,template_id"
+            ),
+
+            getRows(
+                "task_assignments",
+                "id,branch_task_id,employee_id,effective_from,effective_to"
+            ),
+
+            getRows("task_occurrences", "id")
+
+        ]);
+
+        document.getElementById("branchCount").textContent =
+            branches.length;
+
+        document.getElementById("taskCount").textContent =
+            tasks.length;
+
+        document.getElementById("assignmentCount").textContent =
+            assignments.length;
+
+        document.getElementById("occurrenceCount").textContent =
+            occurrences.length;
+
+        const branchNames = new Map(
+            branches.map(branch => [
+                branch.id,
+                branch.code
+            ])
+        );
+
+        const taskTable =
+            document.getElementById("taskTable");
+
+        taskTable.replaceChildren();
+
+        tasks.forEach(task => {
+
+            const row = document.createElement("tr");
+
+            addCell(row, task.id);
+
+            addCell(
+                row,
+                branchNames.get(task.branch_id) || task.branch_id
+            );
+
+            addCell(row, task.template_id);
+
+            taskTable.appendChild(row);
+
+        });
+
+        const assignmentTable =
+            document.getElementById("assignmentTable");
+
+        assignmentTable.replaceChildren();
+
+        assignments.forEach(assignment => {
+
+            const row = document.createElement("tr");
+
+            addCell(row, assignment.id);
+
+            addCell(row, assignment.branch_task_id);
+
+            addCell(row, assignment.employee_id);
+
+            addCell(row, assignment.effective_from);
+
+            addCell(row, assignment.effective_to);
+
+            assignmentTable.appendChild(row);
+
+        });
+
+        showMessage(
+            "Dashboard loaded successfully. " +
+            "Only database-permitted records are displayed. " +
+            "Lists are limited to 1,000 records each."
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "Database Error: " + error.message
+        );
+
+    }
+
+}
+
+async function logout() {
+
+    try {
+
+        if (db) {
+            await db.auth.signOut();
+        }
+
+        hide("dashboardPanel");
+        hide("logoutBtn");
+        hide("loginPanel");
+
+        show("connectionPanel");
+
+        document.getElementById("publishableKey").value = "";
+        document.getElementById("password").value = "";
+
+        db = null;
+
+        showMessage("Logged out successfully.");
+
+    } catch (error) {
+
+        showMessage("Logout Error: " + error.message);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
