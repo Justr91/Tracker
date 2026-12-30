@@ -4,102 +4,384 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Tracker | Task & Performance Management</title>
+
 <style>
 *{box-sizing:border-box}
+
 :root{
---bg:#f5f7fb;--card:#fff;--text:#172b4d;--muted:#52647a;
---primary:#123c70;--primary-hover:#09294e;--header:#102f59;
---soft:#e8f0fa;--border:#d6e0ed;--input:#fff;
---success:#167447;--danger:#b83b3b;--warn:#fff3d6;
---selected:#dceafb;--shadow:0 2px 12px #142d4a12
+--bg:#f5f7fb;
+--card:#fff;
+--text:#172b4d;
+--muted:#52647a;
+--primary:#123c70;
+--primary-hover:#09294e;
+--header:#102f59;
+--soft:#e8f0fa;
+--border:#d6e0ed;
+--input:#fff;
+--success:#167447;
+--danger:#b83b3b;
+--warn:#fff3d6;
+--selected:#dceafb;
+--shadow:0 2px 12px #142d4a12
 }
+
 body[data-theme="emerald"]{
---primary:#17694f;--primary-hover:#0e4c39;--header:#11543f;
---soft:#e4f5ed;--border:#cfe7dc;--selected:#d8f0e3
+--primary:#17694f;
+--primary-hover:#0e4c39;
+--header:#11543f;
+--soft:#e4f5ed;
+--border:#cfe7dc;
+--selected:#d8f0e3
 }
+
 body[data-theme="purple"]{
---primary:#6742a4;--primary-hover:#4a2e79;--header:#503080;
---soft:#f0eafa;--border:#ded4ee;--selected:#e8ddf8
+--primary:#6742a4;
+--primary-hover:#4a2e79;
+--header:#503080;
+--soft:#f0eafa;
+--border:#ded4ee;
+--selected:#e8ddf8
 }
+
 body[data-theme="ocean"]{
---primary:#087f8c;--primary-hover:#065e69;--header:#07566b;
---soft:#e5f3f5;--border:#cbe3e7;--selected:#d7edf0
+--primary:#087f8c;
+--primary-hover:#065e69;
+--header:#07566b;
+--soft:#e5f3f5;
+--border:#cbe3e7;
+--selected:#d7edf0
 }
+
 body[data-theme="dark"]{
---bg:#15222a;--card:#24333d;--text:#e7edf1;--muted:#b6c5cc;
---primary:#087f8c;--primary-hover:#065e69;--header:#07566b;
---soft:#31515b;--border:#53656d;--input:#182831;
---success:#83dfae;--danger:#ff9e9e;--warn:#5a4923;
---selected:#285765;--shadow:0 2px 12px #0003
+--bg:#15222a;
+--card:#24333d;
+--text:#e7edf1;
+--muted:#b6c5cc;
+--primary:#087f8c;
+--primary-hover:#065e69;
+--header:#07566b;
+--soft:#31515b;
+--border:#53656d;
+--input:#182831;
+--success:#83dfae;
+--danger:#ff9e9e;
+--warn:#5a4923;
+--selected:#285765;
+--shadow:0 2px 12px #0003
 }
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--header);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text)
+}
+
+header{
+background:var(--header);
+color:#fff;
+padding:18px 24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
+
 header h1{margin:0;font-size:25px}
-.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.header-actions label{color:white}
-.header-actions select{width:auto;min-width:165px;margin:0;padding:9px}
-.container{max-width:1200px;margin:25px auto;padding:15px}
-.card{background:var(--card);padding:25px;border-radius:10px;margin-bottom:20px;box-shadow:var(--shadow)}
-input,select{width:100%;padding:12px;margin:8px 0 18px;border:1px solid var(--border);border-radius:6px;background:var(--input);color:var(--text)}
-input[readonly]{opacity:.8}
-label{display:block;font-weight:bold}
-button{background:var(--primary);color:#fff;padding:12px 20px;border:0;border-radius:6px;cursor:pointer;margin:4px}
-button:hover{background:var(--primary-hover)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.hidden{display:none!important}
-.dashboard,.preview-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
-.stat,.preview-stat{background:var(--soft);padding:20px;border-radius:10px;text-align:center}
-.stat h2,.preview-stat strong{color:var(--primary);font-size:28px;display:block}
-body[data-theme="dark"] .stat h2,
-body[data-theme="dark"] .preview-stat strong{color:#b4edf0}
-table{width:100%;border-collapse:collapse}
-th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
-th{background:var(--soft)}
-.table-wrap{overflow-x:auto}
-#message,#adminMessage,#previewMessage,#bulkMessage,#transferMessage,#headMessage{
-padding:15px;margin-bottom:20px;border-radius:6px;background:var(--soft);white-space:pre-wrap
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap
 }
-.warning{background:var(--warn);padding:12px;border-radius:6px;margin-bottom:20px}
+
+.header-actions label{color:white}
+
+.header-actions select{
+width:auto;
+min-width:165px;
+margin:0;
+padding:9px
+}
+
+.container{
+max-width:1200px;
+margin:25px auto;
+padding:15px
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:var(--shadow)
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0 18px;
+border:1px solid var(--border);
+border-radius:6px;
+background:var(--input);
+color:var(--text)
+}
+
+input[readonly]{opacity:.8}
+
+label{
+display:block;
+font-weight:bold
+}
+
+button{
+background:var(--primary);
+color:#fff;
+padding:12px 20px;
+border:0;
+border-radius:6px;
+cursor:pointer;
+margin:4px
+}
+
+button:hover{
+background:var(--primary-hover)
+}
+
+button:disabled{
+opacity:.55;
+cursor:not-allowed
+}
+
+.hidden{display:none!important}
+
+.dashboard,.preview-summary{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+margin-bottom:20px
+}
+
+.stat,.preview-stat{
+background:var(--soft);
+padding:20px;
+border-radius:10px;
+text-align:center
+}
+
+.stat h2,.preview-stat strong{
+color:var(--primary);
+font-size:28px;
+display:block
+}
+
+body[data-theme="dark"] .stat h2,
+body[data-theme="dark"] .preview-stat strong{
+color:#b4edf0
+}
+
+table{
+width:100%;
+border-collapse:collapse
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid var(--border);
+text-align:left
+}
+
+th{background:var(--soft)}
+
+.table-wrap{overflow-x:auto}
+
+#message,
+#adminMessage,
+#previewMessage,
+#bulkMessage,
+#transferMessage,
+#headMessage{
+padding:15px;
+margin-bottom:20px;
+border-radius:6px;
+background:var(--soft);
+white-space:pre-wrap
+}
+
+.warning{
+background:var(--warn);
+padding:12px;
+border-radius:6px;
+margin-bottom:20px
+}
+
 .logout{background:#b83b3b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.note{font-size:14px;color:var(--muted)}
-.section-divider{border:0;border-top:1px solid var(--border);margin:30px 0}
-.status-assigned{color:var(--success);font-weight:bold}
-.status-unassigned{color:var(--danger);font-weight:bold}
-.status-conflict{color:#c78c20;font-weight:bold}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px
+}
+
+.note{
+font-size:14px;
+color:var(--muted)
+}
+
+.section-divider{
+border:0;
+border-top:1px solid var(--border);
+margin:30px 0
+}
+
+.status-assigned{
+color:var(--success);
+font-weight:bold
+}
+
+.status-unassigned{
+color:var(--danger);
+font-weight:bold
+}
+
+.status-conflict{
+color:#c78c20;
+font-weight:bold
+}
+
 .preview-row{cursor:pointer}
 .preview-row:hover{background:var(--soft)}
 .preview-row.selected{background:var(--selected)}
-.preview-detail{background:var(--soft);padding:15px;border-radius:8px;margin-top:15px}
+
+.preview-detail{
+background:var(--soft);
+padding:15px;
+border-radius:8px;
+margin-top:15px
+}
+
 .preview-detail p{margin:8px 0}
-.bulk-check{width:20px;height:20px;margin:0;cursor:pointer}
-.bulk-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.bulk-check{
+width:20px;
+height:20px;
+margin:0;
+cursor:pointer
+}
+
+.bulk-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center
+}
+
 .bulk-confirm{background:#167447}
 .bulk-confirm:hover{background:#105735}
 .bulk-cancel{background:#697985}
-.bulk-summary{font-weight:bold;padding:12px;background:var(--soft);border-radius:6px;margin:12px 0}
-.local-message{padding:10px 12px;margin:10px 0;border-radius:6px;background:var(--soft);white-space:pre-wrap}
-.local-message.error{color:var(--danger);font-weight:bold}
-.local-message.success{color:var(--success);font-weight:bold}
+
+.bulk-summary{
+font-weight:bold;
+padding:12px;
+background:var(--soft);
+border-radius:6px;
+margin:12px 0
+}
+
+.local-message{
+padding:10px 12px;
+margin:10px 0;
+border-radius:6px;
+background:var(--soft);
+white-space:pre-wrap
+}
+
+.local-message.error{
+color:var(--danger);
+font-weight:bold
+}
+
+.local-message.success{
+color:var(--success);
+font-weight:bold
+}
+
 .head-disabled{opacity:.75}
-.head-actions{display:flex;gap:6px;flex-wrap:wrap}
-.head-actions button{padding:8px 12px;font-size:13px}
+
+.head-actions{
+display:flex;
+gap:6px;
+flex-wrap:wrap
+}
+
+.head-actions button{
+padding:8px 12px;
+font-size:13px
+}
+
 .head-disable{background:#b83b3b}
 .head-disable:hover{background:#922d2d}
 .head-enable{background:#167447}
 .head-enable:hover{background:#105735}
-button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #d7a62c}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+tr:focus-visible{
+outline:3px solid #d7a62c
+}
+
 @media(max-width:600px){
-header{padding:15px}header h1{font-size:21px}
-.container{margin:10px auto;padding:10px}.card{padding:16px}
+header{padding:15px}
+header h1{font-size:21px}
+.container{margin:10px auto;padding:10px}
+.card{padding:16px}
+}
+
+/* V17 read-only master panels */
+
+.master-toolbar{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:12px
+}
+
+.master-toolbar button{margin:0}
+
+.master-count{
+font-weight:bold;
+color:var(--primary)
+}
+
+.master-empty{
+padding:16px;
+color:var(--muted)
+}
+
+.master-pill{
+display:inline-block;
+padding:4px 9px;
+border-radius:16px;
+background:var(--soft);
+font-size:13px
 }
 </style>
 </head>
+
 <body data-theme="navy">
+
 <header>
-<h1>Tracker V16</h1>
+<h1>Tracker V17</h1>
+
 <div class="header-actions">
 <label for="themeSelect">Theme</label>
+
 <select id="themeSelect" aria-label="Choose website theme">
 <option value="navy">Classic Navy</option>
 <option value="emerald">Emerald</option>
@@ -107,87 +389,181 @@ header{padding:15px}header h1{font-size:21px}
 <option value="ocean">Ocean Blue</option>
 <option value="dark">Dark Mode</option>
 </select>
-<button id="logoutBtn" class="logout hidden" type="button">Logout</button>
+
+<button id="logoutBtn" class="logout hidden" type="button">
+Logout
+</button>
 </div>
 </header>
+
 <div class="container">
+
 <div class="warning">
-Tracker V16: Universal Task Setup, Task Head Management, Bulk Assignment and Employee Transfer.
+Tracker V17: Universal Task Setup, Task Head Management,
+Bulk Assignment and Employee Transfer.
 Task completion and performance editing are not enabled.
 </div>
-<div id="message" role="status" aria-live="polite">Welcome to Tracker.</div>
+
+<div id="message" role="status" aria-live="polite">
+Welcome to Tracker.
+</div>
+
+<!-- DATABASE CONNECTION -->
 
 <div class="card" id="connectionPanel">
 <h2>Connect Database</h2>
+
 <label for="projectURL">Supabase Project URL</label>
-<input id="projectURL" value="https://akegvxcnsosgmqppawuj.supabase.co">
+<input
+id="projectURL"
+value="https://akegvxcnsosgmqppawuj.supabase.co"
+>
+
 <label for="publishableKey">Supabase Publishable Key</label>
-<input id="publishableKey" type="password" placeholder="Paste sb_publishable key" autocomplete="off">
+<input
+id="publishableKey"
+type="password"
+placeholder="Paste sb_publishable key"
+autocomplete="off"
+>
+
 <button id="connectBtn" type="button">Connect</button>
-<p class="note">Use only the Publishable Key. Never enter a secret or service_role key.</p>
+
+<p class="note">
+Use only the Publishable Key.
+Never enter a secret or service_role key.
+</p>
 </div>
+
+<!-- LOGIN -->
 
 <div class="card hidden" id="loginPanel">
 <h2>Employee / Admin Login</h2>
+
 <label for="email">Email Address</label>
 <input id="email" type="email" autocomplete="username">
+
 <label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password">
+<input
+id="password"
+type="password"
+autocomplete="current-password"
+>
+
 <button id="loginBtn" type="button">Login</button>
 </div>
 
+<!-- DASHBOARD -->
+
 <div id="dashboardPanel" class="hidden">
+
 <div class="card">
 <h2>Welcome to Tracker</h2>
 <p id="userEmail"></p>
-<button id="refreshBtn" type="button">Refresh Dashboard</button>
+
+<button id="refreshBtn" type="button">
+Refresh Dashboard
+</button>
 </div>
+
 <div class="dashboard">
-<div class="stat"><p>Visible Branches</p><h2 id="branchCount">0</h2></div>
-<div class="stat"><p>Visible Tasks</p><h2 id="taskCount">0</h2></div>
-<div class="stat"><p>Visible Assignments</p><h2 id="assignmentCount">0</h2></div>
-<div class="stat"><p>Task Occurrences</p><h2 id="occurrenceCount">0</h2></div>
+
+<div class="stat">
+<p>Visible Branches</p>
+<h2 id="branchCount">0</h2>
 </div>
+
+<div class="stat">
+<p>Visible Tasks</p>
+<h2 id="taskCount">0</h2>
+</div>
+
+<div class="stat">
+<p>Visible Assignments</p>
+<h2 id="assignmentCount">0</h2>
+</div>
+
+<div class="stat">
+<p>Task Occurrences</p>
+<h2 id="occurrenceCount">0</h2>
+</div>
+
+</div>
+
+<!-- ADMIN PANEL -->
 
 <div id="adminPanel" class="card hidden">
+
 <h2>Admin | Universal Tracker Setup</h2>
-<div id="adminMessage" role="status" aria-live="polite">Checking Admin configuration...</div>
+
+<div id="adminMessage" role="status" aria-live="polite">
+Checking Admin configuration...
+</div>
 
 <div class="grid">
+
 <div>
 <h3>1. Add Branch</h3>
+
 <label for="newBranch">Branch Code</label>
 <input id="newBranch" placeholder="Enter new branch code">
-<button id="addBranchBtn" type="button">Create Branch</button>
+
+<button id="addBranchBtn" type="button">
+Create Branch
+</button>
 </div>
+
 <div>
 <h3>2. Select Branch</h3>
+
 <label for="branchSelect">Branch</label>
 <select id="branchSelect"></select>
-<button id="reloadSetupBtn" type="button">Reload Setup</button>
+
+<button id="reloadSetupBtn" type="button">
+Reload Setup
+</button>
 </div>
+
 </div>
 
 <div class="grid">
+
 <div>
 <h3>3. Enable Task Head</h3>
+
 <label for="headSelect">Task Head</label>
 <select id="headSelect"></select>
-<button id="enableHeadBtn" type="button">Enable Task Head</button>
-<div id="enableHeadMessage" class="local-message" role="status" aria-live="polite">
+
+<button id="enableHeadBtn" type="button">
+Enable Task Head
+</button>
+
+<div id="enableHeadMessage"
+class="local-message"
+role="status"
+aria-live="polite">
 Select a branch and Task Head.
 </div>
 </div>
+
 <div>
 <h3>4. Add Sub-Task</h3>
+
 <label for="subHeadSelect">Task Head</label>
 <select id="subHeadSelect"></select>
+
 <label for="divisionSelect">Division</label>
 <select id="divisionSelect"></select>
+
 <label for="parentSelect">Parent Sub-Task</label>
 <select id="parentSelect"></select>
+
 <label for="subName">Sub-Task Name</label>
-<input id="subName" placeholder="Cash Book / Location / Report">
+<input
+id="subName"
+placeholder="Cash Book / Location / Report"
+>
+
 <label for="subType">Sub-Task Type</label>
 <select id="subType">
 <option value="custom">Custom</option>
@@ -197,35 +573,57 @@ Select a branch and Task Head.
 <option value="cash_book">Cash Book</option>
 <option value="report">Report</option>
 </select>
-<button id="addSubBtn" type="button">Add Sub-Task</button>
+
+<button id="addSubBtn" type="button">
+Add Sub-Task
+</button>
 </div>
+
 </div>
 
 <hr class="section-divider">
+
+<!-- BRANCH-WISE TASK HEAD MANAGEMENT -->
+
 <h3>3A. Branch-wise Task Head Management</h3>
+
 <p class="note">
-Select a branch in Section 2. Enabled and disabled Task Heads are listed below.
+Select a branch in Section 2.
+Enabled and disabled Task Heads are listed below.
 Task Heads with active sub-tasks cannot be disabled.
 </p>
-<div id="headMessage" role="status" aria-live="polite">
+
+<div id="headMessage"
+role="status"
+aria-live="polite">
 Select a branch to load Task Head configuration.
 </div>
+
 <div class="grid">
+
 <div>
 <label for="headStatusFilter">Show Task Heads</label>
+
 <select id="headStatusFilter">
 <option value="all">All Task Heads</option>
 <option value="enabled">Enabled Only</option>
 <option value="disabled">Disabled Only</option>
 </select>
 </div>
+
 <div>
 <label>&nbsp;</label>
-<button id="refreshHeadsBtn" type="button">Refresh Task Head List</button>
+
+<button id="refreshHeadsBtn" type="button">
+Refresh Task Head List
+</button>
 </div>
+
 </div>
+
 <div class="table-wrap">
 <table>
+
 <thead>
 <tr>
 <th>Task Head</th>
@@ -236,48 +634,148 @@ Select a branch to load Task Head configuration.
 <th>Action</th>
 </tr>
 </thead>
+
 <tbody id="headManagementTable"></tbody>
+
 </table>
 </div>
 
 <hr class="section-divider">
+
+<!-- RESPONSIBLE EMPLOYEE -->
+
 <h3>5. Assign Responsible Employee</h3>
+
 <div class="grid">
-<div><label for="assignSubSelect">Sub-Task</label><select id="assignSubSelect"></select></div>
-<div><label for="employeeSelect">Branch Employee</label><select id="employeeSelect"></select></div>
-<div><label for="effectiveDate">Effective From</label><input id="effectiveDate" type="date" value="2027-01-01"></div>
+
+<div>
+<label for="assignSubSelect">Sub-Task</label>
+<select id="assignSubSelect"></select>
 </div>
-<p class="note">Branch Employee dropdown selected branch aur Effective From date ke according refresh hoga.</p>
-<button id="assignBtn" type="button">Save Assignment</button>
+
+<div>
+<label for="employeeSelect">Branch Employee</label>
+<select id="employeeSelect"></select>
+</div>
+
+<div>
+<label for="effectiveDate">Effective From</label>
+<input
+id="effectiveDate"
+type="date"
+value="2027-01-01"
+>
+</div>
+
+</div>
+
+<p class="note">
+Branch Employee dropdown selected branch aur
+Effective From date ke according refresh hoga.
+</p>
+
+<button id="assignBtn" type="button">
+Save Assignment
+</button>
+
 <hr class="section-divider">
+
+<!-- DIVISION MASTER -->
 
 <h3>6. Division Master</h3>
-<p class="note">Selected branch mein new division add karo.</p>
+
+<p class="note">
+Selected branch mein new division add karo.
+</p>
+
 <label for="newDivisionName">New Division Name</label>
-<input id="newDivisionName" placeholder="Enter division name">
-<button id="addDivisionBtn" type="button">Add Division</button>
+
+<input
+id="newDivisionName"
+placeholder="Enter division name"
+>
+
+<button id="addDivisionBtn" type="button">
+Add Division
+</button>
+
 <hr class="section-divider">
 
+<!-- EMPLOYEE BRANCH ASSIGNMENT -->
+
 <h3>7. Employee Branch Assignment</h3>
-<p class="note">Selected branch mein employee assign karo. Ek employee multiple branches handle kar sakta hai.</p>
+
+<p class="note">
+Selected branch mein employee assign karo.
+Ek employee multiple branches handle kar sakta hai.
+</p>
+
 <div class="grid">
-<div><label for="masterEmployeeSelect">Employee Name</label><select id="masterEmployeeSelect"></select></div>
-<div><label for="branchEffectiveDate">Effective From</label><input id="branchEffectiveDate" type="date" value="2027-01-01"></div>
-</div>
-<button id="assignBranchBtn" type="button">Assign Employee to Branch</button>
-<p class="note">Employee ko pehle branch mein assign karo, phir us branch ke tasks assign karo.</p>
+
+<div>
+<label for="masterEmployeeSelect">Employee Name</label>
+<select id="masterEmployeeSelect"></select>
 </div>
 
+<div>
+<label for="branchEffectiveDate">Effective From</label>
+<input
+id="branchEffectiveDate"
+type="date"
+value="2027-01-01"
+>
+</div>
+
+</div>
+
+<button id="assignBranchBtn" type="button">
+Assign Employee to Branch
+</button>
+
+<p class="note">
+Employee ko pehle branch mein assign karo,
+phir us branch ke tasks assign karo.
+</p>
+
+</div>
+
+<!-- UNIVERSAL TASK ASSIGNMENT PREVIEW -->
+
 <div id="previewPanel" class="card hidden">
+
 <h2>8. Universal Task Assignment Preview</h2>
-<p class="note">Read-only preview of universal sub-tasks and employee responsibility.</p>
-<div id="previewMessage" role="status" aria-live="polite">Select a branch and click Load Preview.</div>
+
+<p class="note">
+Read-only preview of universal sub-tasks
+and employee responsibility.
+</p>
+
+<div id="previewMessage"
+role="status"
+aria-live="polite">
+Select a branch and click Load Preview.
+</div>
+
 <div class="grid">
-<div><label for="previewBranch">Branch</label><select id="previewBranch"></select></div>
-<div><label for="previewHead">Task Head</label><select id="previewHead"></select></div>
-<div><label for="previewDivision">Division</label><select id="previewDivision"></select></div>
+
+<div>
+<label for="previewBranch">Branch</label>
+<select id="previewBranch"></select>
+</div>
+
+<div>
+<label for="previewHead">Task Head</label>
+<select id="previewHead"></select>
+</div>
+
+<div>
+<label for="previewDivision">Division</label>
+<select id="previewDivision"></select>
+</div>
+
 <div>
 <label for="previewStatus">Assignment Status</label>
+
 <select id="previewStatus">
 <option value="all">All Tasks</option>
 <option value="assigned">Assigned</option>
@@ -285,1287 +783,3686 @@ Select a branch to load Task Head configuration.
 <option value="conflict">Overlapping Assignments</option>
 </select>
 </div>
-<div><label for="previewDate">Assignment As Of</label><input id="previewDate" type="date" value="2027-01-01"></div>
+
+<div>
+<label for="previewDate">Assignment As Of</label>
+<input
+id="previewDate"
+type="date"
+value="2027-01-01"
+>
 </div>
-<button id="loadPreviewBtn" type="button">Load Preview</button>
-<button id="clearPreviewBtn" type="button">Clear Filters</button>
+
+</div>
+
+<button id="loadPreviewBtn" type="button">
+Load Preview
+</button>
+
+<button id="clearPreviewBtn" type="button">
+Clear Filters
+</button>
+
 <div class="preview-summary">
-<div class="preview-stat">Total Sub-Tasks<strong id="previewTotal">0</strong></div>
-<div class="preview-stat">Assigned<strong id="previewAssigned">0</strong></div>
-<div class="preview-stat">Unassigned<strong id="previewUnassigned">0</strong></div>
-<div class="preview-stat">Overlapping<strong id="previewConflicts">0</strong></div>
+
+<div class="preview-stat">
+Total Sub-Tasks
+<strong id="previewTotal">0</strong>
 </div>
-<p class="note">Summary counts reflect Branch, Task Head and Division filters. Status filters displayed rows.</p>
+
+<div class="preview-stat">
+Assigned
+<strong id="previewAssigned">0</strong>
+</div>
+
+<div class="preview-stat">
+Unassigned
+<strong id="previewUnassigned">0</strong>
+</div>
+
+<div class="preview-stat">
+Overlapping
+<strong id="previewConflicts">0</strong>
+</div>
+
+</div>
+
+<p class="note">
+Summary counts reflect Branch, Task Head and Division filters.
+Status filters displayed rows.
+</p>
+
 <div class="table-wrap">
 <table>
-<thead><tr>
-<th>Sub-Task ID</th><th>Branch</th><th>Task Head</th><th>Division</th>
-<th>Sub-Task</th><th>Type</th><th>Responsible Employee</th>
-<th>Status</th><th>Effective From</th><th>Effective To</th>
-</tr></thead>
+
+<thead>
+<tr>
+<th>Sub-Task ID</th>
+<th>Branch</th>
+<th>Task Head</th>
+<th>Division</th>
+<th>Sub-Task</th>
+<th>Type</th>
+<th>Responsible Employee</th>
+<th>Status</th>
+<th>Effective From</th>
+<th>Effective To</th>
+</tr>
+</thead>
+
 <tbody id="previewTable"></tbody>
+
 </table>
 </div>
+
 <div id="previewDetail" class="preview-detail hidden">
+
 <h3>Selected Sub-Task History</h3>
+
 <div id="previewDetailContent"></div>
+
 <div class="table-wrap">
 <table>
-<thead><tr><th>Employee</th><th>Effective From</th><th>Effective To</th></tr></thead>
+
+<thead>
+<tr>
+<th>Employee</th>
+<th>Effective From</th>
+<th>Effective To</th>
+</tr>
+</thead>
+
 <tbody id="previewHistoryTable"></tbody>
+
 </table>
 </div>
+
 </div>
-<p class="note">Preview covers universal tracker_subtasks. Legacy branch_tasks remain separate.</p>
+
+<p class="note">
+Preview covers universal tracker_subtasks.
+Legacy branch_tasks remain separate.
+</p>
+
 </div>
+
+<!-- SECTION 9: BULK EMPLOYEE ASSIGNMENT -->
 
 <div id="bulkPanel" class="card hidden">
 <h2>9. Bulk Employee Assignment</h2>
-<p class="note">Select multiple unassigned sub-tasks and assign them to one eligible branch employee. This screen does not transfer existing assignments.</p>
-<div id="bulkMessage" role="status" aria-live="polite">Load the Universal Task Assignment Preview first.</div>
+
+<p class="note">
+Select multiple unassigned sub-tasks and assign them to one
+eligible branch employee. This screen does not transfer
+existing assignments.
+</p>
+
+<div id="bulkMessage" role="status" aria-live="polite">
+Load the Universal Task Assignment Preview first.
+</div>
+
 <div class="grid">
-<div><label for="bulkEmployee">Responsible Employee</label><select id="bulkEmployee"></select></div>
-<div><label for="bulkDate">Effective From</label><input id="bulkDate" type="date" value="2027-01-01"></div>
+<div>
+<label for="bulkEmployee">Responsible Employee</label>
+<select id="bulkEmployee"></select>
 </div>
-<div class="bulk-actions">
-<button id="bulkSelectAllBtn" type="button">Select All Eligible</button>
-<button id="bulkClearBtn" type="button">Clear Selection</button>
-</div>
-<div id="bulkCount" class="bulk-summary">Selected Sub-Tasks: 0</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Select</th><th>Sub-Task ID</th><th>Task Head</th><th>Division</th><th>Sub-Task</th><th>Status</th></tr></thead>
-<tbody id="bulkTable"></tbody>
-</table>
-</div>
-<button id="bulkPreviewBtn" type="button">Preview Selected Assignments</button>
-<div id="bulkConfirmation" class="preview-detail hidden">
-<h3>Confirm Bulk Assignment</h3>
-<div id="bulkConfirmationDetails"></div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Sub-Task ID</th><th>Task Head</th><th>Division</th><th>Sub-Task</th></tr></thead>
-<tbody id="bulkConfirmationTable"></tbody>
-</table>
-</div>
-<p class="warning">Confirming will create real assignment records in Supabase.</p>
-<button id="bulkSaveBtn" class="bulk-confirm" type="button">Confirm &amp; Bulk Save</button>
-<button id="bulkCancelBtn" class="bulk-cancel" type="button">Cancel</button>
+
+<div>
+<label for="bulkDate">Effective From</label>
+<input id="bulkDate" type="date" value="2027-01-01">
 </div>
 </div>
 
+<div class="bulk-actions">
+<button id="bulkSelectAllBtn" type="button">
+Select All Eligible
+</button>
+
+<button id="bulkClearBtn" type="button">
+Clear Selection
+</button>
+</div>
+
+<div id="bulkCount" class="bulk-summary">
+Selected Sub-Tasks: 0
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Select</th>
+<th>Sub-Task ID</th>
+<th>Task Head</th>
+<th>Division</th>
+<th>Sub-Task</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="bulkTable"></tbody>
+</table>
+</div>
+
+<button id="bulkPreviewBtn" type="button">
+Preview Selected Assignments
+</button>
+
+<div id="bulkConfirmation" class="preview-detail hidden">
+<h3>Confirm Bulk Assignment</h3>
+
+<div id="bulkConfirmationDetails"></div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Sub-Task ID</th>
+<th>Task Head</th>
+<th>Division</th>
+<th>Sub-Task</th>
+</tr>
+</thead>
+<tbody id="bulkConfirmationTable"></tbody>
+</table>
+</div>
+
+<p class="warning">
+Confirming will create real assignment records in Supabase.
+</p>
+
+<button id="bulkSaveBtn" class="bulk-confirm" type="button">
+Confirm &amp; Bulk Save
+</button>
+
+<button id="bulkCancelBtn" class="bulk-cancel" type="button">
+Cancel
+</button>
+</div>
+</div>
+
+<!-- SECTION 10: EMPLOYEE TRANSFER -->
+
 <div id="transferPanel" class="card hidden">
 <h2>10. Employee Transfer Management</h2>
+
 <p class="note">
 Select a branch and load Section 8 first.
 Only existing open-ended assignments can be transferred.
 Historical records will be preserved.
 </p>
+
 <div id="transferMessage" role="status" aria-live="polite">
 Load Universal Task Assignment Preview first.
 </div>
+
 <div class="grid">
-<div><label for="transferSubtask">Assigned Sub-Task</label><select id="transferSubtask"></select></div>
-<div><label for="transferCurrentEmployee">Current Responsible Employee</label><input id="transferCurrentEmployee" readonly placeholder="Select assigned sub-task"></div>
-<div><label for="transferNewEmployee">New Responsible Employee</label><select id="transferNewEmployee"></select></div>
-<div><label for="transferDate">Transfer Effective From</label><input id="transferDate" type="date" value="2027-01-02"></div>
+
+<div>
+<label for="transferSubtask">Assigned Sub-Task</label>
+<select id="transferSubtask"></select>
 </div>
-<div id="transferCurrentDetails" class="bulk-summary">No sub-task selected.</div>
-<button id="transferPreviewBtn" type="button">Preview Transfer</button>
+
+<div>
+<label for="transferCurrentEmployee">
+Current Responsible Employee
+</label>
+<input
+id="transferCurrentEmployee"
+readonly
+placeholder="Select assigned sub-task"
+>
+</div>
+
+<div>
+<label for="transferNewEmployee">
+New Responsible Employee
+</label>
+<select id="transferNewEmployee"></select>
+</div>
+
+<div>
+<label for="transferDate">Transfer Effective From</label>
+<input id="transferDate" type="date" value="2027-01-02">
+</div>
+
+</div>
+
+<div id="transferCurrentDetails" class="bulk-summary">
+No sub-task selected.
+</div>
+
+<button id="transferPreviewBtn" type="button">
+Preview Transfer
+</button>
+
 <div id="transferConfirmation" class="preview-detail hidden">
 <h3>Confirm Employee Transfer</h3>
+
 <div id="transferConfirmationDetails"></div>
+
 <p class="warning">
-Confirming will close the previous assignment one day before the transfer
-and create a new assignment record.
+Confirming will close the previous assignment one day
+before the transfer and create a new assignment record.
 </p>
-<button id="transferSaveBtn" class="bulk-confirm" type="button">Confirm Transfer</button>
-<button id="transferCancelBtn" class="bulk-cancel" type="button">Cancel</button>
+
+<button id="transferSaveBtn" class="bulk-confirm" type="button">
+Confirm Transfer
+</button>
+
+<button id="transferCancelBtn" class="bulk-cancel" type="button">
+Cancel
+</button>
 </div>
 </div>
 
-<!-- Legacy tables retained but hidden -->
-<div class="card hidden">
-<h2>Branch Tasks</h2>
+<!-- SECTION 11: TASK HEAD MASTER -->
+
+<div id="taskMasterPanel" class="card hidden">
+<h2>11. Task Head Master</h2>
+
+<p class="note">
+Read-only master of Task Heads, frequency and applicability.
+Existing records are not changed.
+</p>
+
+<div id="taskMasterMessage"
+class="local-message"
+role="status"
+aria-live="polite">
+Click Load Task Heads.
+</div>
+
+<div class="grid">
+
+<div>
+<label for="taskMasterSearch">Search Task Head</label>
+<input
+id="taskMasterSearch"
+placeholder="Search by name or frequency"
+>
+</div>
+
+<div>
+<label for="taskMasterStatus">Status</label>
+<select id="taskMasterStatus">
+<option value="all">All</option>
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+</div>
+
+</div>
+
+<div class="master-toolbar">
+<button id="taskMasterLoad" type="button">
+Load Task Heads
+</button>
+
+<span id="taskMasterCount" class="master-count">
+0 shown
+</span>
+</div>
+
 <div class="table-wrap">
 <table>
-<thead><tr><th>Task ID</th><th>Branch</th><th>Template ID</th></tr></thead>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task Head</th>
+<th>Frequency</th>
+<th>Applies To</th>
+<th>Weekdays</th>
+<th>Month Days</th>
+<th>Quarter Months</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="taskMasterTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- SECTION 12: UNIVERSAL SUB-TASK MASTER -->
+
+<div id="subtaskMasterPanel" class="card hidden">
+<h2>12. Universal Sub-Task Master</h2>
+
+<p class="note">
+Read-only branch-wise sub-task hierarchy.
+Parent names, division, type and status are shown.
+Duplicate protection is enforced by the existing
+database index when tasks are created.
+</p>
+
+<div id="subtaskMasterMessage"
+class="local-message"
+role="status"
+aria-live="polite">
+Select a branch and click Load Sub-Tasks.
+</div>
+
+<div class="grid">
+
+<div>
+<label for="masterBranch">Branch</label>
+<select id="masterBranch"></select>
+</div>
+
+<div>
+<label for="masterHead">Task Head</label>
+<select id="masterHead"></select>
+</div>
+
+<div>
+<label for="masterDivision">Division</label>
+<select id="masterDivision"></select>
+</div>
+
+<div>
+<label for="masterSubStatus">Status</label>
+<select id="masterSubStatus">
+<option value="all">All</option>
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+</div>
+
+<div>
+<label for="masterSubSearch">Search Sub-Task</label>
+<input
+id="masterSubSearch"
+placeholder="Search name, type or parent"
+>
+</div>
+
+</div>
+
+<div class="master-toolbar">
+<button id="subtaskMasterLoad" type="button">
+Load Sub-Tasks
+</button>
+
+<span id="subtaskMasterCount" class="master-count">
+0 shown
+</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task Head</th>
+<th>Division</th>
+<th>Parent Sub-Task</th>
+<th>Sub-Task</th>
+<th>Type</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="subtaskMasterTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- LEGACY TABLES: RETAINED BUT HIDDEN -->
+
+<div class="card hidden">
+<h2>Branch Tasks</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Task ID</th>
+<th>Branch</th>
+<th>Template ID</th>
+</tr>
+</thead>
 <tbody id="taskTable"></tbody>
 </table>
 </div>
 </div>
+
 <div class="card hidden">
 <h2>Task Assignments</h2>
+
 <div class="table-wrap">
 <table>
-<thead><tr>
-<th>Assignment ID</th><th>Task ID</th><th>Employee ID</th>
-<th>Effective From</th><th>Effective To</th>
-</tr></thead>
+<thead>
+<tr>
+<th>Assignment ID</th>
+<th>Task ID</th>
+<th>Employee ID</th>
+<th>Effective From</th>
+<th>Effective To</th>
+</tr>
+</thead>
 <tbody id="assignmentTable"></tbody>
 </table>
 </div>
 </div>
+
 </div>
 </div>
 
+<!-- SUPABASE LIBRARY -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
 <script>
 "use strict";
 
-let db=null,isAdmin=false;
-let employeeRequestNumber=0,previewRequestNumber=0;
-let bulkEmployeeRequestNumber=0,transferEmployeeRequestNumber=0;
-let headRequestNumber=0;
-let previewLoaded=false;
-let previewData=emptyPreviewData();
-let bulkSelectedIds=new Set();
-let bulkConfirmation=null,transferConfirmation=null;
-let previewRowsCache=[],headRowsCache=[];
+let db = null;
+let isAdmin = false;
 
-const $=id=>document.getElementById(id);
+let employeeRequestNumber = 0;
+let previewRequestNumber = 0;
+let bulkEmployeeRequestNumber = 0;
+let transferEmployeeRequestNumber = 0;
+let headRequestNumber = 0;
 
-function emptyPreviewData(){
-return {branches:[],heads:[],divisions:[],subtasks:[],assignments:[],employees:[]};
-}
-function show(id){$(id).classList.remove("hidden")}
-function hide(id){$(id).classList.add("hidden")}
-function showMessage(t){$("message").textContent=t}
-function showAdminMessage(t){$("adminMessage").textContent=t}
-function showPreviewMessage(t){$("previewMessage").textContent=t}
-function showBulkMessage(t){$("bulkMessage").textContent=t}
-function showTransferMessage(t){$("transferMessage").textContent=t}
-function showHeadMessage(t){$("headMessage").textContent=t}
+let previewLoaded = false;
+let previewData = emptyPreviewData();
 
-function setLocalMessage(id,text,type=""){
-const el=$(id);
-el.textContent=text;
-el.className="local-message"+(type?" "+type:"");
+let bulkSelectedIds = new Set();
+let bulkConfirmation = null;
+let transferConfirmation = null;
+
+let previewRowsCache = [];
+let headRowsCache = [];
+
+const $ = id => document.getElementById(id);
+
+// ==================================================
+// COMMON FUNCTIONS
+// ==================================================
+
+function emptyPreviewData() {
+    return {
+        branches: [],
+        heads: [],
+        divisions: [],
+        subtasks: [],
+        assignments: [],
+        employees: []
+    };
 }
 
-function addCell(row,value){
-const cell=document.createElement("td");
-cell.textContent=value===null||value===undefined?"":String(value);
-row.appendChild(cell);
-return cell;
+function show(id) {
+    $(id).classList.remove("hidden");
 }
-function fillSelect(id,data,label,value,placeholder){
-const el=$(id);
-el.replaceChildren();
-const empty=document.createElement("option");
-empty.value="";
-empty.textContent=placeholder||"Select";
-el.appendChild(empty);
-for(const item of data){
-const option=document.createElement("option");
-option.value=String(item[value]);
-option.textContent=String(item[label]);
-el.appendChild(option);
+
+function hide(id) {
+    $(id).classList.add("hidden");
 }
+
+function showMessage(text) {
+    $("message").textContent = text;
 }
-function requiredId(id){
-const value=Number($(id).value);
-if(!Number.isSafeInteger(value)||value<=0)throw new Error("Please select "+id);
-return value;
+
+function showAdminMessage(text) {
+    $("adminMessage").textContent = text;
 }
-function optionalId(id){return $(id).value?requiredId(id):null}
-function validDate(value){
-if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
-const date=new Date(value+"T00:00:00Z");
-return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;
+
+function showPreviewMessage(text) {
+    $("previewMessage").textContent = text;
 }
-function previousDate(value){
-const date=new Date(value+"T00:00:00Z");
-date.setUTCDate(date.getUTCDate()-1);
-return date.toISOString().slice(0,10);
+
+function showBulkMessage(text) {
+    $("bulkMessage").textContent = text;
 }
-async function getRows(table,columns){
-const {data,error}=await db.from(table).select(columns).limit(1000);
-if(error)throw new Error(table+": "+error.message);
-return data||[];
+
+function showTransferMessage(text) {
+    $("transferMessage").textContent = text;
 }
-async function getAllPreviewRows(table,columns){
-const result=[],pageSize=500;
-let start=0;
-while(true){
-const {data,error}=await db.from(table).select(columns)
-.order("id",{ascending:true}).range(start,start+pageSize-1);
-if(error)throw new Error(table+": "+error.message);
-const rows=data||[];
-result.push(...rows);
-if(rows.length<pageSize)break;
-start+=pageSize;
+
+function showHeadMessage(text) {
+    $("headMessage").textContent = text;
 }
-return result;
+
+function setLocalMessage(id, text, type = "") {
+    const element = $(id);
+    element.textContent = text;
+    element.className =
+        "local-message" + (type ? " " + type : "");
 }
-async function callRPC(name,parameters={}){
-const {data,error}=await db.rpc(name,parameters);
-if(error)throw new Error(name+": "+error.message);
-return data;
+
+function addCell(row, value) {
+    const cell = document.createElement("td");
+
+    cell.textContent =
+        value === null || value === undefined
+            ? ""
+            : String(value);
+
+    row.appendChild(cell);
+    return cell;
 }
-async function runButton(buttonId,action){
-const button=$(buttonId);
-button.disabled=true;
-try{await action()}
-catch(error){
-console.error(error);
-if(isAdmin)showAdminMessage("Error: "+error.message);
-else showMessage("Error: "+error.message);
-}finally{button.disabled=false}
+
+function fillSelect(id, data, label, value, placeholder) {
+    const element = $(id);
+    element.replaceChildren();
+
+    const empty = document.createElement("option");
+    empty.value = "";
+    empty.textContent = placeholder || "Select";
+    element.appendChild(empty);
+
+    for (const item of data) {
+        const option = document.createElement("option");
+        option.value = String(item[value]);
+        option.textContent = String(item[label]);
+        element.appendChild(option);
+    }
+}
+
+function requiredId(id) {
+    const value = Number($(id).value);
+
+    if (!Number.isSafeInteger(value) || value <= 0) {
+        throw new Error("Please select " + id);
+    }
+
+    return value;
+}
+
+function optionalId(id) {
+    return $(id).value ? requiredId(id) : null;
+}
+
+function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+    }
+
+    const date = new Date(value + "T00:00:00Z");
+
+    return (
+        !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value
+    );
+}
+
+function previousDate(value) {
+    const date = new Date(value + "T00:00:00Z");
+    date.setUTCDate(date.getUTCDate() - 1);
+    return date.toISOString().slice(0, 10);
+}
+
+async function getRows(table, columns) {
+    const { data, error } = await db
+        .from(table)
+        .select(columns)
+        .limit(1000);
+
+    if (error) {
+        throw new Error(table + ": " + error.message);
+    }
+
+    return data || [];
+}
+
+async function getAllPreviewRows(table, columns) {
+    const result = [];
+    const pageSize = 500;
+    let start = 0;
+
+    while (true) {
+        const { data, error } = await db
+            .from(table)
+            .select(columns)
+            .order("id", { ascending: true })
+            .range(start, start + pageSize - 1);
+
+        if (error) {
+            throw new Error(table + ": " + error.message);
+        }
+
+        const rows = data || [];
+        result.push(...rows);
+
+        if (rows.length < pageSize) {
+            break;
+        }
+
+        start += pageSize;
+    }
+
+    return result;
+}
+
+async function callRPC(name, parameters = {}) {
+    const { data, error } = await db.rpc(name, parameters);
+
+    if (error) {
+        throw new Error(name + ": " + error.message);
+    }
+
+    return data;
+}
+
+async function runButton(buttonId, action) {
+    const button = $(buttonId);
+    button.disabled = true;
+
+    try {
+        await action();
+    } catch (error) {
+        console.error(error);
+
+        if (isAdmin) {
+            showAdminMessage("Error: " + error.message);
+        } else {
+            showMessage("Error: " + error.message);
+        }
+    } finally {
+        button.disabled = false;
+    }
 }
 
 // ==================================================
 // THEME MANAGEMENT
 // ==================================================
 
-const themes=["navy","emerald","purple","ocean","dark"];
-let themeStorageKey="tracker-theme-guest";
+const themes = [
+    "navy",
+    "emerald",
+    "purple",
+    "ocean",
+    "dark"
+];
 
-function applyTheme(theme){
-const chosen=themes.includes(theme)?theme:"navy";
-document.body.dataset.theme=chosen;
-$("themeSelect").value=chosen;
+let themeStorageKey = "tracker-theme-guest";
+
+function applyTheme(theme) {
+    const chosen = themes.includes(theme)
+        ? theme
+        : "navy";
+
+    document.body.dataset.theme = chosen;
+    $("themeSelect").value = chosen;
 }
 
-function saveTheme(){
-try{localStorage.setItem(themeStorageKey,$("themeSelect").value)}
-catch(error){console.warn("Theme preference not saved.",error)}
+function saveTheme() {
+    try {
+        localStorage.setItem(
+            themeStorageKey,
+            $("themeSelect").value
+        );
+    } catch (error) {
+        console.warn("Theme preference not saved.", error);
+    }
 }
 
-function loadTheme(){
-let theme="navy";
-try{theme=localStorage.getItem(themeStorageKey)||"navy"}
-catch(error){console.warn("Theme preference unavailable.",error)}
-applyTheme(theme);
+function loadTheme() {
+    let theme = "navy";
+
+    try {
+        theme =
+            localStorage.getItem(themeStorageKey) || "navy";
+    } catch (error) {
+        console.warn("Theme preference unavailable.", error);
+    }
+
+    applyTheme(theme);
 }
 
-function setThemeUser(email){
-themeStorageKey="tracker-theme-"+String(email||"guest").toLowerCase();
-loadTheme();
+function setThemeUser(email) {
+    themeStorageKey =
+        "tracker-theme-" +
+        String(email || "guest").toLowerCase();
+
+    loadTheme();
 }
 
-$("themeSelect").addEventListener("change",()=>{
-applyTheme($("themeSelect").value);
-saveTheme();
+$("themeSelect").addEventListener("change", () => {
+    applyTheme($("themeSelect").value);
+    saveTheme();
 });
+
 loadTheme();
 
 // ==================================================
 // CONNECT DATABASE
 // ==================================================
 
-$("connectBtn").addEventListener("click",()=>{
-try{
-if(!window.supabase?.createClient)throw new Error("Supabase library not loaded.");
-const url=$("projectURL").value.trim();
-const key=$("publishableKey").value.trim();
-if(!url||!key)throw new Error("Enter Project URL and Publishable Key.");
-if(!key.startsWith("sb_publishable_")&&!key.startsWith("eyJ"))
-throw new Error("Use Publishable or legacy anon key.");
-db=window.supabase.createClient(url,key,{
-auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
-});
-hide("connectionPanel");show("loginPanel");
-showMessage("Database initialized. Please login.");
-}catch(error){showMessage("Connection Error: "+error.message)}
+$("connectBtn").addEventListener("click", () => {
+    try {
+        if (!window.supabase?.createClient) {
+            throw new Error("Supabase library not loaded.");
+        }
+
+        const url = $("projectURL").value.trim();
+        const key = $("publishableKey").value.trim();
+
+        if (!url || !key) {
+            throw new Error(
+                "Enter Project URL and Publishable Key."
+            );
+        }
+
+        if (
+            !key.startsWith("sb_publishable_") &&
+            !key.startsWith("eyJ")
+        ) {
+            throw new Error(
+                "Use Publishable or legacy anon key."
+            );
+        }
+
+        db = window.supabase.createClient(url, key, {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false
+            }
+        });
+
+        hide("connectionPanel");
+        show("loginPanel");
+
+        showMessage(
+            "Database initialized. Please login."
+        );
+
+    } catch (error) {
+        showMessage(
+            "Connection Error: " + error.message
+        );
+    }
 });
 
 // ==================================================
 // LOGIN
 // ==================================================
 
-$("loginBtn").addEventListener("click",()=>runButton("loginBtn",async()=>{
-if(!db)throw new Error("Connect database first.");
-const {data,error}=await db.auth.signInWithPassword({
-email:$("email").value.trim(),password:$("password").value
-});
-if(error)throw error;
-$("password").value="";
-$("userEmail").textContent="Logged in as: "+data.user.email;
-setThemeUser(data.user.email);
-hide("loginPanel");show("dashboardPanel");show("logoutBtn");
-try{
-isAdmin=(await callRPC("tracker_v11_is_admin"))===true;
-if(isAdmin){
-show("adminPanel");show("previewPanel");show("bulkPanel");show("transferPanel");
-try{
-await loadAdminSetup();
-showAdminMessage("Admin setup loaded successfully.");
-}catch(e){
-console.error(e);
-showAdminMessage("Admin Setup Error: "+e.message);
-}
-}else{
-hide("adminPanel");hide("previewPanel");hide("bulkPanel");hide("transferPanel");
-showMessage("Login successful. Admin role not detected.");
-}
-}catch(e){
-console.error(e);isAdmin=false;
-hide("adminPanel");hide("previewPanel");hide("bulkPanel");hide("transferPanel");
-showMessage("Admin Verification Error: "+e.message);
-}
-await loadDashboard();
-}));
+$("loginBtn").addEventListener("click", () =>
+    runButton("loginBtn", async () => {
+
+        if (!db) {
+            throw new Error("Connect database first.");
+        }
+
+        const { data, error } =
+            await db.auth.signInWithPassword({
+                email: $("email").value.trim(),
+                password: $("password").value
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        $("password").value = "";
+
+        $("userEmail").textContent =
+            "Logged in as: " + data.user.email;
+
+        setThemeUser(data.user.email);
+
+        hide("loginPanel");
+        show("dashboardPanel");
+        show("logoutBtn");
+
+        try {
+            isAdmin =
+                (await callRPC("tracker_v11_is_admin")) === true;
+
+            if (isAdmin) {
+                show("adminPanel");
+                show("previewPanel");
+                show("bulkPanel");
+                show("transferPanel");
+                show("taskMasterPanel");
+                show("subtaskMasterPanel");
+
+                try {
+                    await loadAdminSetup();
+
+                    showAdminMessage(
+                        "Admin setup loaded successfully."
+                    );
+                } catch (setupError) {
+                    console.error(setupError);
+
+                    showAdminMessage(
+                        "Admin Setup Error: " +
+                        setupError.message
+                    );
+                }
+
+            } else {
+                hide("adminPanel");
+                hide("previewPanel");
+                hide("bulkPanel");
+                hide("transferPanel");
+                hide("taskMasterPanel");
+                hide("subtaskMasterPanel");
+
+                showMessage(
+                    "Login successful. Admin role not detected."
+                );
+            }
+
+        } catch (adminError) {
+            console.error(adminError);
+            isAdmin = false;
+
+            hide("adminPanel");
+            hide("previewPanel");
+            hide("bulkPanel");
+            hide("transferPanel");
+            hide("taskMasterPanel");
+            hide("subtaskMasterPanel");
+
+            showMessage(
+                "Admin Verification Error: " +
+                adminError.message
+            );
+        }
+
+        await loadDashboard();
+    })
+);
 
 // ==================================================
 // DASHBOARD
 // ==================================================
 
-async function loadDashboard(){
-try{
-const [branches,tasks,assignments,occurrences]=await Promise.all([
-getRows("branches","id,code"),
-getRows("branch_tasks","id,branch_id,template_id"),
-getRows("task_assignments","id,branch_task_id,employee_id,effective_from,effective_to"),
-getRows("task_occurrences","id")
-]);
-$("branchCount").textContent=branches.length;
-$("taskCount").textContent=tasks.length;
-$("assignmentCount").textContent=assignments.length;
-$("occurrenceCount").textContent=occurrences.length;
-const names=new Map(branches.map(b=>[b.id,b.code]));
-$("taskTable").replaceChildren();
-for(const task of tasks){
-const row=document.createElement("tr");
-addCell(row,task.id);addCell(row,names.get(task.branch_id)||task.branch_id);
-addCell(row,task.template_id);$("taskTable").appendChild(row);
-}
-$("assignmentTable").replaceChildren();
-for(const a of assignments){
-const row=document.createElement("tr");
-addCell(row,a.id);addCell(row,a.branch_task_id);addCell(row,a.employee_id);
-addCell(row,a.effective_from);addCell(row,a.effective_to);
-$("assignmentTable").appendChild(row);
-}
-showMessage("Dashboard loaded successfully.");
-}catch(error){showMessage("Dashboard Error: "+error.message)}
+async function loadDashboard() {
+    try {
+        const [
+            branches,
+            tasks,
+            assignments,
+            occurrences
+        ] = await Promise.all([
+            getRows("branches", "id,code"),
+
+            getRows(
+                "branch_tasks",
+                "id,branch_id,template_id"
+            ),
+
+            getRows(
+                "task_assignments",
+                "id,branch_task_id,employee_id,effective_from,effective_to"
+            ),
+
+            getRows("task_occurrences", "id")
+        ]);
+
+        $("branchCount").textContent = branches.length;
+        $("taskCount").textContent = tasks.length;
+        $("assignmentCount").textContent = assignments.length;
+        $("occurrenceCount").textContent = occurrences.length;
+
+        const branchNames = new Map(
+            branches.map(branch => [
+                branch.id,
+                branch.code
+            ])
+        );
+
+        $("taskTable").replaceChildren();
+
+        for (const task of tasks) {
+            const row = document.createElement("tr");
+
+            addCell(row, task.id);
+
+            addCell(
+                row,
+                branchNames.get(task.branch_id) ||
+                task.branch_id
+            );
+
+            addCell(row, task.template_id);
+
+            $("taskTable").appendChild(row);
+        }
+
+        $("assignmentTable").replaceChildren();
+
+        for (const assignment of assignments) {
+            const row = document.createElement("tr");
+
+            addCell(row, assignment.id);
+            addCell(row, assignment.branch_task_id);
+            addCell(row, assignment.employee_id);
+            addCell(row, assignment.effective_from);
+            addCell(row, assignment.effective_to);
+
+            $("assignmentTable").appendChild(row);
+        }
+
+        showMessage("Dashboard loaded successfully.");
+
+    } catch (error) {
+        showMessage(
+            "Dashboard Error: " + error.message
+        );
+    }
 }
 
 // ==================================================
 // ADMIN SETUP
 // ==================================================
 
-async function loadAdminSetup(){
-if(!isAdmin)return;
-const [branches,heads]=await Promise.all([
-getRows("branches","id,code"),
-getRows("tracker_task_heads","id,head_name")
-]);
-const previous=$("branchSelect").value;
-fillSelect("branchSelect",branches,"code","id","Select Branch");
-if(branches.some(b=>String(b.id)===previous))$("branchSelect").value=previous;
-fillSelect("headSelect",heads,"head_name","id","Select Task Head");
-fillSelect("subHeadSelect",heads,"head_name","id","Select Task Head");
-try{await loadEmployeeMaster()}
-catch(e){console.error(e);showAdminMessage("Employee Master Error: "+e.message)}
-await loadBranchOptions();
-await initializePreviewFilters(branches,heads);
-await loadBranchHeads();
+async function loadAdminSetup() {
+    if (!isAdmin) return;
+
+    const [branches, heads] = await Promise.all([
+        getRows("branches", "id,code"),
+        getRows("tracker_task_heads", "id,head_name")
+    ]);
+
+    const previousBranch = $("branchSelect").value;
+
+    fillSelect(
+        "branchSelect",
+        branches,
+        "code",
+        "id",
+        "Select Branch"
+    );
+
+    if (
+        branches.some(
+            branch =>
+                String(branch.id) === previousBranch
+        )
+    ) {
+        $("branchSelect").value = previousBranch;
+    }
+
+    fillSelect(
+        "headSelect",
+        heads,
+        "head_name",
+        "id",
+        "Select Task Head"
+    );
+
+    fillSelect(
+        "subHeadSelect",
+        heads,
+        "head_name",
+        "id",
+        "Select Task Head"
+    );
+
+    try {
+        await loadEmployeeMaster();
+    } catch (error) {
+        console.error(error);
+
+        showAdminMessage(
+            "Employee Master Error: " + error.message
+        );
+    }
+
+    await loadBranchOptions();
+    await initializePreviewFilters(branches, heads);
+    await loadBranchHeads();
+
+    v17Branches = branches;
+    v17Heads = heads;
+    v17FillMasterFilters();
 }
 
-async function loadEmployeeMaster(){
-const employees=await getRows("employees","id,display_name,active");
-const active=employees.filter(e=>e.active===true)
-.sort((a,b)=>a.display_name.localeCompare(b.display_name));
-fillSelect("masterEmployeeSelect",active,"display_name","id","Select Employee");
+// ==================================================
+// EMPLOYEE MASTER
+// ==================================================
+
+async function loadEmployeeMaster() {
+    const employees = await getRows(
+        "employees",
+        "id,display_name,active"
+    );
+
+    const activeEmployees = employees
+        .filter(employee => employee.active === true)
+        .sort((a, b) =>
+            a.display_name.localeCompare(b.display_name)
+        );
+
+    fillSelect(
+        "masterEmployeeSelect",
+        activeEmployees,
+        "display_name",
+        "id",
+        "Select Employee"
+    );
 }
 
-async function loadBranchEmployees(){
-const request=++employeeRequestNumber;
-const branchId=Number($("branchSelect").value);
-const date=$("effectiveDate").value;
-fillSelect("employeeSelect",[],"employee_name","employee_id","Select Employee");
-if(!isAdmin||!branchId||!date)return;
-try{
-const employees=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-if(request!==employeeRequestNumber)return;
-fillSelect("employeeSelect",employees||[],"employee_name","employee_id","Select Employee");
-if(!employees||!employees.length)
-showAdminMessage("No eligible employees for selected branch and date.");
-}catch(e){
-if(request===employeeRequestNumber)
-showAdminMessage("Branch Employee Error: "+e.message);
-}
+// ==================================================
+// V14 DATE-AWARE BRANCH EMPLOYEES
+// ==================================================
+
+async function loadBranchEmployees() {
+    const requestNumber = ++employeeRequestNumber;
+
+    const branchId =
+        Number($("branchSelect").value);
+
+    const effectiveDate =
+        $("effectiveDate").value;
+
+    fillSelect(
+        "employeeSelect",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
+
+    if (!isAdmin || !branchId || !effectiveDate) {
+        return;
+    }
+
+    try {
+        const employees = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: effectiveDate
+            }
+        );
+
+        if (requestNumber !== employeeRequestNumber) {
+            return;
+        }
+
+        fillSelect(
+            "employeeSelect",
+            employees || [],
+            "employee_name",
+            "employee_id",
+            "Select Employee"
+        );
+
+        if (!employees || employees.length === 0) {
+            showAdminMessage(
+                "No eligible employees for selected branch and date."
+            );
+        }
+
+    } catch (error) {
+        if (requestNumber !== employeeRequestNumber) {
+            return;
+        }
+
+        showAdminMessage(
+            "Branch Employee Error: " + error.message
+        );
+    }
 }
 
-async function loadBranchOptions(){
-if(!isAdmin)return;
-++employeeRequestNumber;
-const branchId=Number($("branchSelect").value);
-fillSelect("divisionSelect",[],"division_name","id","No Division / Global");
-fillSelect("parentSelect",[],"subtask_name","id","No Parent");
-fillSelect("assignSubSelect",[],"subtask_name","id","Select Sub-Task");
-fillSelect("employeeSelect",[],"employee_name","employee_id","Select Employee");
-if(!branchId)return;
-const [divisions,subtasks]=await Promise.all([
-getRows("tracker_branch_divisions","id,branch_id,division_name,active"),
-getRows("tracker_subtasks","id,branch_id,head_id,subtask_name,active")
-]);
-fillSelect("divisionSelect",divisions.filter(x=>Number(x.branch_id)===branchId&&x.active),
-"division_name","id","No Division / Global");
-fillSelect("parentSelect",subtasks.filter(x=>Number(x.branch_id)===branchId&&x.active),
-"subtask_name","id","No Parent");
-fillSelect("assignSubSelect",subtasks.filter(x=>Number(x.branch_id)===branchId&&x.active),
-"subtask_name","id","Select Sub-Task");
-await loadBranchEmployees();
+// ==================================================
+// BRANCH OPTIONS
+// ==================================================
+
+async function loadBranchOptions() {
+    if (!isAdmin) return;
+
+    ++employeeRequestNumber;
+
+    const branchId =
+        Number($("branchSelect").value);
+
+    fillSelect(
+        "divisionSelect",
+        [],
+        "division_name",
+        "id",
+        "No Division / Global"
+    );
+
+    fillSelect(
+        "parentSelect",
+        [],
+        "subtask_name",
+        "id",
+        "No Parent"
+    );
+
+    fillSelect(
+        "assignSubSelect",
+        [],
+        "subtask_name",
+        "id",
+        "Select Sub-Task"
+    );
+
+    fillSelect(
+        "employeeSelect",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
+
+    if (!branchId) return;
+
+    const [divisions, subtasks] = await Promise.all([
+        getRows(
+            "tracker_branch_divisions",
+            "id,branch_id,division_name,active"
+        ),
+
+        getRows(
+            "tracker_subtasks",
+            "id,branch_id,head_id,subtask_name,active"
+        )
+    ]);
+
+    fillSelect(
+        "divisionSelect",
+        divisions.filter(item =>
+            Number(item.branch_id) === branchId &&
+            item.active
+        ),
+        "division_name",
+        "id",
+        "No Division / Global"
+    );
+
+    fillSelect(
+        "parentSelect",
+        subtasks.filter(item =>
+            Number(item.branch_id) === branchId &&
+            item.active
+        ),
+        "subtask_name",
+        "id",
+        "No Parent"
+    );
+
+    fillSelect(
+        "assignSubSelect",
+        subtasks.filter(item =>
+            Number(item.branch_id) === branchId &&
+            item.active
+        ),
+        "subtask_name",
+        "id",
+        "Select Sub-Task"
+    );
+
+    await loadBranchEmployees();
 }
 
 // ==================================================
 // V16 BRANCH TASK HEAD MANAGEMENT
 // ==================================================
 
-async function loadBranchHeads(){
-const request=++headRequestNumber;
-headRowsCache=[];
-$("headManagementTable").replaceChildren();
-if(!isAdmin||!db)return;
-const branchId=Number($("branchSelect").value);
-if(!branchId){
-showHeadMessage("Select a branch in Section 2.");
-return;
-}
-showHeadMessage("Loading Task Heads...");
-try{
-const rows=await callRPC("tracker_v16_branch_heads_preview",{
-p_branch_id:branchId
-});
-if(request!==headRequestNumber||
-Number($("branchSelect").value)!==branchId)return;
-headRowsCache=rows||[];
-renderBranchHeads();
-}catch(e){
-if(request===headRequestNumber)
-showHeadMessage("Task Head Load Error: "+e.message);
-}
+async function loadBranchHeads() {
+    const requestNumber = ++headRequestNumber;
+
+    headRowsCache = [];
+    $("headManagementTable").replaceChildren();
+
+    if (!isAdmin || !db) return;
+
+    const branchId =
+        Number($("branchSelect").value);
+
+    if (!branchId) {
+        showHeadMessage(
+            "Select a branch in Section 2."
+        );
+        return;
+    }
+
+    showHeadMessage("Loading Task Heads...");
+
+    try {
+        const rows = await callRPC(
+            "tracker_v16_branch_heads_preview",
+            {
+                p_branch_id: branchId
+            }
+        );
+
+        if (
+            requestNumber !== headRequestNumber ||
+            Number($("branchSelect").value) !== branchId
+        ) {
+            return;
+        }
+
+        headRowsCache = rows || [];
+        renderBranchHeads();
+
+    } catch (error) {
+        if (requestNumber === headRequestNumber) {
+            showHeadMessage(
+                "Task Head Load Error: " + error.message
+            );
+        }
+    }
 }
 
-function renderBranchHeads(){
-const filter=$("headStatusFilter").value;
-const tbody=$("headManagementTable");
-tbody.replaceChildren();
-let shown=0;
-for(const item of headRowsCache){
-const enabled=item.enabled===true;
-if(filter==="enabled"&&!enabled)continue;
-if(filter==="disabled"&&enabled)continue;
-shown++;
-const row=document.createElement("tr");
-if(!enabled)row.classList.add("head-disabled");
-addCell(row,item.head_name);
-const status=addCell(row,enabled?"ENABLED":"DISABLED");
-status.className=enabled?"status-assigned":"status-unassigned";
-addCell(row,item.total_subtasks);
-addCell(row,item.active_subtasks);
-addCell(row,item.assignment_records);
-const actionCell=document.createElement("td");
-actionCell.className="head-actions";
-const button=document.createElement("button");
-button.type="button";
-button.textContent=enabled?"Disable":"Enable";
-button.className=enabled?"head-disable":"head-enable";
-button.addEventListener("click",async()=>{
-if(!isAdmin)return;
-const branchId=Number($("branchSelect").value);
-if(!branchId)return;
-button.disabled=true;
-try{
-if(enabled){
-if(Number(item.active_subtasks)>0){
-throw new Error(
-"Cannot disable "+item.head_name+": "+
-item.active_subtasks+" active sub-task(s) exist."
-);
-}
-const confirmed=window.confirm(
-"Disable "+item.head_name+" for selected branch? Historical records will remain."
-);
-if(!confirmed)return;
-await callRPC("tracker_v16_disable_head",{
-p_branch_id:branchId,p_head_id:Number(item.head_id)
-});
-showHeadMessage(item.head_name+" disabled successfully.");
-}else{
-await callRPC("tracker_v11_enable_head",{
-p_branch_id:branchId,p_head_id:Number(item.head_id)
-});
-showHeadMessage(item.head_name+" enabled successfully.");
-}
-await loadBranchHeads();
-setLocalMessage("enableHeadMessage",item.head_name+
-(enabled?" disabled.":" enabled."),"success");
-}catch(e){
-showHeadMessage("Error: "+e.message);
-setLocalMessage("enableHeadMessage","Error: "+e.message,"error");
-}finally{button.disabled=false}
-});
-actionCell.appendChild(button);
-row.appendChild(actionCell);
-tbody.appendChild(row);
-}
-if(!shown){
-const row=document.createElement("tr");
-const cell=document.createElement("td");
-cell.colSpan=6;
-cell.textContent="No Task Heads match this filter.";
-row.appendChild(cell);tbody.appendChild(row);
-}
-const enabledCount=headRowsCache.filter(x=>x.enabled===true).length;
-showHeadMessage(
-"Task Heads: "+headRowsCache.length+
-" | Enabled: "+enabledCount+
-" | Disabled: "+(headRowsCache.length-enabledCount)
-);
+function renderBranchHeads() {
+    const filter = $("headStatusFilter").value;
+    const tbody = $("headManagementTable");
+
+    tbody.replaceChildren();
+
+    let shown = 0;
+
+    for (const item of headRowsCache) {
+        const enabled = item.enabled === true;
+
+        if (filter === "enabled" && !enabled) continue;
+        if (filter === "disabled" && enabled) continue;
+
+        shown++;
+
+        const row = document.createElement("tr");
+
+        if (!enabled) {
+            row.classList.add("head-disabled");
+        }
+
+        addCell(row, item.head_name);
+
+        const status = addCell(
+            row,
+            enabled ? "ENABLED" : "DISABLED"
+        );
+
+        status.className = enabled
+            ? "status-assigned"
+            : "status-unassigned";
+
+        addCell(row, item.total_subtasks);
+        addCell(row, item.active_subtasks);
+        addCell(row, item.assignment_records);
+
+        const actionCell = document.createElement("td");
+        actionCell.className = "head-actions";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = enabled ? "Disable" : "Enable";
+
+        button.className = enabled
+            ? "head-disable"
+            : "head-enable";
+
+        button.addEventListener("click", async () => {
+            if (!isAdmin) return;
+
+            const branchId =
+                Number($("branchSelect").value);
+
+            if (!branchId) return;
+
+            button.disabled = true;
+
+            try {
+                if (enabled) {
+                    if (Number(item.active_subtasks) > 0) {
+                        throw new Error(
+                            "Cannot disable " +
+                            item.head_name + ": " +
+                            item.active_subtasks +
+                            " active sub-task(s) exist."
+                        );
+                    }
+
+                    const confirmed = window.confirm(
+                        "Disable " + item.head_name +
+                        " for selected branch? Historical records will remain."
+                    );
+
+                    if (!confirmed) return;
+
+                    await callRPC(
+                        "tracker_v16_disable_head",
+                        {
+                            p_branch_id: branchId,
+                            p_head_id: Number(item.head_id)
+                        }
+                    );
+
+                    showHeadMessage(
+                        item.head_name +
+                        " disabled successfully."
+                    );
+
+                } else {
+                    await callRPC(
+                        "tracker_v11_enable_head",
+                        {
+                            p_branch_id: branchId,
+                            p_head_id: Number(item.head_id)
+                        }
+                    );
+
+                    showHeadMessage(
+                        item.head_name +
+                        " enabled successfully."
+                    );
+                }
+
+                await loadBranchHeads();
+
+                setLocalMessage(
+                    "enableHeadMessage",
+                    item.head_name +
+                    (enabled ? " disabled." : " enabled."),
+                    "success"
+                );
+
+            } catch (error) {
+                showHeadMessage(
+                    "Error: " + error.message
+                );
+
+                setLocalMessage(
+                    "enableHeadMessage",
+                    "Error: " + error.message,
+                    "error"
+                );
+
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+        tbody.appendChild(row);
+    }
+
+    if (!shown) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent =
+            "No Task Heads match this filter.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+    }
+
+    const enabledCount = headRowsCache.filter(
+        item => item.enabled === true
+    ).length;
+
+    showHeadMessage(
+        "Task Heads: " + headRowsCache.length +
+        " | Enabled: " + enabledCount +
+        " | Disabled: " +
+        (headRowsCache.length - enabledCount)
+    );
 }
 
-$("headStatusFilter").addEventListener("change",renderBranchHeads);
-$("refreshHeadsBtn").addEventListener("click",()=>runButton(
-"refreshHeadsBtn",loadBranchHeads
-));
+$("headStatusFilter").addEventListener(
+    "change",
+    renderBranchHeads
+);
+
+$("refreshHeadsBtn").addEventListener(
+    "click",
+    () => runButton(
+        "refreshHeadsBtn",
+        loadBranchHeads
+    )
+);
 
 // ==================================================
 // V14 ADMIN ACTIONS
 // ==================================================
 
-$("addBranchBtn").addEventListener("click",()=>runButton("addBranchBtn",async()=>{
-const code=$("newBranch").value.trim();
-if(!code)throw new Error("Enter branch code.");
-const id=await callRPC("tracker_v11_add_branch",{p_branch_code:code});
-await loadAdminSetup();
-$("branchSelect").value=String(id);
-await loadBranchOptions();
-await loadBranchHeads();
-showAdminMessage("Branch created successfully: "+code);
-}));
+$("addBranchBtn").addEventListener("click", () =>
+    runButton("addBranchBtn", async () => {
+        const code = $("newBranch").value.trim();
 
-$("enableHeadBtn").addEventListener("click",async()=>{
-const button=$("enableHeadBtn");
-button.disabled=true;
-try{
-const branchId=requiredId("branchSelect");
-const headId=requiredId("headSelect");
-const headName=$("headSelect").selectedOptions[0]?.textContent||"Task Head";
-await callRPC("tracker_v11_enable_head",{
-p_branch_id:branchId,p_head_id:headId
-});
-setLocalMessage("enableHeadMessage",headName+" enabled successfully.","success");
-await loadBranchHeads();
-}catch(e){
-setLocalMessage("enableHeadMessage","Error: "+e.message,"error");
-}finally{button.disabled=false}
-});
+        if (!code) {
+            throw new Error("Enter branch code.");
+        }
 
-$("addSubBtn").addEventListener("click",()=>runButton("addSubBtn",async()=>{
-const name=$("subName").value.trim();
-if(!name)throw new Error("Enter Sub-Task Name.");
-await callRPC("tracker_v11_add_subtask",{
-p_branch_id:requiredId("branchSelect"),
-p_head_id:requiredId("subHeadSelect"),
-p_division_id:optionalId("divisionSelect"),
-p_parent_subtask_id:optionalId("parentSelect"),
-p_subtask_name:name,p_subtask_type:$("subType").value
-});
-$("subName").value="";
-await loadBranchOptions();
-invalidatePreview();
-await loadBranchHeads();
-showAdminMessage("Sub-Task created successfully.");
-}));
+        const newBranchId = await callRPC(
+            "tracker_v11_add_branch",
+            {
+                p_branch_code: code
+            }
+        );
 
-$("assignBtn").addEventListener("click",()=>runButton("assignBtn",async()=>{
-const branchId=requiredId("branchSelect");
-const subtaskId=requiredId("assignSubSelect");
-const employeeId=requiredId("employeeSelect");
-const date=$("effectiveDate").value;
-if(!validDate(date))throw new Error("Select valid Effective Date.");
-const eligible=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-if(!(eligible||[]).some(x=>Number(x.employee_id)===employeeId))
-throw new Error("Employee is not eligible for this branch/date.");
-await callRPC("tracker_v11_assign_employee",{
-p_subtask_id:subtaskId,p_employee_id:employeeId,p_effective_from:date
-});
-showAdminMessage("Employee assigned successfully.");
-invalidatePreview();
-await loadBranchHeads();
-}));
+        await loadAdminSetup();
 
-$("addDivisionBtn").addEventListener("click",()=>runButton("addDivisionBtn",async()=>{
-const branchId=requiredId("branchSelect");
-const name=$("newDivisionName").value.trim();
-if(!name)throw new Error("Enter Division Name.");
-await callRPC("tracker_v13_add_division",{
-p_branch_id:branchId,p_division_name:name
-});
-$("newDivisionName").value="";
-await loadBranchOptions();
-invalidatePreview();
-showAdminMessage("Division created successfully: "+name.toUpperCase());
-}));
+        $("branchSelect").value =
+            String(newBranchId);
 
-$("assignBranchBtn").addEventListener("click",()=>runButton("assignBranchBtn",async()=>{
-const branchId=requiredId("branchSelect");
-const employeeId=requiredId("masterEmployeeSelect");
-const date=$("branchEffectiveDate").value;
-if(!validDate(date))throw new Error("Select valid Effective From Date.");
-await callRPC("tracker_v13_assign_employee_branch",{
-p_employee_id:employeeId,p_branch_id:branchId,p_effective_from:date
-});
-await loadBranchEmployees();
-showAdminMessage("Employee assigned to branch successfully.");
-}));
+        await loadBranchOptions();
+        await loadBranchHeads();
+
+        showAdminMessage(
+            "Branch created successfully: " + code
+        );
+    })
+);
+
+$("enableHeadBtn").addEventListener(
+    "click",
+    async () => {
+        const button = $("enableHeadBtn");
+        button.disabled = true;
+
+        try {
+            const branchId =
+                requiredId("branchSelect");
+
+            const headId =
+                requiredId("headSelect");
+
+            const headName =
+                $("headSelect").selectedOptions[0]
+                    ?.textContent || "Task Head";
+
+            await callRPC(
+                "tracker_v11_enable_head",
+                {
+                    p_branch_id: branchId,
+                    p_head_id: headId
+                }
+            );
+
+            setLocalMessage(
+                "enableHeadMessage",
+                headName + " enabled successfully.",
+                "success"
+            );
+
+            await loadBranchHeads();
+
+        } catch (error) {
+            setLocalMessage(
+                "enableHeadMessage",
+                "Error: " + error.message,
+                "error"
+            );
+
+        } finally {
+            button.disabled = false;
+        }
+    }
+);
+
+$("addSubBtn").addEventListener("click", () =>
+    runButton("addSubBtn", async () => {
+        const name = $("subName").value.trim();
+
+        if (!name) {
+            throw new Error("Enter Sub-Task Name.");
+        }
+
+        await callRPC(
+            "tracker_v11_add_subtask",
+            {
+                p_branch_id:
+                    requiredId("branchSelect"),
+
+                p_head_id:
+                    requiredId("subHeadSelect"),
+
+                p_division_id:
+                    optionalId("divisionSelect"),
+
+                p_parent_subtask_id:
+                    optionalId("parentSelect"),
+
+                p_subtask_name: name,
+
+                p_subtask_type:
+                    $("subType").value
+            }
+        );
+
+        $("subName").value = "";
+
+        await loadBranchOptions();
+        invalidatePreview();
+        await loadBranchHeads();
+
+        showAdminMessage(
+            "Sub-Task created successfully."
+        );
+    })
+);
+
+$("assignBtn").addEventListener("click", () =>
+    runButton("assignBtn", async () => {
+        const branchId =
+            requiredId("branchSelect");
+
+        const subtaskId =
+            requiredId("assignSubSelect");
+
+        const employeeId =
+            requiredId("employeeSelect");
+
+        const effectiveFrom =
+            $("effectiveDate").value;
+
+        if (!validDate(effectiveFrom)) {
+            throw new Error(
+                "Select valid Effective Date."
+            );
+        }
+
+        const eligible = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: effectiveFrom
+            }
+        );
+
+        if (
+            !(eligible || []).some(
+                employee =>
+                    Number(employee.employee_id) ===
+                    employeeId
+            )
+        ) {
+            throw new Error(
+                "Employee is not eligible for this branch/date."
+            );
+        }
+
+        await callRPC(
+            "tracker_v11_assign_employee",
+            {
+                p_subtask_id: subtaskId,
+                p_employee_id: employeeId,
+                p_effective_from: effectiveFrom
+            }
+        );
+
+        showAdminMessage(
+            "Employee assigned successfully."
+        );
+
+        invalidatePreview();
+        await loadBranchHeads();
+    })
+);
+
+$("addDivisionBtn").addEventListener("click", () =>
+    runButton("addDivisionBtn", async () => {
+        const branchId =
+            requiredId("branchSelect");
+
+        const divisionName =
+            $("newDivisionName").value.trim();
+
+        if (!divisionName) {
+            throw new Error("Enter Division Name.");
+        }
+
+        await callRPC(
+            "tracker_v13_add_division",
+            {
+                p_branch_id: branchId,
+                p_division_name: divisionName
+            }
+        );
+
+        $("newDivisionName").value = "";
+
+        await loadBranchOptions();
+        invalidatePreview();
+
+        showAdminMessage(
+            "Division created successfully: " +
+            divisionName.toUpperCase()
+        );
+    })
+);
+
+$("assignBranchBtn").addEventListener("click", () =>
+    runButton("assignBranchBtn", async () => {
+        const branchId =
+            requiredId("branchSelect");
+
+        const employeeId =
+            requiredId("masterEmployeeSelect");
+
+        const effectiveFrom =
+            $("branchEffectiveDate").value;
+
+        if (!validDate(effectiveFrom)) {
+            throw new Error(
+                "Select valid Effective From Date."
+            );
+        }
+
+        await callRPC(
+            "tracker_v13_assign_employee_branch",
+            {
+                p_employee_id: employeeId,
+                p_branch_id: branchId,
+                p_effective_from: effectiveFrom
+            }
+        );
+
+        await loadBranchEmployees();
+
+        showAdminMessage(
+            "Employee assigned to branch successfully."
+        );
+    })
+);
 
 // ==================================================
 // V15 PREVIEW INITIALIZATION
 // ==================================================
 
-async function initializePreviewFilters(branches,heads){
-if(!isAdmin)return;
-const previousBranch=$("previewBranch").value;
-const previousHead=$("previewHead").value;
-fillSelect("previewBranch",branches,"code","id","Select Branch");
-if(branches.some(x=>String(x.id)===previousBranch))
-$("previewBranch").value=previousBranch;
-fillSelect("previewHead",heads,"head_name","id","All Task Heads");
-if(heads.some(x=>String(x.id)===previousHead))
-$("previewHead").value=previousHead;
-fillSelect("previewDivision",[],"division_name","id","All Divisions");
-invalidatePreview();
-if($("previewBranch").value)await loadPreviewDivisions();
+async function initializePreviewFilters(branches, heads) {
+    if (!isAdmin) return;
+
+    const previousBranch = $("previewBranch").value;
+    const previousHead = $("previewHead").value;
+
+    fillSelect(
+        "previewBranch",
+        branches,
+        "code",
+        "id",
+        "Select Branch"
+    );
+
+    if (branches.some(x => String(x.id) === previousBranch)) {
+        $("previewBranch").value = previousBranch;
+    }
+
+    fillSelect(
+        "previewHead",
+        heads,
+        "head_name",
+        "id",
+        "All Task Heads"
+    );
+
+    if (heads.some(x => String(x.id) === previousHead)) {
+        $("previewHead").value = previousHead;
+    }
+
+    fillSelect(
+        "previewDivision",
+        [],
+        "division_name",
+        "id",
+        "All Divisions"
+    );
+
+    invalidatePreview();
+
+    if ($("previewBranch").value) {
+        await loadPreviewDivisions();
+    }
 }
 
-function invalidateBulkConfirmation(){
-bulkConfirmation=null;hide("bulkConfirmation");
-$("bulkConfirmationDetails").replaceChildren();
-$("bulkConfirmationTable").replaceChildren();
-}
-function invalidateTransferConfirmation(){
-transferConfirmation=null;hide("transferConfirmation");
-$("transferConfirmationDetails").replaceChildren();
-}
-function clearTransferState(){
-++transferEmployeeRequestNumber;
-invalidateTransferConfirmation();
-fillSelect("transferSubtask",[],"label","id","Select Assigned Sub-Task");
-fillSelect("transferNewEmployee",[],"employee_name","employee_id","Select New Employee");
-$("transferCurrentEmployee").value="";
-$("transferCurrentDetails").textContent="No sub-task selected.";
-showTransferMessage("Load Universal Task Assignment Preview first.");
-}
-function invalidatePreview(){
-++previewRequestNumber;++bulkEmployeeRequestNumber;
-previewLoaded=false;
-previewData=emptyPreviewData();
-previewRowsCache=[];
-bulkSelectedIds.clear();
-$("previewTable").replaceChildren();
-$("previewHistoryTable").replaceChildren();
-$("previewDetailContent").replaceChildren();
-$("bulkTable").replaceChildren();
-hide("previewDetail");
-invalidateBulkConfirmation();clearTransferState();
-for(const id of ["previewTotal","previewAssigned","previewUnassigned","previewConflicts"])
-$(id).textContent="0";
-$("bulkCount").textContent="Selected Sub-Tasks: 0";
-fillSelect("bulkEmployee",[],"employee_name","employee_id","Select Employee");
-showPreviewMessage("Preview not loaded. Select filters and click Load Preview.");
-showBulkMessage("Load the Universal Task Assignment Preview first.");
+function invalidateBulkConfirmation() {
+    bulkConfirmation = null;
+    hide("bulkConfirmation");
+    $("bulkConfirmationDetails").replaceChildren();
+    $("bulkConfirmationTable").replaceChildren();
 }
 
-async function loadPreviewDivisions(){
-const request=++previewRequestNumber;
-previewLoaded=false;
-const branchId=Number($("previewBranch").value);
-fillSelect("previewDivision",[],"division_name","id","All Divisions");
-$("previewTable").replaceChildren();hide("previewDetail");
-bulkSelectedIds.clear();$("bulkTable").replaceChildren();
-invalidateBulkConfirmation();clearTransferState();
-for(const id of ["previewTotal","previewAssigned","previewUnassigned","previewConflicts"])
-$(id).textContent="0";
-$("bulkCount").textContent="Selected Sub-Tasks: 0";
-if(!branchId||!isAdmin||!db){
-showPreviewMessage("Select a branch.");return;
+function invalidateTransferConfirmation() {
+    transferConfirmation = null;
+    hide("transferConfirmation");
+    $("transferConfirmationDetails").replaceChildren();
 }
-try{
-const divisions=await getAllPreviewRows(
-"tracker_branch_divisions","id,branch_id,division_name,active"
+
+function clearTransferState() {
+    ++transferEmployeeRequestNumber;
+    invalidateTransferConfirmation();
+
+    fillSelect(
+        "transferSubtask",
+        [],
+        "label",
+        "id",
+        "Select Assigned Sub-Task"
+    );
+
+    fillSelect(
+        "transferNewEmployee",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select New Employee"
+    );
+
+    $("transferCurrentEmployee").value = "";
+    $("transferCurrentDetails").textContent =
+        "No sub-task selected.";
+
+    showTransferMessage(
+        "Load Universal Task Assignment Preview first."
+    );
+}
+
+function invalidatePreview() {
+    ++previewRequestNumber;
+    ++bulkEmployeeRequestNumber;
+
+    previewLoaded = false;
+    previewData = emptyPreviewData();
+    previewRowsCache = [];
+    bulkSelectedIds.clear();
+
+    $("previewTable").replaceChildren();
+    $("previewHistoryTable").replaceChildren();
+    $("previewDetailContent").replaceChildren();
+    $("bulkTable").replaceChildren();
+
+    hide("previewDetail");
+    invalidateBulkConfirmation();
+    clearTransferState();
+
+    for (const id of [
+        "previewTotal",
+        "previewAssigned",
+        "previewUnassigned",
+        "previewConflicts"
+    ]) {
+        $(id).textContent = "0";
+    }
+
+    $("bulkCount").textContent = "Selected Sub-Tasks: 0";
+
+    fillSelect(
+        "bulkEmployee",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
+
+    showPreviewMessage(
+        "Preview not loaded. Select filters and click Load Preview."
+    );
+
+    showBulkMessage(
+        "Load the Universal Task Assignment Preview first."
+    );
+}
+
+async function loadPreviewDivisions() {
+    const request = ++previewRequestNumber;
+    previewLoaded = false;
+
+    const branchId = Number($("previewBranch").value);
+
+    fillSelect(
+        "previewDivision",
+        [],
+        "division_name",
+        "id",
+        "All Divisions"
+    );
+
+    $("previewTable").replaceChildren();
+    hide("previewDetail");
+
+    bulkSelectedIds.clear();
+    $("bulkTable").replaceChildren();
+
+    invalidateBulkConfirmation();
+    clearTransferState();
+
+    for (const id of [
+        "previewTotal",
+        "previewAssigned",
+        "previewUnassigned",
+        "previewConflicts"
+    ]) {
+        $(id).textContent = "0";
+    }
+
+    $("bulkCount").textContent = "Selected Sub-Tasks: 0";
+
+    if (!branchId || !isAdmin || !db) {
+        showPreviewMessage("Select a branch.");
+        return;
+    }
+
+    try {
+        const divisions = await getAllPreviewRows(
+            "tracker_branch_divisions",
+            "id,branch_id,division_name,active"
+        );
+
+        if (request !== previewRequestNumber) return;
+
+        const filtered = divisions
+            .filter(x => Number(x.branch_id) === branchId)
+            .sort((a, b) =>
+                a.division_name.localeCompare(b.division_name)
+            );
+
+        fillSelect(
+            "previewDivision",
+            filtered,
+            "division_name",
+            "id",
+            "All Divisions"
+        );
+
+        const option = document.createElement("option");
+        option.value = "global";
+        option.textContent = "GLOBAL / NO DIVISION";
+
+        $("previewDivision").appendChild(option);
+
+        showPreviewMessage(
+            "Branch selected. Click Load Preview."
+        );
+
+    } catch (error) {
+        if (request === previewRequestNumber) {
+            showPreviewMessage(
+                "Division Load Error: " + error.message
+            );
+        }
+    }
+}
+
+// ==================================================
+// V15 SECURE READ-ONLY ASSIGNMENT PREVIEW
+// ==================================================
+
+async function loadUniversalPreview() {
+    if (!isAdmin || !db) {
+        throw new Error("Admin access required.");
+    }
+
+    const branchId = requiredId("previewBranch");
+    const date = $("previewDate").value;
+
+    if (!validDate(date)) {
+        throw new Error("Select a valid preview date.");
+    }
+
+    const request = ++previewRequestNumber;
+
+    previewLoaded = false;
+    bulkSelectedIds.clear();
+
+    invalidateBulkConfirmation();
+    clearTransferState();
+
+    $("previewTable").replaceChildren();
+    $("bulkTable").replaceChildren();
+    hide("previewDetail");
+
+    showPreviewMessage(
+        "Loading read-only assignment preview..."
+    );
+
+    const [
+        branches,
+        heads,
+        divisions,
+        subtasks,
+        assignments,
+        employees
+    ] = await Promise.all([
+        getAllPreviewRows("branches", "id,code"),
+
+        getAllPreviewRows(
+            "tracker_task_heads",
+            "id,head_name"
+        ),
+
+        getAllPreviewRows(
+            "tracker_branch_divisions",
+            "id,branch_id,division_name,active"
+        ),
+
+        getAllPreviewRows(
+            "tracker_subtasks",
+            "id,branch_id,head_id,division_id,parent_subtask_id,subtask_name,subtask_type,active"
+        ),
+
+        callRPC("tracker_v15_assignment_preview"),
+
+        getAllPreviewRows(
+            "employees",
+            "id,display_name"
+        )
+    ]);
+
+    if (request !== previewRequestNumber) return;
+
+    if (
+        Number($("previewBranch").value) !== branchId ||
+        $("previewDate").value !== date
+    ) {
+        return;
+    }
+
+    previewData = {
+        branches,
+        heads,
+        divisions,
+        subtasks,
+        assignments: assignments || [],
+        employees
+    };
+
+    previewLoaded = true;
+
+    renderUniversalPreview();
+    await loadBulkEmployees();
+}
+
+function assignmentEffectiveOn(assignment, date) {
+    return Boolean(
+        assignment.effective_from &&
+        assignment.effective_from <= date &&
+        (
+            !assignment.effective_to ||
+            assignment.effective_to >= date
+        )
+    );
+}
+
+function buildPreviewRows() {
+    const branchId = Number($("previewBranch").value);
+    const headId = Number($("previewHead").value);
+    const divisionFilter = $("previewDivision").value;
+    const date = $("previewDate").value;
+
+    const branchMap = new Map(
+        previewData.branches.map(x => [
+            Number(x.id),
+            x.code
+        ])
+    );
+
+    const headMap = new Map(
+        previewData.heads.map(x => [
+            Number(x.id),
+            x.head_name
+        ])
+    );
+
+    const divisionMap = new Map(
+        previewData.divisions.map(x => [
+            Number(x.id),
+            x.division_name
+        ])
+    );
+
+    const employeeMap = new Map(
+        previewData.employees.map(x => [
+            Number(x.id),
+            x.display_name
+        ])
+    );
+
+    const assignmentMap = new Map();
+
+    for (const assignment of previewData.assignments) {
+        const id = Number(assignment.subtask_id);
+
+        if (!assignmentMap.has(id)) {
+            assignmentMap.set(id, []);
+        }
+
+        assignmentMap.get(id).push(assignment);
+    }
+
+    const rows = [];
+
+    for (const subtask of previewData.subtasks) {
+        if (
+            Number(subtask.branch_id) !== branchId ||
+            subtask.active !== true
+        ) {
+            continue;
+        }
+
+        if (
+            headId &&
+            Number(subtask.head_id) !== headId
+        ) {
+            continue;
+        }
+
+        if (divisionFilter === "global") {
+            if (subtask.division_id !== null) continue;
+        } else if (
+            divisionFilter &&
+            Number(subtask.division_id) !==
+            Number(divisionFilter)
+        ) {
+            continue;
+        }
+
+        const history =
+            assignmentMap.get(Number(subtask.id)) || [];
+
+        const effective = history.filter(assignment =>
+            assignmentEffectiveOn(assignment, date)
+        );
+
+        let status = "UNASSIGNED";
+        let responsibleEmployee = "UNASSIGNED";
+        let effectiveFrom = "";
+        let effectiveTo = "";
+
+        if (effective.length === 1) {
+            status = "ASSIGNED";
+
+            const assignment = effective[0];
+
+            responsibleEmployee =
+                employeeMap.get(
+                    Number(assignment.employee_id)
+                ) ||
+                "Employee ID " + assignment.employee_id;
+
+            effectiveFrom = assignment.effective_from;
+            effectiveTo = assignment.effective_to || "";
+
+        } else if (effective.length > 1) {
+            status = "OVERLAPPING";
+
+            responsibleEmployee = effective.map(
+                assignment =>
+                    employeeMap.get(
+                        Number(assignment.employee_id)
+                    ) ||
+                    "Employee ID " + assignment.employee_id
+            ).join(", ");
+
+            effectiveFrom = "Multiple";
+            effectiveTo = "Multiple";
+        }
+
+        rows.push({
+            subtaskId: Number(subtask.id),
+
+            branch:
+                branchMap.get(branchId) ||
+                String(branchId),
+
+            head:
+                headMap.get(Number(subtask.head_id)) ||
+                "Head ID " + subtask.head_id,
+
+            division:
+                subtask.division_id === null
+                    ? "GLOBAL / NO DIVISION"
+                    : divisionMap.get(
+                        Number(subtask.division_id)
+                    ) ||
+                    "Division ID " + subtask.division_id,
+
+            name: subtask.subtask_name,
+            type: subtask.subtask_type,
+            responsibleEmployee,
+            status,
+            effectiveFrom,
+            effectiveTo,
+            history,
+            employeeMap
+        });
+    }
+
+    rows.sort((a, b) =>
+        a.head.localeCompare(b.head) ||
+        a.division.localeCompare(b.division) ||
+        a.name.localeCompare(b.name) ||
+        a.subtaskId - b.subtaskId
+    );
+
+    return rows;
+}
+
+function renderUniversalPreview() {
+    if (!previewLoaded) return;
+
+    const rows = buildPreviewRows();
+    previewRowsCache = rows;
+
+    const statusFilter = $("previewStatus").value;
+
+    $("previewTotal").textContent = rows.length;
+
+    $("previewAssigned").textContent =
+        rows.filter(x => x.status === "ASSIGNED").length;
+
+    $("previewUnassigned").textContent =
+        rows.filter(x => x.status === "UNASSIGNED").length;
+
+    $("previewConflicts").textContent =
+        rows.filter(x => x.status === "OVERLAPPING").length;
+
+    const displayed = statusFilter === "all"
+        ? rows
+        : rows.filter(x =>
+            x.status === statusFilter.toUpperCase() ||
+            (
+                statusFilter === "conflict" &&
+                x.status === "OVERLAPPING"
+            )
+        );
+
+    $("previewTable").replaceChildren();
+    hide("previewDetail");
+
+    for (const item of displayed) {
+        const row = document.createElement("tr");
+
+        row.className = "preview-row";
+        row.tabIndex = 0;
+
+        for (const value of [
+            item.subtaskId,
+            item.branch,
+            item.head,
+            item.division,
+            item.name,
+            item.type,
+            item.responsibleEmployee
+        ]) {
+            addCell(row, value);
+        }
+
+        const statusCell = addCell(row, item.status);
+
+        statusCell.className =
+            item.status === "ASSIGNED"
+                ? "status-assigned"
+                : item.status === "UNASSIGNED"
+                    ? "status-unassigned"
+                    : "status-conflict";
+
+        addCell(row, item.effectiveFrom);
+        addCell(row, item.effectiveTo);
+
+        row.addEventListener("click", () =>
+            selectPreviewRow(row, item)
+        );
+
+        row.addEventListener("keydown", event => {
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+                event.preventDefault();
+                selectPreviewRow(row, item);
+            }
+        });
+
+        $("previewTable").appendChild(row);
+    }
+
+    showPreviewMessage(
+        rows.length
+            ? "Preview loaded successfully. " +
+              displayed.length + " of " + rows.length +
+              " matching sub-tasks displayed. Click a row for assignment history."
+            : "No active universal sub-tasks found for these filters."
+    );
+
+    renderBulkTable();
+    renderTransferOptions();
+}
+
+function selectPreviewRow(rowElement, item) {
+    document.querySelectorAll(
+        "#previewTable .preview-row"
+    ).forEach(row => row.classList.remove("selected"));
+
+    rowElement.classList.add("selected");
+
+    $("previewDetailContent").replaceChildren();
+    $("previewHistoryTable").replaceChildren();
+
+    const details = [
+        ["Sub-Task ID", item.subtaskId],
+        ["Branch", item.branch],
+        ["Task Head", item.head],
+        ["Division", item.division],
+        ["Sub-Task", item.name],
+        ["Type", item.type],
+        ["Status", item.status],
+        ["Responsible Employee", item.responsibleEmployee]
+    ];
+
+    for (const [label, value] of details) {
+        const paragraph = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+        paragraph.appendChild(strong);
+
+        paragraph.appendChild(
+            document.createTextNode(String(value))
+        );
+
+        $("previewDetailContent").appendChild(paragraph);
+    }
+
+    const history = [...item.history].sort((a, b) =>
+        String(a.effective_from || "").localeCompare(
+            String(b.effective_from || "")
+        )
+    );
+
+    if (!history.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 3;
+        cell.textContent = "No assignment history found.";
+
+        row.appendChild(cell);
+        $("previewHistoryTable").appendChild(row);
+    }
+
+    for (const assignment of history) {
+        const row = document.createElement("tr");
+
+        addCell(
+            row,
+            item.employeeMap.get(
+                Number(assignment.employee_id)
+            ) ||
+            "Employee ID " + assignment.employee_id
+        );
+
+        addCell(row, assignment.effective_from);
+        addCell(row, assignment.effective_to || "OPEN");
+
+        $("previewHistoryTable").appendChild(row);
+    }
+
+    show("previewDetail");
+}
+
+// ==================================================
+// BULK EMPLOYEE ASSIGNMENT
+// ==================================================
+
+async function loadBulkEmployees() {
+    const request = ++bulkEmployeeRequestNumber;
+
+    fillSelect(
+        "bulkEmployee",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select Employee"
+    );
+
+    invalidateBulkConfirmation();
+
+    if (!isAdmin || !db || !previewLoaded) return;
+
+    const branchId = Number($("previewBranch").value);
+    const date = $("bulkDate").value;
+
+    if (!branchId || !validDate(date)) {
+        showBulkMessage(
+            "Select a valid branch and Effective From date."
+        );
+        return;
+    }
+
+    try {
+        const employees = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: date
+            }
+        );
+
+        if (request !== bulkEmployeeRequestNumber) return;
+
+        fillSelect(
+            "bulkEmployee",
+            employees || [],
+            "employee_name",
+            "employee_id",
+            "Select Employee"
+        );
+
+        showBulkMessage(
+            employees?.length
+                ? "Select unassigned sub-tasks, then choose an employee."
+                : "No eligible employees for selected branch and date."
+        );
+
+    } catch (error) {
+        if (request === bulkEmployeeRequestNumber) {
+            showBulkMessage(
+                "Bulk Employee Error: " + error.message
+            );
+        }
+    }
+}
+
+function bulkEligibleRows() {
+    const date = $("bulkDate").value;
+
+    return previewRowsCache.filter(item => {
+        if (item.status === "OVERLAPPING") return false;
+
+        return !item.history.some(assignment =>
+            !assignment.effective_to ||
+            assignment.effective_to >= date
+        );
+    });
+}
+
+function updateBulkCount() {
+    $("bulkCount").textContent =
+        "Selected Sub-Tasks: " + bulkSelectedIds.size;
+}
+
+function renderBulkTable() {
+    invalidateBulkConfirmation();
+    $("bulkTable").replaceChildren();
+
+    if (!previewLoaded) {
+        bulkSelectedIds.clear();
+        updateBulkCount();
+        return;
+    }
+
+    const eligible = bulkEligibleRows();
+
+    const ids = new Set(
+        eligible.map(item => item.subtaskId)
+    );
+
+    for (const id of [...bulkSelectedIds]) {
+        if (!ids.has(id)) {
+            bulkSelectedIds.delete(id);
+        }
+    }
+
+    for (const item of eligible) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.className = "bulk-check";
+        checkbox.checked =
+            bulkSelectedIds.has(item.subtaskId);
+
+        checkbox.setAttribute(
+            "aria-label",
+            "Select " + item.name +
+            " (" + item.subtaskId + ")"
+        );
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+                bulkSelectedIds.add(item.subtaskId);
+            } else {
+                bulkSelectedIds.delete(item.subtaskId);
+            }
+
+            invalidateBulkConfirmation();
+            updateBulkCount();
+        });
+
+        cell.appendChild(checkbox);
+        row.appendChild(cell);
+
+        for (const value of [
+            item.subtaskId,
+            item.head,
+            item.division,
+            item.name,
+            "Eligible"
+        ]) {
+            addCell(row, value);
+        }
+
+        $("bulkTable").appendChild(row);
+    }
+
+    updateBulkCount();
+
+    if (!eligible.length) {
+        showBulkMessage(
+            "No sub-tasks are eligible for a new open-ended assignment on this date."
+        );
+    }
+}
+
+$("bulkSelectAllBtn").addEventListener("click", () => {
+    if (!previewLoaded) {
+        showBulkMessage("Load Preview first.");
+        return;
+    }
+
+    bulkSelectedIds = new Set(
+        bulkEligibleRows().map(item => item.subtaskId)
+    );
+
+    renderBulkTable();
+});
+
+$("bulkClearBtn").addEventListener("click", () => {
+    bulkSelectedIds.clear();
+    renderBulkTable();
+});
+
+$("bulkPreviewBtn").addEventListener("click", () =>
+    runButton("bulkPreviewBtn", async () => {
+        if (!isAdmin || !previewLoaded) {
+            throw new Error("Load Preview as Admin first.");
+        }
+
+        const branchId = requiredId("previewBranch");
+        const employeeId = requiredId("bulkEmployee");
+        const date = $("bulkDate").value;
+
+        if (!validDate(date)) {
+            throw new Error("Select valid Effective From date.");
+        }
+
+        if (!bulkSelectedIds.size) {
+            throw new Error("Select at least one sub-task.");
+        }
+
+        const eligibleEmployees = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: date
+            }
+        );
+
+        const employee = (eligibleEmployees || []).find(
+            item => Number(item.employee_id) === employeeId
+        );
+
+        if (!employee) {
+            throw new Error(
+                "Employee is not eligible for this branch/date."
+            );
+        }
+
+        const map = new Map(
+            bulkEligibleRows().map(item => [
+                item.subtaskId,
+                item
+            ])
+        );
+
+        const selected = [...bulkSelectedIds].map(id => {
+            const item = map.get(id);
+
+            if (!item) {
+                throw new Error(
+                    "Selection is no longer eligible. Reload Preview."
+                );
+            }
+
+            return item;
+        });
+
+        bulkConfirmation = {
+            branchId,
+            employeeId,
+            employeeName: employee.employee_name,
+            effectiveFrom: date,
+            subtaskIds: selected.map(item => item.subtaskId),
+            previewRequestNumber
+        };
+
+        $("bulkConfirmationDetails").replaceChildren();
+        $("bulkConfirmationTable").replaceChildren();
+
+        const details = [
+            ["Branch", selected[0].branch],
+            ["Employee", employee.employee_name],
+            ["Effective From", date],
+            ["Selected Sub-Tasks", selected.length]
+        ];
+
+        for (const [label, value] of details) {
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+            paragraph.appendChild(strong);
+
+            paragraph.appendChild(
+                document.createTextNode(String(value))
+            );
+
+            $("bulkConfirmationDetails").appendChild(paragraph);
+        }
+
+        for (const item of selected) {
+            const row = document.createElement("tr");
+
+            for (const value of [
+                item.subtaskId,
+                item.head,
+                item.division,
+                item.name
+            ]) {
+                addCell(row, value);
+            }
+
+            $("bulkConfirmationTable").appendChild(row);
+        }
+
+        show("bulkConfirmation");
+
+        showBulkMessage(
+            "Review the selected assignments before confirming."
+        );
+    })
 );
-if(request!==previewRequestNumber)return;
-const filtered=divisions.filter(x=>Number(x.branch_id)===branchId)
-.sort((a,b)=>a.division_name.localeCompare(b.division_name));
-fillSelect("previewDivision",filtered,"division_name","id","All Divisions");
-const option=document.createElement("option");
-option.value="global";option.textContent="GLOBAL / NO DIVISION";
-$("previewDivision").appendChild(option);
-showPreviewMessage("Branch selected. Click Load Preview.");
-}catch(e){
-if(request===previewRequestNumber)
-showPreviewMessage("Division Load Error: "+e.message);
-}
-}
 
-// ==================================================
-// V15 SECURE READ-ONLY PREVIEW
-// ==================================================
+$("bulkSaveBtn").addEventListener("click", () =>
+    runButton("bulkSaveBtn", async () => {
+        if (!isAdmin || !db) {
+            throw new Error("Admin access required.");
+        }
 
-async function loadUniversalPreview(){
-if(!isAdmin||!db)throw new Error("Admin access required.");
-const branchId=requiredId("previewBranch");
-const date=$("previewDate").value;
-if(!validDate(date))throw new Error("Select a valid preview date.");
-const request=++previewRequestNumber;
-previewLoaded=false;bulkSelectedIds.clear();
-invalidateBulkConfirmation();clearTransferState();
-$("previewTable").replaceChildren();$("bulkTable").replaceChildren();
-hide("previewDetail");
-showPreviewMessage("Loading read-only assignment preview...");
-const [branches,heads,divisions,subtasks,assignments,employees]=await Promise.all([
-getAllPreviewRows("branches","id,code"),
-getAllPreviewRows("tracker_task_heads","id,head_name"),
-getAllPreviewRows("tracker_branch_divisions","id,branch_id,division_name,active"),
-getAllPreviewRows("tracker_subtasks",
-"id,branch_id,head_id,division_id,parent_subtask_id,subtask_name,subtask_type,active"),
-callRPC("tracker_v15_assignment_preview"),
-getAllPreviewRows("employees","id,display_name")
-]);
-if(request!==previewRequestNumber)return;
-if(Number($("previewBranch").value)!==branchId||$("previewDate").value!==date)return;
-previewData={branches,heads,divisions,subtasks,assignments:assignments||[],employees};
-previewLoaded=true;
-renderUniversalPreview();
-await loadBulkEmployees();
-}
+        const confirmation = bulkConfirmation;
 
-function assignmentEffectiveOn(a,date){
-return Boolean(a.effective_from&&a.effective_from<=date&&
-(!a.effective_to||a.effective_to>=date));
-}
+        if (!confirmation) {
+            throw new Error(
+                "Preview assignments before saving."
+            );
+        }
 
-function buildPreviewRows(){
-const branchId=Number($("previewBranch").value);
-const headId=Number($("previewHead").value);
-const divisionFilter=$("previewDivision").value;
-const date=$("previewDate").value;
-const branchMap=new Map(previewData.branches.map(x=>[Number(x.id),x.code]));
-const headMap=new Map(previewData.heads.map(x=>[Number(x.id),x.head_name]));
-const divisionMap=new Map(previewData.divisions.map(x=>[Number(x.id),x.division_name]));
-const employeeMap=new Map(previewData.employees.map(x=>[Number(x.id),x.display_name]));
-const assignmentMap=new Map();
-for(const a of previewData.assignments){
-const id=Number(a.subtask_id);
-if(!assignmentMap.has(id))assignmentMap.set(id,[]);
-assignmentMap.get(id).push(a);
-}
-const rows=[];
-for(const s of previewData.subtasks){
-if(Number(s.branch_id)!==branchId||s.active!==true)continue;
-if(headId&&Number(s.head_id)!==headId)continue;
-if(divisionFilter==="global"){
-if(s.division_id!==null)continue;
-}else if(divisionFilter&&Number(s.division_id)!==Number(divisionFilter))continue;
-const history=assignmentMap.get(Number(s.id))||[];
-const effective=history.filter(a=>assignmentEffectiveOn(a,date));
-let status="UNASSIGNED",responsibleEmployee="UNASSIGNED",effectiveFrom="",effectiveTo="";
-if(effective.length===1){
-status="ASSIGNED";
-const a=effective[0];
-responsibleEmployee=employeeMap.get(Number(a.employee_id))||
-"Employee ID "+a.employee_id;
-effectiveFrom=a.effective_from;effectiveTo=a.effective_to||"";
-}else if(effective.length>1){
-status="OVERLAPPING";
-responsibleEmployee=effective.map(a=>employeeMap.get(Number(a.employee_id))||
-"Employee ID "+a.employee_id).join(", ");
-effectiveFrom="Multiple";effectiveTo="Multiple";
-}
-rows.push({
-subtaskId:Number(s.id),branch:branchMap.get(branchId)||String(branchId),
-head:headMap.get(Number(s.head_id))||"Head ID "+s.head_id,
-division:s.division_id===null?"GLOBAL / NO DIVISION":
-divisionMap.get(Number(s.division_id))||"Division ID "+s.division_id,
-name:s.subtask_name,type:s.subtask_type,responsibleEmployee,status,
-effectiveFrom,effectiveTo,history,employeeMap
-});
-}
-rows.sort((a,b)=>a.head.localeCompare(b.head)||
-a.division.localeCompare(b.division)||
-a.name.localeCompare(b.name)||a.subtaskId-b.subtaskId);
-return rows;
-}
+        if (
+            confirmation.previewRequestNumber !== previewRequestNumber ||
+            Number($("previewBranch").value) !== confirmation.branchId ||
+            Number($("bulkEmployee").value) !== confirmation.employeeId ||
+            $("bulkDate").value !== confirmation.effectiveFrom ||
+            confirmation.subtaskIds.length !== bulkSelectedIds.size ||
+            !confirmation.subtaskIds.every(
+                id => bulkSelectedIds.has(id)
+            )
+        ) {
+            invalidateBulkConfirmation();
 
-function renderUniversalPreview(){
-if(!previewLoaded)return;
-const rows=buildPreviewRows();
-previewRowsCache=rows;
-const statusFilter=$("previewStatus").value;
-$("previewTotal").textContent=rows.length;
-$("previewAssigned").textContent=rows.filter(x=>x.status==="ASSIGNED").length;
-$("previewUnassigned").textContent=rows.filter(x=>x.status==="UNASSIGNED").length;
-$("previewConflicts").textContent=rows.filter(x=>x.status==="OVERLAPPING").length;
-const displayed=statusFilter==="all"?rows:
-rows.filter(x=>x.status===statusFilter.toUpperCase()||
-(statusFilter==="conflict"&&x.status==="OVERLAPPING"));
-$("previewTable").replaceChildren();hide("previewDetail");
-for(const item of displayed){
-const row=document.createElement("tr");
-row.className="preview-row";row.tabIndex=0;
-for(const value of [item.subtaskId,item.branch,item.head,item.division,
-item.name,item.type,item.responsibleEmployee])addCell(row,value);
-const statusCell=addCell(row,item.status);
-statusCell.className=item.status==="ASSIGNED"?"status-assigned":
-item.status==="UNASSIGNED"?"status-unassigned":"status-conflict";
-addCell(row,item.effectiveFrom);addCell(row,item.effectiveTo);
-row.addEventListener("click",()=>selectPreviewRow(row,item));
-row.addEventListener("keydown",e=>{
-if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPreviewRow(row,item)}
-});
-$("previewTable").appendChild(row);
-}
-showPreviewMessage(rows.length?
-"Preview loaded successfully. "+displayed.length+" of "+rows.length+
-" matching sub-tasks displayed. Click a row for assignment history.":
-"No active universal sub-tasks found for these filters.");
-renderBulkTable();renderTransferOptions();
-}
+            throw new Error(
+                "Selection changed. Preview assignments again."
+            );
+        }
 
-function selectPreviewRow(rowElement,item){
-document.querySelectorAll("#previewTable .preview-row").forEach(
-row=>row.classList.remove("selected"));
-rowElement.classList.add("selected");
-$("previewDetailContent").replaceChildren();
-$("previewHistoryTable").replaceChildren();
-const details=[
-["Sub-Task ID",item.subtaskId],["Branch",item.branch],
-["Task Head",item.head],["Division",item.division],
-["Sub-Task",item.name],["Type",item.type],
-["Status",item.status],["Responsible Employee",item.responsibleEmployee]
-];
-for(const [label,value] of details){
-const p=document.createElement("p"),strong=document.createElement("strong");
-strong.textContent=label+": ";p.appendChild(strong);
-p.appendChild(document.createTextNode(String(value)));
-$("previewDetailContent").appendChild(p);
-}
-const history=[...item.history].sort((a,b)=>
-String(a.effective_from||"").localeCompare(String(b.effective_from||"")));
-if(!history.length){
-const row=document.createElement("tr"),cell=document.createElement("td");
-cell.colSpan=3;cell.textContent="No assignment history found.";
-row.appendChild(cell);$("previewHistoryTable").appendChild(row);
-}
-for(const a of history){
-const row=document.createElement("tr");
-addCell(row,item.employeeMap.get(Number(a.employee_id))||
-"Employee ID "+a.employee_id);
-addCell(row,a.effective_from);addCell(row,a.effective_to||"OPEN");
-$("previewHistoryTable").appendChild(row);
-}
-show("previewDetail");
-}
+        const count = await callRPC(
+            "tracker_v15_bulk_assign",
+            {
+                p_subtask_ids: confirmation.subtaskIds,
+                p_employee_id: confirmation.employeeId,
+                p_effective_from: confirmation.effectiveFrom
+            }
+        );
 
-// ==================================================
-// V15 BULK EMPLOYEE DROPDOWN
-// ==================================================
+        invalidateBulkConfirmation();
+        bulkSelectedIds.clear();
 
-async function loadBulkEmployees(){
-const request=++bulkEmployeeRequestNumber;
-fillSelect("bulkEmployee",[],"employee_name","employee_id","Select Employee");
-invalidateBulkConfirmation();
-if(!isAdmin||!db||!previewLoaded)return;
-const branchId=Number($("previewBranch").value);
-const date=$("bulkDate").value;
-if(!branchId||!validDate(date)){
-showBulkMessage("Select a valid branch and Effective From date.");return;
-}
-try{
-const employees=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-if(request!==bulkEmployeeRequestNumber)return;
-fillSelect("bulkEmployee",employees||[],"employee_name","employee_id","Select Employee");
-showBulkMessage(employees?.length?
-"Select unassigned sub-tasks, then choose an employee.":
-"No eligible employees for selected branch and date.");
-}catch(e){
-if(request===bulkEmployeeRequestNumber)
-showBulkMessage("Bulk Employee Error: "+e.message);
-}
-}
+        try {
+            await loadUniversalPreview();
 
-function bulkEligibleRows(){
-const date=$("bulkDate").value;
-return previewRowsCache.filter(item=>{
-if(item.status==="OVERLAPPING")return false;
-return !item.history.some(a=>!a.effective_to||a.effective_to>=date);
-});
-}
-function updateBulkCount(){
-$("bulkCount").textContent="Selected Sub-Tasks: "+bulkSelectedIds.size;
-}
-function renderBulkTable(){
-invalidateBulkConfirmation();$("bulkTable").replaceChildren();
-if(!previewLoaded){bulkSelectedIds.clear();updateBulkCount();return}
-const eligible=bulkEligibleRows();
-const ids=new Set(eligible.map(x=>x.subtaskId));
-for(const id of [...bulkSelectedIds])if(!ids.has(id))bulkSelectedIds.delete(id);
-for(const item of eligible){
-const row=document.createElement("tr"),cell=document.createElement("td");
-const check=document.createElement("input");
-check.type="checkbox";check.className="bulk-check";
-check.checked=bulkSelectedIds.has(item.subtaskId);
-check.setAttribute("aria-label","Select "+item.name+" ("+item.subtaskId+")");
-check.addEventListener("change",()=>{
-if(check.checked)bulkSelectedIds.add(item.subtaskId);
-else bulkSelectedIds.delete(item.subtaskId);
-invalidateBulkConfirmation();updateBulkCount();
-});
-cell.appendChild(check);row.appendChild(cell);
-for(const value of [item.subtaskId,item.head,item.division,item.name,"Eligible"])
-addCell(row,value);
-$("bulkTable").appendChild(row);
-}
-updateBulkCount();
-if(!eligible.length)
-showBulkMessage("No sub-tasks are eligible for a new open-ended assignment on this date.");
-}
-$("bulkSelectAllBtn").addEventListener("click",()=>{
-if(!previewLoaded){showBulkMessage("Load Preview first.");return}
-bulkSelectedIds=new Set(bulkEligibleRows().map(x=>x.subtaskId));
-renderBulkTable();
-});
-$("bulkClearBtn").addEventListener("click",()=>{
-bulkSelectedIds.clear();renderBulkTable();
-});
+            showBulkMessage(
+                "Bulk assignment successful. " +
+                count + " sub-task(s) assigned to " +
+                confirmation.employeeName + "."
+            );
 
-$("bulkPreviewBtn").addEventListener("click",()=>runButton("bulkPreviewBtn",async()=>{
-if(!isAdmin||!previewLoaded)throw new Error("Load Preview as Admin first.");
-const branchId=requiredId("previewBranch");
-const employeeId=requiredId("bulkEmployee");
-const date=$("bulkDate").value;
-if(!validDate(date))throw new Error("Select valid Effective From date.");
-if(!bulkSelectedIds.size)throw new Error("Select at least one sub-task.");
-const eligibleEmployees=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-const employee=(eligibleEmployees||[]).find(x=>Number(x.employee_id)===employeeId);
-if(!employee)throw new Error("Employee is not eligible for this branch/date.");
-const map=new Map(bulkEligibleRows().map(x=>[x.subtaskId,x]));
-const selected=[...bulkSelectedIds].map(id=>{
-const item=map.get(id);
-if(!item)throw new Error("Selection is no longer eligible. Reload Preview.");
-return item;
-});
-bulkConfirmation={
-branchId,employeeId,employeeName:employee.employee_name,effectiveFrom:date,
-subtaskIds:selected.map(x=>x.subtaskId),previewRequestNumber
-};
-$("bulkConfirmationDetails").replaceChildren();
-$("bulkConfirmationTable").replaceChildren();
-for(const [label,value] of [
-["Branch",selected[0].branch],["Employee",employee.employee_name],
-["Effective From",date],["Selected Sub-Tasks",selected.length]
-]){
-const p=document.createElement("p"),strong=document.createElement("strong");
-strong.textContent=label+": ";p.appendChild(strong);
-p.appendChild(document.createTextNode(String(value)));
-$("bulkConfirmationDetails").appendChild(p);
-}
-for(const item of selected){
-const row=document.createElement("tr");
-for(const value of [item.subtaskId,item.head,item.division,item.name])
-addCell(row,value);
-$("bulkConfirmationTable").appendChild(row);
-}
-show("bulkConfirmation");
-showBulkMessage("Review the selected assignments before confirming.");
-}));
+        } catch (error) {
+            invalidatePreview();
 
-$("bulkSaveBtn").addEventListener("click",()=>runButton("bulkSaveBtn",async()=>{
-if(!isAdmin||!db)throw new Error("Admin access required.");
-const c=bulkConfirmation;
-if(!c)throw new Error("Preview assignments before saving.");
-if(c.previewRequestNumber!==previewRequestNumber||
-Number($("previewBranch").value)!==c.branchId||
-Number($("bulkEmployee").value)!==c.employeeId||
-$("bulkDate").value!==c.effectiveFrom||
-c.subtaskIds.length!==bulkSelectedIds.size||
-!c.subtaskIds.every(id=>bulkSelectedIds.has(id))){
-invalidateBulkConfirmation();
-throw new Error("Selection changed. Preview assignments again.");
-}
-const count=await callRPC("tracker_v15_bulk_assign",{
-p_subtask_ids:c.subtaskIds,p_employee_id:c.employeeId,
-p_effective_from:c.effectiveFrom
-});
-invalidateBulkConfirmation();bulkSelectedIds.clear();
-try{
-await loadUniversalPreview();
-showBulkMessage("Bulk assignment successful. "+count+
-" sub-task(s) assigned to "+c.employeeName+".");
-}catch(e){
-invalidatePreview();
-showBulkMessage("Assignments saved successfully ("+count+
-"), but refresh failed: "+e.message+". Click Load Preview to refresh.");
-}
-}));
+            showBulkMessage(
+                "Assignments saved successfully (" +
+                count + "), but refresh failed: " +
+                error.message +
+                ". Click Load Preview to refresh."
+            );
+        }
+    })
+);
 
-$("bulkCancelBtn").addEventListener("click",()=>{
-invalidateBulkConfirmation();
-showBulkMessage("Bulk assignment confirmation cancelled.");
+$("bulkCancelBtn").addEventListener("click", () => {
+    invalidateBulkConfirmation();
+
+    showBulkMessage(
+        "Bulk assignment confirmation cancelled."
+    );
 });
 
 // ==================================================
-// V15 EMPLOYEE TRANSFER
+// EMPLOYEE TRANSFER MANAGEMENT
 // ==================================================
 
-function transferEligibleRows(){
-return previewRowsCache.filter(item=>
-item.history.filter(a=>a.effective_to===null&&a.effective_from).length===1);
-}
-function renderTransferOptions(){
-const previous=$("transferSubtask").value;
-invalidateTransferConfirmation();
-if(!previewLoaded){clearTransferState();return}
-const eligible=transferEligibleRows();
-const options=eligible.map(item=>({
-id:item.subtaskId,
-label:item.head+" | "+item.division+" | "+item.name+" (#"+item.subtaskId+")"
-}));
-fillSelect("transferSubtask",options,"label","id","Select Assigned Sub-Task");
-if(options.some(x=>String(x.id)===previous))$("transferSubtask").value=previous;
-if($("transferSubtask").value)updateTransferCurrentDetails();
-else{
-$("transferCurrentEmployee").value="";
-$("transferCurrentDetails").textContent="No sub-task selected.";
-fillSelect("transferNewEmployee",[],"employee_name","employee_id","Select New Employee");
-}
-showTransferMessage(eligible.length?
-eligible.length+" assigned sub-task(s) available. Select one to continue.":
-"No open-ended assignments available for transfer.");
-}
-function getSelectedTransferItem(){
-const id=Number($("transferSubtask").value);
-if(!Number.isSafeInteger(id)||id<=0)return null;
-return transferEligibleRows().find(x=>x.subtaskId===id)||null;
-}
-function getOpenTransferAssignment(item){
-if(!item)return null;
-const open=item.history.filter(a=>a.effective_to===null&&a.effective_from);
-return open.length===1?open[0]:null;
-}
-function updateTransferCurrentDetails(){
-invalidateTransferConfirmation();
-const item=getSelectedTransferItem();
-const a=getOpenTransferAssignment(item);
-if(!item||!a){
-$("transferCurrentEmployee").value="";
-$("transferCurrentDetails").textContent="Select an assigned sub-task.";
-return;
-}
-const name=item.employeeMap.get(Number(a.employee_id))||
-"Employee ID "+a.employee_id;
-$("transferCurrentEmployee").value=name;
-$("transferCurrentDetails").textContent=
-"Branch: "+item.branch+" | Task: "+item.head+" / "+item.division+
-" / "+item.name+" | Current Employee: "+name+
-" | Assignment From: "+a.effective_from;
-loadTransferEmployees();
+function transferEligibleRows() {
+    return previewRowsCache.filter(item =>
+        item.history.filter(assignment =>
+            assignment.effective_to === null &&
+            assignment.effective_from
+        ).length === 1
+    );
 }
 
-async function loadTransferEmployees(){
-const request=++transferEmployeeRequestNumber;
-invalidateTransferConfirmation();
-fillSelect("transferNewEmployee",[],"employee_name","employee_id","Select New Employee");
-if(!isAdmin||!db||!previewLoaded)return;
-const item=getSelectedTransferItem();
-const a=getOpenTransferAssignment(item);
-const date=$("transferDate").value;
-if(!item||!a){showTransferMessage("Select an assigned sub-task first.");return}
-if(!validDate(date)){showTransferMessage("Select a valid transfer effective date.");return}
-if(date<=a.effective_from){
-showTransferMessage("Transfer date must be after the current assignment start date.");
-return;
-}
-const branchId=requiredId("previewBranch");
-try{
-const employees=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-if(request!==transferEmployeeRequestNumber)return;
-const eligible=(employees||[]).filter(x=>
-Number(x.employee_id)!==Number(a.employee_id));
-fillSelect("transferNewEmployee",eligible,"employee_name","employee_id","Select New Employee");
-showTransferMessage(eligible.length?
-"Select new employee and click Preview Transfer.":
-"No alternative eligible employee for this branch/date.");
-}catch(e){
-if(request===transferEmployeeRequestNumber)
-showTransferMessage("Transfer Employee Error: "+e.message);
-}
+function renderTransferOptions() {
+    const previous = $("transferSubtask").value;
+
+    invalidateTransferConfirmation();
+
+    if (!previewLoaded) {
+        clearTransferState();
+        return;
+    }
+
+    const eligible = transferEligibleRows();
+
+    const options = eligible.map(item => ({
+        id: item.subtaskId,
+        label:
+            item.head + " | " +
+            item.division + " | " +
+            item.name +
+            " (#" + item.subtaskId + ")"
+    }));
+
+    fillSelect(
+        "transferSubtask",
+        options,
+        "label",
+        "id",
+        "Select Assigned Sub-Task"
+    );
+
+    if (
+        options.some(item =>
+            String(item.id) === previous
+        )
+    ) {
+        $("transferSubtask").value = previous;
+    }
+
+    if ($("transferSubtask").value) {
+        updateTransferCurrentDetails();
+    } else {
+        $("transferCurrentEmployee").value = "";
+
+        $("transferCurrentDetails").textContent =
+            "No sub-task selected.";
+
+        fillSelect(
+            "transferNewEmployee",
+            [],
+            "employee_name",
+            "employee_id",
+            "Select New Employee"
+        );
+    }
+
+    showTransferMessage(
+        eligible.length
+            ? eligible.length +
+              " assigned sub-task(s) available. Select one to continue."
+            : "No open-ended assignments available for transfer."
+    );
 }
 
-$("transferPreviewBtn").addEventListener("click",()=>runButton("transferPreviewBtn",async()=>{
-if(!isAdmin||!db||!previewLoaded)
-throw new Error("Load Universal Preview as Admin first.");
-const item=getSelectedTransferItem();
-const a=getOpenTransferAssignment(item);
-if(!item||!a)throw new Error("Select an existing open-ended assignment.");
-const branchId=requiredId("previewBranch");
-const newEmployeeId=requiredId("transferNewEmployee");
-const date=$("transferDate").value;
-if(!validDate(date))throw new Error("Select valid transfer date.");
-if(date<=a.effective_from)
-throw new Error("Transfer date must be after current assignment start date.");
-if(newEmployeeId===Number(a.employee_id))
-throw new Error("Select a different employee.");
-const eligible=await callRPC("tracker_v14_branch_employees",{
-p_branch_id:branchId,p_effective_date:date
-});
-const employee=(eligible||[]).find(x=>Number(x.employee_id)===newEmployeeId);
-if(!employee)throw new Error("New employee is not eligible for this branch/date.");
-const oldName=item.employeeMap.get(Number(a.employee_id))||
-"Employee ID "+a.employee_id;
-transferConfirmation={
-branchId,subtaskId:item.subtaskId,
-oldAssignmentId:Number(a.id),oldEmployeeId:Number(a.employee_id),
-oldEmployeeName:oldName,oldEffectiveFrom:a.effective_from,
-newEmployeeId,newEmployeeName:employee.employee_name,
-effectiveFrom:date,previewRequestNumber
-};
-$("transferConfirmationDetails").replaceChildren();
-const details=[
-["Branch",item.branch],["Task Head",item.head],["Division",item.division],
-["Sub-Task",item.name],["Sub-Task ID",item.subtaskId],
-["Previous Employee",oldName],["Previous Assignment From",a.effective_from],
-["Previous Assignment To",previousDate(date)],
-["New Employee",employee.employee_name],["New Assignment From",date],
-["New Assignment To","OPEN"]
-];
-for(const [label,value] of details){
-const p=document.createElement("p"),strong=document.createElement("strong");
-strong.textContent=label+": ";p.appendChild(strong);
-p.appendChild(document.createTextNode(String(value)));
-$("transferConfirmationDetails").appendChild(p);
-}
-show("transferConfirmation");
-showTransferMessage("Transfer preview ready. Verify old and new responsibility before confirming.");
-}));
+function getSelectedTransferItem() {
+    const id = Number($("transferSubtask").value);
 
-$("transferSaveBtn").addEventListener("click",()=>runButton("transferSaveBtn",async()=>{
-if(!isAdmin||!db)throw new Error("Admin access required.");
-const c=transferConfirmation;
-if(!c)throw new Error("Preview Transfer before saving.");
-const item=getSelectedTransferItem();
-const a=getOpenTransferAssignment(item);
-if(!previewLoaded||c.previewRequestNumber!==previewRequestNumber||
-Number($("previewBranch").value)!==c.branchId||
-Number($("transferSubtask").value)!==c.subtaskId||
-Number($("transferNewEmployee").value)!==c.newEmployeeId||
-$("transferDate").value!==c.effectiveFrom||
-!a||Number(a.id)!==c.oldAssignmentId||
-Number(a.employee_id)!==c.oldEmployeeId||
-a.effective_from!==c.oldEffectiveFrom){
-invalidateTransferConfirmation();
-throw new Error("Transfer details changed. Reload Preview and confirm again.");
-}
-await callRPC("tracker_v15_transfer_employee",{
-p_subtask_id:c.subtaskId,p_new_employee_id:c.newEmployeeId,
-p_effective_from:c.effectiveFrom
-});
-invalidateTransferConfirmation();
-try{
-await loadUniversalPreview();
-showTransferMessage("Transfer successful. "+c.oldEmployeeName+
-" transferred responsibility to "+c.newEmployeeName+
-" effective "+c.effectiveFrom+". Previous assignment history preserved.");
-}catch(e){
-invalidatePreview();
-showTransferMessage("Transfer saved, but preview refresh failed: "+
-e.message+". Click Load Preview to refresh.");
-}
-}));
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return null;
+    }
 
-$("transferCancelBtn").addEventListener("click",()=>{
-invalidateTransferConfirmation();
-showTransferMessage("Employee transfer confirmation cancelled.");
+    return transferEligibleRows().find(
+        item => item.subtaskId === id
+    ) || null;
+}
+
+function getOpenTransferAssignment(item) {
+    if (!item) return null;
+
+    const open = item.history.filter(
+        assignment =>
+            assignment.effective_to === null &&
+            assignment.effective_from
+    );
+
+    return open.length === 1 ? open[0] : null;
+}
+
+function updateTransferCurrentDetails() {
+    invalidateTransferConfirmation();
+
+    const item = getSelectedTransferItem();
+    const assignment = getOpenTransferAssignment(item);
+
+    if (!item || !assignment) {
+        $("transferCurrentEmployee").value = "";
+
+        $("transferCurrentDetails").textContent =
+            "Select an assigned sub-task.";
+
+        return;
+    }
+
+    const name =
+        item.employeeMap.get(
+            Number(assignment.employee_id)
+        ) ||
+        "Employee ID " + assignment.employee_id;
+
+    $("transferCurrentEmployee").value = name;
+
+    $("transferCurrentDetails").textContent =
+        "Branch: " + item.branch +
+        " | Task: " + item.head +
+        " / " + item.division +
+        " / " + item.name +
+        " | Current Employee: " + name +
+        " | Assignment From: " +
+        assignment.effective_from;
+
+    loadTransferEmployees();
+}
+
+async function loadTransferEmployees() {
+    const request = ++transferEmployeeRequestNumber;
+
+    invalidateTransferConfirmation();
+
+    fillSelect(
+        "transferNewEmployee",
+        [],
+        "employee_name",
+        "employee_id",
+        "Select New Employee"
+    );
+
+    if (!isAdmin || !db || !previewLoaded) return;
+
+    const item = getSelectedTransferItem();
+    const assignment = getOpenTransferAssignment(item);
+    const date = $("transferDate").value;
+
+    if (!item || !assignment) {
+        showTransferMessage(
+            "Select an assigned sub-task first."
+        );
+        return;
+    }
+
+    if (!validDate(date)) {
+        showTransferMessage(
+            "Select a valid transfer effective date."
+        );
+        return;
+    }
+
+    if (date <= assignment.effective_from) {
+        showTransferMessage(
+            "Transfer date must be after the current assignment start date."
+        );
+        return;
+    }
+
+    const branchId = requiredId("previewBranch");
+
+    try {
+        const employees = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: date
+            }
+        );
+
+        if (request !== transferEmployeeRequestNumber) {
+            return;
+        }
+
+        const eligible = (employees || []).filter(
+            employee =>
+                Number(employee.employee_id) !==
+                Number(assignment.employee_id)
+        );
+
+        fillSelect(
+            "transferNewEmployee",
+            eligible,
+            "employee_name",
+            "employee_id",
+            "Select New Employee"
+        );
+
+        showTransferMessage(
+            eligible.length
+                ? "Select new employee and click Preview Transfer."
+                : "No alternative eligible employee for this branch/date."
+        );
+
+    } catch (error) {
+        if (request === transferEmployeeRequestNumber) {
+            showTransferMessage(
+                "Transfer Employee Error: " + error.message
+            );
+        }
+    }
+}
+
+$("transferPreviewBtn").addEventListener("click", () =>
+    runButton("transferPreviewBtn", async () => {
+        if (!isAdmin || !db || !previewLoaded) {
+            throw new Error(
+                "Load Universal Preview as Admin first."
+            );
+        }
+
+        const item = getSelectedTransferItem();
+        const assignment = getOpenTransferAssignment(item);
+
+        if (!item || !assignment) {
+            throw new Error(
+                "Select an existing open-ended assignment."
+            );
+        }
+
+        const branchId = requiredId("previewBranch");
+        const newEmployeeId = requiredId("transferNewEmployee");
+        const date = $("transferDate").value;
+
+        if (!validDate(date)) {
+            throw new Error("Select valid transfer date.");
+        }
+
+        if (date <= assignment.effective_from) {
+            throw new Error(
+                "Transfer date must be after current assignment start date."
+            );
+        }
+
+        if (
+            newEmployeeId === Number(assignment.employee_id)
+        ) {
+            throw new Error("Select a different employee.");
+        }
+
+        const eligible = await callRPC(
+            "tracker_v14_branch_employees",
+            {
+                p_branch_id: branchId,
+                p_effective_date: date
+            }
+        );
+
+        const employee = (eligible || []).find(
+            item =>
+                Number(item.employee_id) === newEmployeeId
+        );
+
+        if (!employee) {
+            throw new Error(
+                "New employee is not eligible for this branch/date."
+            );
+        }
+
+        const oldName =
+            item.employeeMap.get(
+                Number(assignment.employee_id)
+            ) ||
+            "Employee ID " + assignment.employee_id;
+
+        transferConfirmation = {
+            branchId,
+            subtaskId: item.subtaskId,
+            oldAssignmentId: Number(assignment.id),
+            oldEmployeeId: Number(assignment.employee_id),
+            oldEmployeeName: oldName,
+            oldEffectiveFrom: assignment.effective_from,
+            newEmployeeId,
+            newEmployeeName: employee.employee_name,
+            effectiveFrom: date,
+            previewRequestNumber
+        };
+
+        $("transferConfirmationDetails").replaceChildren();
+
+        const details = [
+            ["Branch", item.branch],
+            ["Task Head", item.head],
+            ["Division", item.division],
+            ["Sub-Task", item.name],
+            ["Sub-Task ID", item.subtaskId],
+            ["Previous Employee", oldName],
+            ["Previous Assignment From", assignment.effective_from],
+            ["Previous Assignment To", previousDate(date)],
+            ["New Employee", employee.employee_name],
+            ["New Assignment From", date],
+            ["New Assignment To", "OPEN"]
+        ];
+
+        for (const [label, value] of details) {
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+            paragraph.appendChild(strong);
+
+            paragraph.appendChild(
+                document.createTextNode(String(value))
+            );
+
+            $("transferConfirmationDetails").appendChild(paragraph);
+        }
+
+        show("transferConfirmation");
+
+        showTransferMessage(
+            "Transfer preview ready. Verify old and new responsibility before confirming."
+        );
+    })
+);
+
+$("transferSaveBtn").addEventListener("click", () =>
+    runButton("transferSaveBtn", async () => {
+        if (!isAdmin || !db) {
+            throw new Error("Admin access required.");
+        }
+
+        const confirmation = transferConfirmation;
+
+        if (!confirmation) {
+            throw new Error(
+                "Preview Transfer before saving."
+            );
+        }
+
+        const item = getSelectedTransferItem();
+        const assignment = getOpenTransferAssignment(item);
+
+        if (
+            !previewLoaded ||
+            confirmation.previewRequestNumber !== previewRequestNumber ||
+            Number($("previewBranch").value) !== confirmation.branchId ||
+            Number($("transferSubtask").value) !== confirmation.subtaskId ||
+            Number($("transferNewEmployee").value) !== confirmation.newEmployeeId ||
+            $("transferDate").value !== confirmation.effectiveFrom ||
+            !assignment ||
+            Number(assignment.id) !== confirmation.oldAssignmentId ||
+            Number(assignment.employee_id) !== confirmation.oldEmployeeId ||
+            assignment.effective_from !== confirmation.oldEffectiveFrom
+        ) {
+            invalidateTransferConfirmation();
+
+            throw new Error(
+                "Transfer details changed. Reload Preview and confirm again."
+            );
+        }
+
+        await callRPC(
+            "tracker_v15_transfer_employee",
+            {
+                p_subtask_id: confirmation.subtaskId,
+                p_new_employee_id: confirmation.newEmployeeId,
+                p_effective_from: confirmation.effectiveFrom
+            }
+        );
+
+        invalidateTransferConfirmation();
+
+        try {
+            await loadUniversalPreview();
+
+            showTransferMessage(
+                "Transfer successful. " +
+                confirmation.oldEmployeeName +
+                " transferred responsibility to " +
+                confirmation.newEmployeeName +
+                " effective " +
+                confirmation.effectiveFrom +
+                ". Previous assignment history preserved."
+            );
+
+        } catch (error) {
+            invalidatePreview();
+
+            showTransferMessage(
+                "Transfer saved, but preview refresh failed: " +
+                error.message +
+                ". Click Load Preview to refresh."
+            );
+        }
+    })
+);
+
+$("transferCancelBtn").addEventListener("click", () => {
+    invalidateTransferConfirmation();
+
+    showTransferMessage(
+        "Employee transfer confirmation cancelled."
+    );
 });
-$("transferSubtask").addEventListener("change",updateTransferCurrentDetails);
-$("transferDate").addEventListener("change",async()=>{
-invalidateTransferConfirmation();await loadTransferEmployees();
+
+$("transferSubtask").addEventListener(
+    "change",
+    updateTransferCurrentDetails
+);
+
+$("transferDate").addEventListener("change", async () => {
+    invalidateTransferConfirmation();
+    await loadTransferEmployees();
 });
-$("transferNewEmployee").addEventListener("change",invalidateTransferConfirmation);
+
+$("transferNewEmployee").addEventListener(
+    "change",
+    invalidateTransferConfirmation
+);
 
 // ==================================================
 // V15 PREVIEW CONTROLS
 // ==================================================
 
-$("loadPreviewBtn").addEventListener("click",()=>runButton("loadPreviewBtn",async()=>{
-try{await loadUniversalPreview()}
-catch(e){console.error(e);invalidatePreview();showPreviewMessage("Preview Error: "+e.message)}
-}));
-$("clearPreviewBtn").addEventListener("click",()=>{
-$("previewHead").value="";$("previewDivision").value="";
-$("previewStatus").value="all";invalidatePreview();
+$("loadPreviewBtn").addEventListener("click", () =>
+    runButton("loadPreviewBtn", async () => {
+        try {
+            await loadUniversalPreview();
+        } catch (error) {
+            console.error(error);
+            invalidatePreview();
+
+            showPreviewMessage(
+                "Preview Error: " + error.message
+            );
+        }
+    })
+);
+
+$("clearPreviewBtn").addEventListener("click", () => {
+    $("previewHead").value = "";
+    $("previewDivision").value = "";
+    $("previewStatus").value = "all";
+
+    invalidatePreview();
 });
-$("previewBranch").addEventListener("change",async()=>{
-invalidatePreview();await loadPreviewDivisions();
+
+$("previewBranch").addEventListener("change", async () => {
+    invalidatePreview();
+    await loadPreviewDivisions();
 });
-for(const id of ["previewHead","previewDivision","previewStatus","previewDate"]){
-$(id).addEventListener("change",()=>{
-if(previewLoaded)renderUniversalPreview();
-});
+
+for (const id of [
+    "previewHead",
+    "previewDivision",
+    "previewStatus",
+    "previewDate"
+]) {
+    $(id).addEventListener("change", () => {
+        if (previewLoaded) {
+            renderUniversalPreview();
+        }
+    });
 }
-$("bulkDate").addEventListener("change",async()=>{
-invalidateBulkConfirmation();
-if(previewLoaded){renderBulkTable();await loadBulkEmployees()}
+
+$("bulkDate").addEventListener("change", async () => {
+    invalidateBulkConfirmation();
+
+    if (previewLoaded) {
+        renderBulkTable();
+        await loadBulkEmployees();
+    }
 });
-$("bulkEmployee").addEventListener("change",invalidateBulkConfirmation);
+
+$("bulkEmployee").addEventListener(
+    "change",
+    invalidateBulkConfirmation
+);
 
 // ==================================================
 // V14 EVENTS
 // ==================================================
 
-$("effectiveDate").addEventListener("change",async()=>{
-try{await loadBranchEmployees()}
-catch(e){showAdminMessage("Date Filter Error: "+e.message)}
+$("effectiveDate").addEventListener("change", async () => {
+    try {
+        await loadBranchEmployees();
+    } catch (error) {
+        showAdminMessage(
+            "Date Filter Error: " + error.message
+        );
+    }
 });
-$("branchSelect").addEventListener("change",async()=>{
-++headRequestNumber;
-headRowsCache=[];$("headManagementTable").replaceChildren();
-setLocalMessage("enableHeadMessage","Select a Task Head.");
-try{
-await loadBranchOptions();
-await loadBranchHeads();
-}catch(e){showAdminMessage("Branch Load Error: "+e.message)}
+
+$("branchSelect").addEventListener("change", async () => {
+    ++headRequestNumber;
+
+    headRowsCache = [];
+    $("headManagementTable").replaceChildren();
+
+    setLocalMessage(
+        "enableHeadMessage",
+        "Select a Task Head."
+    );
+
+    try {
+        await loadBranchOptions();
+        await loadBranchHeads();
+
+    } catch (error) {
+        showAdminMessage(
+            "Branch Load Error: " + error.message
+        );
+    }
 });
-$("refreshBtn").addEventListener("click",loadDashboard);
-$("reloadSetupBtn").addEventListener("click",()=>runButton(
-"reloadSetupBtn",async()=>{
-await loadAdminSetup();
-showAdminMessage("Admin setup refreshed.");
+
+$("refreshBtn").addEventListener(
+    "click",
+    loadDashboard
+);
+
+$("reloadSetupBtn").addEventListener("click", () =>
+    runButton("reloadSetupBtn", async () => {
+        await loadAdminSetup();
+
+        showAdminMessage(
+            "Admin setup refreshed."
+        );
+    })
+);
+
+// ==================================================
+// V17 READ-ONLY UNIVERSAL TASK MASTER
+// ==================================================
+
+let v17Heads = [];
+let v17Subtasks = [];
+let v17Divisions = [];
+let v17Branches = [];
+
+let v17TaskRequest = 0;
+let v17SubRequest = 0;
+
+function v17Text(id, text) {
+    $(id).textContent = text;
 }
-));
+
+function v17Array(value) {
+    return Array.isArray(value) && value.length
+        ? value.join(", ")
+        : "-";
+}
+
+function v17EmptyRow(id, count, message) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = count;
+    cell.textContent = message;
+
+    row.appendChild(cell);
+    $(id).appendChild(row);
+}
+
+function v17FillMasterFilters() {
+    const previousBranch = $("masterBranch").value;
+    const previousHead = $("masterHead").value;
+
+    fillSelect(
+        "masterBranch",
+        v17Branches,
+        "code",
+        "id",
+        "Select Branch"
+    );
+
+    if (
+        v17Branches.some(
+            item => String(item.id) === previousBranch
+        )
+    ) {
+        $("masterBranch").value = previousBranch;
+    }
+
+    fillSelect(
+        "masterHead",
+        v17Heads,
+        "head_name",
+        "id",
+        "All Task Heads"
+    );
+
+    if (
+        v17Heads.some(
+            item => String(item.id) === previousHead
+        )
+    ) {
+        $("masterHead").value = previousHead;
+    }
+
+    v17DivisionOptions();
+}
+
+function v17DivisionOptions() {
+    const branchId = Number($("masterBranch").value);
+    const previousDivision = $("masterDivision").value;
+
+    const divisions = v17Divisions.filter(
+        item => Number(item.branch_id) === branchId
+    );
+
+    fillSelect(
+        "masterDivision",
+        divisions,
+        "division_name",
+        "id",
+        "All Divisions"
+    );
+
+    const option = document.createElement("option");
+    option.value = "global";
+    option.textContent = "GLOBAL / NO DIVISION";
+
+    $("masterDivision").appendChild(option);
+
+    if (
+        previousDivision === "global" ||
+        divisions.some(
+            item => String(item.id) === previousDivision
+        )
+    ) {
+        $("masterDivision").value = previousDivision;
+    }
+}
+
+function v17RenderHeads() {
+    const search =
+        $("taskMasterSearch").value.trim().toLowerCase();
+
+    const status = $("taskMasterStatus").value;
+
+    const rows = v17Heads.filter(item => {
+        const statusMatches =
+            status === "all" ||
+            (item.active === true) === (status === "active");
+
+        const searchMatches =
+            String(item.head_name).toLowerCase().includes(search) ||
+            String(item.frequency).toLowerCase().includes(search) ||
+            String(item.applies_to).toLowerCase().includes(search);
+
+        return statusMatches && searchMatches;
+    });
+
+    $("taskMasterTable").replaceChildren();
+
+    for (const item of rows) {
+        const row = document.createElement("tr");
+
+        for (const value of [
+            item.id,
+            item.head_name,
+            item.frequency,
+            item.applies_to,
+            v17Array(item.weekdays),
+            v17Array(item.month_days),
+            v17Array(item.quarter_months),
+            item.active ? "ACTIVE" : "INACTIVE"
+        ]) {
+            addCell(row, value);
+        }
+
+        $("taskMasterTable").appendChild(row);
+    }
+
+    if (!rows.length) {
+        v17EmptyRow(
+            "taskMasterTable",
+            8,
+            "No matching Task Heads."
+        );
+    }
+
+    v17Text(
+        "taskMasterCount",
+        rows.length + " shown of " + v17Heads.length
+    );
+}
+
+function v17RenderSubtasks() {
+    const branchId = Number($("masterBranch").value);
+    const headId = Number($("masterHead").value);
+    const divisionFilter = $("masterDivision").value;
+    const status = $("masterSubStatus").value;
+
+    const search =
+        $("masterSubSearch").value.trim().toLowerCase();
+
+    const headMap = new Map(
+        v17Heads.map(item => [
+            Number(item.id),
+            item.head_name
+        ])
+    );
+
+    const divisionMap = new Map(
+        v17Divisions.map(item => [
+            Number(item.id),
+            item.division_name
+        ])
+    );
+
+    const subtaskMap = new Map(
+        v17Subtasks.map(item => [
+            Number(item.id),
+            item
+        ])
+    );
+
+    const rows = v17Subtasks.filter(item => {
+        if (Number(item.branch_id) !== branchId) {
+            return false;
+        }
+
+        if (headId && Number(item.head_id) !== headId) {
+            return false;
+        }
+
+        if (divisionFilter === "global") {
+            if (item.division_id !== null) {
+                return false;
+            }
+        } else if (
+            divisionFilter &&
+            Number(item.division_id) !== Number(divisionFilter)
+        ) {
+            return false;
+        }
+
+        if (
+            status !== "all" &&
+            (item.active === true) !== (status === "active")
+        ) {
+            return false;
+        }
+
+        const parentName =
+            subtaskMap.get(Number(item.parent_subtask_id))
+                ?.subtask_name || "";
+
+        return [
+            item.subtask_name,
+            item.subtask_type,
+            parentName
+        ].some(value =>
+            String(value).toLowerCase().includes(search)
+        );
+    });
+
+    rows.sort((a, b) =>
+        String(headMap.get(Number(a.head_id)) || "")
+            .localeCompare(
+                String(headMap.get(Number(b.head_id)) || "")
+            ) ||
+        String(a.subtask_name)
+            .localeCompare(String(b.subtask_name))
+    );
+
+    $("subtaskMasterTable").replaceChildren();
+
+    for (const item of rows) {
+        const row = document.createElement("tr");
+
+        const parent =
+            item.parent_subtask_id === null
+                ? "-"
+                : subtaskMap.get(
+                    Number(item.parent_subtask_id)
+                )?.subtask_name ||
+                  "ID " + item.parent_subtask_id;
+
+        const division =
+            item.division_id === null
+                ? "GLOBAL / NO DIVISION"
+                : divisionMap.get(Number(item.division_id)) ||
+                  "ID " + item.division_id;
+
+        for (const value of [
+            item.id,
+            headMap.get(Number(item.head_id)) ||
+                "ID " + item.head_id,
+            division,
+            parent,
+            item.subtask_name,
+            item.subtask_type,
+            item.active ? "ACTIVE" : "INACTIVE"
+        ]) {
+            addCell(row, value);
+        }
+
+        $("subtaskMasterTable").appendChild(row);
+    }
+
+    if (!rows.length) {
+        v17EmptyRow(
+            "subtaskMasterTable",
+            7,
+            branchId
+                ? "No matching sub-tasks."
+                : "Select a branch first."
+        );
+    }
+
+    v17Text(
+        "subtaskMasterCount",
+        rows.length + " shown"
+    );
+}
+
+async function v17LoadHeads() {
+    if (!isAdmin || !db) {
+        throw new Error("Admin login required.");
+    }
+
+    const request = ++v17TaskRequest;
+
+    v17Text(
+        "taskMasterMessage",
+        "Loading Task Heads..."
+    );
+
+    const rows = await getAllPreviewRows(
+        "tracker_task_heads",
+        "id,head_name,frequency,weekdays,month_days,quarter_months,applies_to,active"
+    );
+
+    if (request !== v17TaskRequest) return;
+
+    v17Heads = rows;
+
+    v17RenderHeads();
+    v17FillMasterFilters();
+
+    v17Text(
+        "taskMasterMessage",
+        "Task Head Master loaded successfully (read-only)."
+    );
+}
+
+async function v17LoadSubtasks() {
+    if (!isAdmin || !db) {
+        throw new Error("Admin login required.");
+    }
+
+    const branchId = requiredId("masterBranch");
+    const request = ++v17SubRequest;
+
+    v17Text(
+        "subtaskMasterMessage",
+        "Loading Sub-Tasks..."
+    );
+
+    const [subtasks, divisions] = await Promise.all([
+        getAllPreviewRows(
+            "tracker_subtasks",
+            "id,branch_id,head_id,division_id,parent_subtask_id,subtask_name,subtask_type,active"
+        ),
+
+        getAllPreviewRows(
+            "tracker_branch_divisions",
+            "id,branch_id,division_name,active"
+        )
+    ]);
+
+    if (
+        request !== v17SubRequest ||
+        Number($("masterBranch").value) !== branchId
+    ) {
+        return;
+    }
+
+    v17Subtasks = subtasks;
+    v17Divisions = divisions;
+
+    v17DivisionOptions();
+    v17RenderSubtasks();
+
+    v17Text(
+        "subtaskMasterMessage",
+        "Universal Sub-Task Master loaded successfully (read-only)."
+    );
+}
+
+$("taskMasterLoad").addEventListener("click", async () => {
+    $("taskMasterLoad").disabled = true;
+
+    try {
+        await v17LoadHeads();
+    } catch (error) {
+        v17Text(
+            "taskMasterMessage",
+            "Error: " + error.message
+        );
+    } finally {
+        $("taskMasterLoad").disabled = false;
+    }
+});
+
+$("subtaskMasterLoad").addEventListener("click", async () => {
+    $("subtaskMasterLoad").disabled = true;
+
+    try {
+        await v17LoadSubtasks();
+    } catch (error) {
+        v17Text(
+            "subtaskMasterMessage",
+            "Error: " + error.message
+        );
+    } finally {
+        $("subtaskMasterLoad").disabled = false;
+    }
+});
+
+for (const id of [
+    "taskMasterSearch",
+    "taskMasterStatus"
+]) {
+    $(id).addEventListener("input", v17RenderHeads);
+}
+
+for (const id of [
+    "masterHead",
+    "masterDivision",
+    "masterSubStatus",
+    "masterSubSearch"
+]) {
+    $(id).addEventListener("input", v17RenderSubtasks);
+}
+
+$("masterBranch").addEventListener("change", () => {
+    ++v17SubRequest;
+
+    v17Subtasks = [];
+    v17DivisionOptions();
+    v17RenderSubtasks();
+
+    v17Text(
+        "subtaskMasterMessage",
+        "Click Load Sub-Tasks for selected branch."
+    );
+});
 
 // ==================================================
 // LOGOUT
 // ==================================================
 
-$("logoutBtn").addEventListener("click",()=>runButton("logoutBtn",async()=>{
-++employeeRequestNumber;++headRequestNumber;
-invalidatePreview();
-headRowsCache=[];$("headManagementTable").replaceChildren();
-if(db)await db.auth.signOut();
-db=null;isAdmin=false;
-hide("dashboardPanel");hide("adminPanel");hide("previewPanel");
-hide("bulkPanel");hide("transferPanel");hide("logoutBtn");hide("loginPanel");
-show("connectionPanel");
-$("publishableKey").value="";$("password").value="";
-themeStorageKey="tracker-theme-guest";loadTheme();
-showMessage("Logged out successfully.");
-}));
+$("logoutBtn").addEventListener("click", () =>
+    runButton("logoutBtn", async () => {
+        ++employeeRequestNumber;
+        ++headRequestNumber;
+        ++v17TaskRequest;
+        ++v17SubRequest;
+
+        invalidatePreview();
+
+        headRowsCache = [];
+        $("headManagementTable").replaceChildren();
+
+        v17Heads = [];
+        v17Subtasks = [];
+        v17Divisions = [];
+        v17Branches = [];
+
+        $("taskMasterTable").replaceChildren();
+        $("subtaskMasterTable").replaceChildren();
+
+        if (db) {
+            await db.auth.signOut();
+        }
+
+        db = null;
+        isAdmin = false;
+
+        hide("dashboardPanel");
+        hide("adminPanel");
+        hide("previewPanel");
+        hide("bulkPanel");
+        hide("transferPanel");
+        hide("taskMasterPanel");
+        hide("subtaskMasterPanel");
+        hide("logoutBtn");
+        hide("loginPanel");
+
+        show("connectionPanel");
+
+        $("publishableKey").value = "";
+        $("password").value = "";
+
+        themeStorageKey = "tracker-theme-guest";
+        loadTheme();
+
+        showMessage("Logged out successfully.");
+    })
+);
 
 </script>
 </body>
 </html>
+
