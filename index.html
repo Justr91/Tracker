@@ -154,6 +154,18 @@ th {
     color: #586b78;
 }
 
+.section-divider {
+    border: none;
+    border-top: 1px solid #d6e0e5;
+    margin: 30px 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #d7a62c;
+}
+
 @media (prefers-color-scheme: dark) {
 
     body {
@@ -187,6 +199,10 @@ th {
     .note {
         color: #b6c5cc;
     }
+
+    .section-divider {
+        border-color: #53656d;
+    }
 }
 </style>
 </head>
@@ -204,11 +220,11 @@ th {
 <div class="container">
 
     <div class="warning">
-        Tracker V12: Universal Configuration Setup.
+        Tracker V13: Universal Configuration Setup.
         Task completion and performance editing are not enabled.
     </div>
 
-    <div id="message">
+    <div id="message" role="status" aria-live="polite">
         Welcome to Tracker.
     </div>
 
@@ -218,19 +234,20 @@ th {
 
         <h2>Connect Database</h2>
 
-        <label>Supabase Project URL</label>
+        <label for="projectURL">Supabase Project URL</label>
 
         <input
             id="projectURL"
             value="https://akegvxcnsosgmqppawuj.supabase.co"
         >
 
-        <label>Supabase Publishable Key</label>
+        <label for="publishableKey">Supabase Publishable Key</label>
 
         <input
             id="publishableKey"
             type="password"
             placeholder="Paste sb_publishable key"
+            autocomplete="off"
         >
 
         <button id="connectBtn" type="button">
@@ -250,7 +267,7 @@ th {
 
         <h2>Employee / Admin Login</h2>
 
-        <label>Email Address</label>
+        <label for="email">Email Address</label>
 
         <input
             id="email"
@@ -258,7 +275,7 @@ th {
             autocomplete="username"
         >
 
-        <label>Password</label>
+        <label for="password">Password</label>
 
         <input
             id="password"
@@ -312,23 +329,25 @@ th {
 
         </div>
 
-        <!-- ADMIN PANEL MOVED ABOVE LONG TABLES -->
+        <!-- UNIVERSAL ADMIN PANEL -->
 
         <div id="adminPanel" class="card hidden">
 
             <h2>Admin | Universal Tracker Setup</h2>
 
-            <div id="adminMessage">
+            <div id="adminMessage" role="status" aria-live="polite">
                 Checking Admin configuration...
             </div>
 
             <div class="grid">
 
+                <!-- 1. ADD BRANCH -->
+
                 <div>
 
                     <h3>1. Add Branch</h3>
 
-                    <label>Branch Code</label>
+                    <label for="newBranch">Branch Code</label>
 
                     <input
                         id="newBranch"
@@ -341,11 +360,13 @@ th {
 
                 </div>
 
+                <!-- 2. SELECT BRANCH -->
+
                 <div>
 
                     <h3>2. Select Branch</h3>
 
-                    <label>Branch</label>
+                    <label for="branchSelect">Branch</label>
 
                     <select id="branchSelect"></select>
 
@@ -359,11 +380,13 @@ th {
 
             <div class="grid">
 
+                <!-- 3. TASK HEAD -->
+
                 <div>
 
                     <h3>3. Enable Task Head</h3>
 
-                    <label>Task Head</label>
+                    <label for="headSelect">Task Head</label>
 
                     <select id="headSelect"></select>
 
@@ -373,30 +396,32 @@ th {
 
                 </div>
 
+                <!-- 4. SUB TASK -->
+
                 <div>
 
                     <h3>4. Add Sub-Task</h3>
 
-                    <label>Task Head</label>
+                    <label for="subHeadSelect">Task Head</label>
 
                     <select id="subHeadSelect"></select>
 
-                    <label>Division</label>
+                    <label for="divisionSelect">Division</label>
 
                     <select id="divisionSelect"></select>
 
-                    <label>Parent Sub-Task</label>
+                    <label for="parentSelect">Parent Sub-Task</label>
 
                     <select id="parentSelect"></select>
 
-                    <label>Sub-Task Name</label>
+                    <label for="subName">Sub-Task Name</label>
 
                     <input
                         id="subName"
                         placeholder="Cash Book / Location / Report"
                     >
 
-                    <label>Sub-Task Type</label>
+                    <label for="subType">Sub-Task Type</label>
 
                     <select id="subType">
                         <option value="custom">Custom</option>
@@ -415,23 +440,34 @@ th {
 
             </div>
 
+            <!-- 5. TASK ASSIGNMENT -->
+
             <h3>5. Assign Responsible Employee</h3>
 
             <div class="grid">
 
                 <div>
-                    <label>Sub-Task</label>
+
+                    <label for="assignSubSelect">Sub-Task</label>
+
                     <select id="assignSubSelect"></select>
+
                 </div>
 
                 <div>
-                    <label>Branch Employee</label>
+
+                    <label for="employeeSelect">Branch Employee</label>
+
                     <select id="employeeSelect"></select>
+
                 </div>
 
                 <div>
-                    <label>Effective From</label>
+
+                    <label for="effectiveDate">Effective From</label>
+
                     <input id="effectiveDate" type="date">
+
                 </div>
 
             </div>
@@ -440,15 +476,78 @@ th {
                 Save Assignment
             </button>
 
+            <hr class="section-divider">
+
+            <!-- 6. DIVISION MASTER -->
+
+            <h3>6. Division Master</h3>
+
             <p class="note">
-                Branch-wise employee dropdown uses existing
-                branch memberships. Division creation and employee
-                transfers are not enabled in this version.
+                Selected branch mein new division add karo.
+            </p>
+
+            <label for="newDivisionName">New Division Name</label>
+
+            <input
+                id="newDivisionName"
+                placeholder="Enter division name"
+            >
+
+            <button id="addDivisionBtn" type="button">
+                Add Division
+            </button>
+
+            <hr class="section-divider">
+
+            <!-- 7. EMPLOYEE BRANCH ASSIGNMENT -->
+
+            <h3>7. Employee Branch Assignment</h3>
+
+            <p class="note">
+                Selected branch mein employee assign karo.
+                Ek employee multiple branches handle kar sakta hai.
+            </p>
+
+            <div class="grid">
+
+                <div>
+
+                    <label for="masterEmployeeSelect">
+                        Employee Name
+                    </label>
+
+                    <select id="masterEmployeeSelect"></select>
+
+                </div>
+
+                <div>
+
+                    <label for="branchEffectiveDate">
+                        Effective From
+                    </label>
+
+                    <input
+                        id="branchEffectiveDate"
+                        type="date"
+                    >
+
+                </div>
+
+            </div>
+
+            <button id="assignBranchBtn" type="button">
+                Assign Employee to Branch
+            </button>
+
+            <p class="note">
+                Branch assignment aur task assignment alag hain.
+                Employee ko pehle branch mein assign karo,
+                phir us branch ke tasks assign karo.
             </p>
 
         </div>
 
-        <!-- BRANCH TASKS -->
+        <!-- EXISTING BRANCH TASKS -->
 
         <div class="card">
 
@@ -474,7 +573,7 @@ th {
 
         </div>
 
-        <!-- TASK ASSIGNMENTS -->
+        <!-- EXISTING TASK ASSIGNMENTS -->
 
         <div class="card">
 
@@ -744,7 +843,7 @@ $("loginBtn").addEventListener("click", () =>
         show("dashboardPanel");
         show("logoutBtn");
 
-        // Check Admin separately
+        // Admin verification
 
         try {
 
@@ -782,7 +881,6 @@ $("loginBtn").addEventListener("click", () =>
                         setupError.message
                     );
 
-                    // Keep panel visible
                     show("adminPanel");
 
                 }
@@ -812,8 +910,6 @@ $("loginBtn").addEventListener("click", () =>
             );
 
         }
-
-        // Dashboard loading cannot overwrite adminMessage
 
         await loadDashboard();
 
@@ -978,7 +1074,59 @@ async function loadAdminSetup() {
         "Select Task Head"
     );
 
+    // Employee Master is loaded independently
+    // so branch dropdown setup can still work
+    // if Employee Master SELECT permission is missing.
+
+    try {
+
+        await loadEmployeeMaster();
+
+    } catch (employeeError) {
+
+        console.error(
+            "Employee Master Load Error:",
+            employeeError
+        );
+
+        showAdminMessage(
+            "Employee Master Error: " +
+            employeeError.message
+        );
+
+    }
+
     await loadBranchOptions();
+
+}
+
+// ======================================
+// EMPLOYEE MASTER DROPDOWN
+// ======================================
+
+async function loadEmployeeMaster() {
+
+    const employees = await getRows(
+        "employees",
+        "id,display_name,active"
+    );
+
+    const activeEmployees = employees.filter(
+        employee => employee.active === true
+    );
+
+    activeEmployees.sort(
+        (a, b) =>
+            a.display_name.localeCompare(b.display_name)
+    );
+
+    fillSelect(
+        "masterEmployeeSelect",
+        activeEmployees,
+        "display_name",
+        "id",
+        "Select Employee"
+    );
 
 }
 
@@ -1104,7 +1252,7 @@ async function loadBranchOptions() {
 }
 
 // ======================================
-// ADD BRANCH
+// 1. ADD BRANCH
 // ======================================
 
 $("addBranchBtn").addEventListener("click", () =>
@@ -1140,7 +1288,7 @@ $("addBranchBtn").addEventListener("click", () =>
 );
 
 // ======================================
-// ENABLE TASK HEAD
+// 3. ENABLE TASK HEAD
 // ======================================
 
 $("enableHeadBtn").addEventListener("click", () =>
@@ -1167,7 +1315,7 @@ $("enableHeadBtn").addEventListener("click", () =>
 );
 
 // ======================================
-// ADD SUB-TASK
+// 4. ADD SUB-TASK
 // ======================================
 
 $("addSubBtn").addEventListener("click", () =>
@@ -1217,7 +1365,7 @@ $("addSubBtn").addEventListener("click", () =>
 );
 
 // ======================================
-// ASSIGN EMPLOYEE
+// 5. ASSIGN RESPONSIBLE EMPLOYEE
 // ======================================
 
 $("assignBtn").addEventListener("click", () =>
@@ -1246,6 +1394,92 @@ $("assignBtn").addEventListener("click", () =>
 
         showAdminMessage(
             "Employee assigned successfully."
+        );
+
+    })
+
+);
+
+// ======================================
+// 6. ADD DIVISION
+// ======================================
+
+$("addDivisionBtn").addEventListener("click", () =>
+
+    runButton("addDivisionBtn", async () => {
+
+        const branchId = requiredId(
+            "branchSelect"
+        );
+
+        const divisionName = $("newDivisionName")
+            .value.trim();
+
+        if (!divisionName) {
+            throw new Error(
+                "Enter Division Name."
+            );
+        }
+
+        await callRPC(
+            "tracker_v13_add_division",
+            {
+                p_branch_id: branchId,
+                p_division_name: divisionName
+            }
+        );
+
+        $("newDivisionName").value = "";
+
+        await loadBranchOptions();
+
+        showAdminMessage(
+            "Division created successfully: " +
+            divisionName.toUpperCase()
+        );
+
+    })
+
+);
+
+// ======================================
+// 7. ASSIGN EMPLOYEE TO BRANCH
+// ======================================
+
+$("assignBranchBtn").addEventListener("click", () =>
+
+    runButton("assignBranchBtn", async () => {
+
+        const branchId = requiredId(
+            "branchSelect"
+        );
+
+        const employeeId = requiredId(
+            "masterEmployeeSelect"
+        );
+
+        const effectiveFrom =
+            $("branchEffectiveDate").value;
+
+        if (!effectiveFrom) {
+            throw new Error(
+                "Select Effective From Date."
+            );
+        }
+
+        await callRPC(
+            "tracker_v13_assign_employee_branch",
+            {
+                p_employee_id: employeeId,
+                p_branch_id: branchId,
+                p_effective_from: effectiveFrom
+            }
+        );
+
+        await loadBranchOptions();
+
+        showAdminMessage(
+            "Employee assigned to branch successfully."
         );
 
     })
