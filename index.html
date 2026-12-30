@@ -1766,10 +1766,9 @@ async function loadUniversalPreview() {
             "tracker_subtasks",
             "id,branch_id,head_id,division_id,parent_subtask_id,subtask_name,subtask_type,active"
         ),
-        getAllPreviewRows(
-            "tracker_subtask_assignments",
-            "id,subtask_id,employee_id,effective_from,effective_to"
-        ),
+        callRPC(
+    "tracker_v15_assignment_preview"
+),
         getAllPreviewRows(
             "employees",
             "id,display_name"
